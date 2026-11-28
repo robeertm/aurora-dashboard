@@ -7,6 +7,8 @@
 
 ## Unreleased
 
+## 2.42.1
+
 Docs/example only (the helper is unchanged).
 
 - The example dashboard now configures the hero weather card with the

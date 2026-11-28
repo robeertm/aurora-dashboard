@@ -1,5 +1,6 @@
 /*
  * Aurora Effects — tiny, dependency-free style helper for the Aurora dashboard.
+ * v2.42.1 — documentation and example only; the helper logic is unchanged.
  * v2.42.0 — a quiet "new version" hint. The helper compares its own version with the
  *            latest GitHub release (at most once every 12 h, conditional request with
  *            the ETag, so an unchanged answer costs no rate limit) and, only when a
@@ -185,7 +186,7 @@
 (() => {
   // Eine Stelle fuer die Versionsnummer. Vorher stand sie im Kopf UND in der
   // Konsolenzeile, und die beiden waren um fuenf Fassungen auseinander.
-  const AE_VERSION = "2.42.0";
+  const AE_VERSION = "2.42.1";
 
   // Phones get the same look minus the two things a mobile GPU cannot afford:
   // a backdrop blur per card (each one is its own compositing layer plus a
