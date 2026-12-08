@@ -7,6 +7,10 @@
 
 ## Unreleased
 
+## 2.42.2
+
+- Update hint: on touch screens the link and the close button are now at least 44 px tall (the close button 44 px wide); they measured 28 px and 31 px before. Desktop look is unchanged.
+
 ## 2.42.1
 
 Docs/example only (the helper is unchanged).

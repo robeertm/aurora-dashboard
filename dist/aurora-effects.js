@@ -1,5 +1,6 @@
 /*
  * Aurora Effects — tiny, dependency-free style helper for the Aurora dashboard.
+ * v2.42.2 — the update hint's link and close button reach 44 px on touch screens.
  * v2.42.1 — documentation and example only; the helper logic is unchanged.
  * v2.42.0 — a quiet "new version" hint. The helper compares its own version with the
  *            latest GitHub release (at most once every 12 h, conditional request with
@@ -186,7 +187,7 @@
 (() => {
   // Eine Stelle fuer die Versionsnummer. Vorher stand sie im Kopf UND in der
   // Konsolenzeile, und die beiden waren um fuenf Fassungen auseinander.
-  const AE_VERSION = "2.42.1";
+  const AE_VERSION = "2.42.2";
 
   // Phones get the same look minus the two things a mobile GPU cannot afford:
   // a backdrop blur per card (each one is its own compositing layer plus a
@@ -2259,13 +2260,17 @@
     a.href = /^https:\/\//.test(c.url || "") ? c.url : "https://github.com/robeertm/aurora-dashboard/releases";
     a.target = "_blank";
     a.rel = "noopener noreferrer";
-    a.style.cssText = "color:inherit;text-decoration:none;padding:8px 6px 8px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis";
+    // Touch screens: both targets at least 44 px tall (the close button 44 wide).
+    const grob = !!(window.matchMedia && matchMedia("(pointer: coarse)").matches);
+    a.style.cssText = "color:inherit;text-decoration:none;padding:8px 6px 8px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" +
+      (grob ? ";display:flex;align-items:center;min-height:44px;box-sizing:border-box" : "");
     const x = document.createElement("button");
     x.type = "button";
     x.textContent = "×";
     x.setAttribute("aria-label", W.updzu);
     x.title = W.updzu;
-    x.style.cssText = "all:unset;cursor:pointer;padding:8px 12px 8px 6px;font-size:15px;color:#a6adc8";
+    x.style.cssText = "all:unset;cursor:pointer;padding:8px 12px 8px 6px;font-size:15px;color:#a6adc8" +
+      (grob ? ";display:flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;box-sizing:border-box" : "");
     x.addEventListener("click", () => {
       try { localStorage.setItem(UPD_SKIP, c.tag); } catch (e) { /* ignore */ }
       el.remove();
