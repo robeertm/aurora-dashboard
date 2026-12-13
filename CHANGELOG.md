@@ -7,6 +7,10 @@
 
 ## Unreleased
 
+### Fixed
+
+- `aurora_metric` formats numbers in the number format of the interface language (German `19,1 °C`, English `19.1 °C`, thousands separators) instead of always using a decimal point; negative zero no longer shows as `-0`.
+
 ## 2.42.2
 
 - Update hint: on touch screens the link and the close button are now at least 44 px tall (the close button 44 px wide); they measured 28 px and 31 px before. Desktop look is unchanged.
