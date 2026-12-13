@@ -7,6 +7,8 @@
 
 ## Unreleased
 
+## 2.42.3
+
 ### Fixed
 
 - `aurora_metric` formats numbers in the number format of the interface language (German `19,1 °C`, English `19.1 °C`, thousands separators) instead of always using a decimal point; negative zero no longer shows as `-0`.
