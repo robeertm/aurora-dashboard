@@ -39,7 +39,7 @@ import yaml
 
 TXT = {
     "en": {
-        "view": "Car", "sub": "Vehicle · everything at a glance",
+        "view": "Car", "sub": "Everything at a glance",
         "bat": "Battery & charging", "ses": "Charging & consumption", "cli": "Climate & cabin",
         "seat": "Seats & steering wheel", "door": "Doors, lock & security", "drive": "Driving & location",
         "svc": "Service & tyres", "sw": "Software & connection", "trends": "Trends",
@@ -65,21 +65,21 @@ TXT = {
         "lastdata": "Last data", "nextpoll": "Next poll", "renew": "Renewed", "caps": "Remote functions",
         "p_soc7": "Charge level · 7 d", "p_soc30": "Charge level · 30 d", "p_rng7": "Range · 7 d",
         "p_rng30": "Range · 30 d", "p_pwr": "Charging power · 7 d", "p_tmp": "Inside & outside · 7 d",
-        "p_tyre": "Tyre pressure · 7 d", "p_odo": "Odometer · 30 d", "p_km": "Distance per day · 30 d",
+        "p_tyre": "Tyre pressure · 7 d", "p_park": "Parked loss per day · 30 d", "p_km": "Distance per day · 30 d",
         "p_kwh": "Charged at home per day · 30 d",
         "l_soc7": "Battery level in percent — rises while charging, falls while driving",
-        "l_soc30": "One month: how deep the battery goes before it is charged again",
+        "l_soc30": "Lowest and highest level per day — how deep it goes before charging", "lo": "Lowest", "hi": "Highest", "avg": "Average",
         "l_rng7": "Range the car itself expects at the current level",
-        "l_rng30": "Range over a month — winter and summer show here",
+        "l_rng30": "Average range per day — winter and summer show here",
         "l_pwr": "Charging power in kW; each block is one charge",
         "l_tmp": "Cabin temperature and the weather at the car",
         "l_tyre": "All four wheels in kPa — one line drifting away means a slow leak",
-        "l_odo": "Odometer reading", "l_km": "Kilometres driven per day",
+        "l_park": "Energy the parked car used per day (standby, guard, climate)", "l_km": "Kilometres driven per day",
         "l_kwh": "Energy the home charger delivered per day",
         "total30": "30 days total", "tyres": "Tyres",
     },
     "de": {
-        "view": "Auto", "sub": "Fahrzeug · alles im Blick",
+        "view": "Auto", "sub": "Alles im Blick",
         "bat": "Akku & Laden", "ses": "Ladevorgänge & Verbrauch", "cli": "Klima & Innenraum",
         "seat": "Sitze & Lenkrad", "door": "Türen, Schloss & Sicherheit", "drive": "Fahren & Standort",
         "svc": "Wartung & Reifen", "sw": "Software & Verbindung", "trends": "Verläufe",
@@ -106,16 +106,16 @@ TXT = {
         "lastdata": "Letzte Daten", "nextpoll": "Abfrage um", "renew": "Erneuert", "caps": "Fernbefehle",
         "p_soc7": "Ladezustand · 7 Tage", "p_soc30": "Ladezustand · 30 Tage", "p_rng7": "Reichweite · 7 Tage",
         "p_rng30": "Reichweite · 30 Tage", "p_pwr": "Ladeleistung · 7 Tage", "p_tmp": "Innen & außen · 7 Tage",
-        "p_tyre": "Reifendruck · 7 Tage", "p_odo": "Kilometerstand · 30 Tage", "p_km": "Gefahren je Tag · 30 Tage",
+        "p_tyre": "Reifendruck · 7 Tage", "p_park": "Standverlust je Tag · 30 Tage", "p_km": "Gefahren je Tag · 30 Tage",
         "p_kwh": "Zu Hause geladen je Tag · 30 Tage",
         "l_soc7": "Akkustand in Prozent — steigt beim Laden, fällt beim Fahren",
-        "l_soc30": "Ein Monat: wie tief der Akku sinkt, bevor wieder geladen wird",
+        "l_soc30": "Tiefster und höchster Stand je Tag — wie tief der Akku vor dem Laden sinkt", "lo": "Tiefster", "hi": "Höchster", "avg": "Mittel",
         "l_rng7": "Reichweite, die das Auto beim aktuellen Stand selbst erwartet",
-        "l_rng30": "Reichweite über einen Monat — Winter und Sommer sieht man hier",
+        "l_rng30": "Mittlere Reichweite je Tag — Winter und Sommer sieht man hier",
         "l_pwr": "Ladeleistung in kW; jeder Block ist ein Ladevorgang",
         "l_tmp": "Innenraum und Wetter am Standort des Autos",
         "l_tyre": "Alle vier Räder in kPa — läuft eine Linie davon, verliert ein Reifen Luft",
-        "l_odo": "Kilometerstand", "l_km": "Gefahrene Kilometer je Tag",
+        "l_park": "Was das parkende Auto je Tag verbraucht hat (Standby, Wächter, Klima)", "l_km": "Gefahrene Kilometer je Tag",
         "l_kwh": "Energie, die die Wallbox zu Hause je Tag geliefert hat",
         "total30": "30 Tage gesamt", "tyres": "Reifen",
     },
@@ -156,6 +156,7 @@ PLOT_STATE = (
     "  if (isNaN(v)) return '—';\n"
     "  const lang = String((hass.locale && hass.locale.language) || hass.language || 'en');\n"
     "  const u = entity?.attributes?.unit_of_measurement || '';\n"
+    "  if (u === 'kPa') { try { return new Intl.NumberFormat(lang, {minimumFractionDigits: 2, maximumFractionDigits: 2}).format(v / 100) + ' bar'; } catch (e) { return (v / 100).toFixed(2) + ' bar'; } }\n"
     "  let txt; try { txt = new Intl.NumberFormat(lang, {maximumFractionDigits: Math.abs(v) >= 100 ? 0 : 1}).format(v); } catch (e) { txt = String(v); }\n"
     "  return txt + (u ? ' ' + u : '');\n"
     "]]]\n")
@@ -256,7 +257,7 @@ class Builder:
             self.grid([
                 self.tile("sensor", "set_temperature", "set", "mdi:thermometer-lines", a, dec=1),
                 self.tile("sensor", "weather_at_vehicle", "outside", "mdi:thermometer-low", a, dec=1),
-                self.tile("binary_sensor", "climate", "ac", "mdi:air-conditioner", a, fmt="state"),
+                self.tile("binary_sensor", "climate", "ac", "mdi:air-conditioner", a, fmt="run"),
                 self.tile("binary_sensor", "climate_auto", "auto", "mdi:fan-auto", a, fmt="state"),
                 self.tile("sensor", "hvac_fan_speed", "fan", "mdi:fan", a, fmt="level"),
                 self.tile("binary_sensor", "defrost", "defrost", "mdi:car-defrost-front", a, fmt="state"),
@@ -356,10 +357,49 @@ class Builder:
             graph["upper_bound"] = upper
         return self.stack(head, graph)
 
-    def bars(self, key, label, entity, accent, unit):
+    def daily(self, key, label, entity, series, accent, unit, lower, upper):
+        """30 days from long-term statistics (one point per day): history is purged after ~10 days."""
         head = {"type": "custom:button-card", "template": "aurora_plot_header", "entity": entity,
                 "name": self.t[key], "label": self.t[label], "state_display": PLOT_STATE,
                 "variables": {"accent": accent}}
+        mono = "ui-monospace, SF Mono, Menlo, monospace"
+        yaxis = {"show": True, "decimalsInFloat": 0, "tickAmount": 2,
+                 "labels": {"style": {"colors": "#a6adc8", "fontSize": "9px", "fontFamily": mono}}}
+        if lower is not None:
+            yaxis["min"] = lower
+        if upper is not None:
+            yaxis["max"] = upper
+        chart = {
+            "type": "custom:apexcharts-card", "graph_span": "30d", "span": {"end": "day"},
+            "header": {"show": False},
+            "apex_config": {
+                "chart": {"height": 168, "toolbar": {"show": False}, "background": "transparent",
+                          "animations": {"enabled": False}, "parentHeightOffset": 0},
+                "dataLabels": {"enabled": False},
+                "stroke": {"curve": "straight"}, "markers": {"size": 2, "strokeWidth": 0},
+                "grid": {"show": True, "borderColor": "rgba(166,173,200,0.12)", "strokeDashArray": 3,
+                         "padding": {"top": 4, "left": 4, "right": 6, "bottom": 0}},
+                "xaxis": {"axisBorder": {"show": False}, "axisTicks": {"show": False},
+                          "labels": {"style": {"colors": "#a6adc8", "fontSize": "9px", "fontFamily": mono}}},
+                "yaxis": yaxis,
+                "legend": {"show": len(series) > 1, "fontSize": "11px", "labels": {"colors": "#a6adc8"},
+                           "markers": {"width": 8, "height": 8}},
+                "tooltip": {"enabled": True, "theme": "dark"}},
+            "series": [
+                {"entity": entity, "name": name, "type": "line", "color": color, "stroke_width": 2,
+                 "statistics": {"type": stat, "period": "day", "align": "start"},
+                 "float_precision": 0, "unit": " " + unit, "show": {"legend_value": False}}
+                for stat, name, color in series],
+            "update_interval": "15min", "show": {"loading": False}}
+        return self.stack(head, chart)
+
+    def bars(self, key, label, entity, accent, unit, show_state=True):
+        head = {"type": "custom:button-card", "template": "aurora_plot_header", "entity": entity,
+                "name": self.t[key], "label": self.t[label], "state_display": PLOT_STATE,
+                "variables": {"accent": accent}}
+        if not show_state:
+            # the chart header already carries the 30-day total; the odometer reading sits in a tile
+            head["show_state"] = False
         mono = "ui-monospace, SF Mono, Menlo, monospace"
         chart = {
             "type": "custom:apexcharts-card", "graph_span": "30d", "span": {"end": "day"},
@@ -393,24 +433,21 @@ class Builder:
         tyres = [(self.e("sensor", "tyre_pressure_" + w), self.t[k], c) for w, k, c in (
             ("front_left", "tfl", GREEN), ("front_right", "tfr", SKY), ("rear_left", "trl", PEACH),
             ("rear_right", "trr", MAUVE))]
-        odo = self.plot("p_odo", "l_odo", [(self.e("sensor", "odometer"), self.t["odo"], PINK)], PINK, 720, 0.5)
         cards = [
             self.plot("p_soc7", "l_soc7", [(b, self.t["soc"], GREEN)], GREEN, 168, 2, lower=0, upper=100),
-            self.plot("p_soc30", "l_soc30", [(b, self.t["soc"], GREEN)], GREEN, 720, 0.5, lower=0, upper=100),
+            self.daily("p_soc30", "l_soc30", b, [("min", self.t["lo"], PEACH), ("max", self.t["hi"], GREEN)], GREEN, "%", 0, 100),
             self.plot("p_rng7", "l_rng7", [(r, self.t["range"], TEAL)], TEAL, 168, 2, lower=0),
-            self.plot("p_rng30", "l_rng30", [(r, self.t["range"], TEAL)], TEAL, 720, 0.5, lower=0),
+            self.daily("p_rng30", "l_rng30", r, [("mean", self.t["avg"], TEAL)], TEAL, "km", 0, None),
             self.plot("p_pwr", "l_pwr", [(self.e("sensor", "charge_power"), self.t["power"], GREEN)], GREEN, 168, 6, lower=0),
             self.plot("p_tmp", "l_tmp", [(self.e("sensor", "cabin_temperature"), self.t["cabin"], SKY),
                                          (self.e("sensor", "weather_at_vehicle"), self.t["outside"], BLUE)],
                       SKY, 168, 2, legend=True),
             self.plot("p_tyre", "l_tyre", tyres, MAUVE, 168, 2, legend=True),
-            odo,
-            self.bars("p_km", "l_km", self.e("sensor", "odometer"), BLUE, "km"),
+            self.bars("p_km", "l_km", self.e("sensor", "odometer"), BLUE, "km", show_state=False),
+            self.bars("p_park", "l_park", self.e("sensor", "parked_consumption"), PEACH, "kWh"),
         ]
         if self.charger:
             cards.append(self.bars("p_kwh", "l_kwh", self.charger, GREEN, "kWh"))
-        else:
-            cards = [c for c in cards if c is not odo]  # keep the two-column grid even
         return cards
 
     def view(self, path):
@@ -425,8 +462,11 @@ class Builder:
         blocks = {"type": "grid", "grid_options": {"columns": "full"}, "columns": 2, "square": False,
                   "cards": [self.battery(), self.sessions(), self.climate(), self.doors(),
                             self.service(), self.software()]}
+        charts = self.trends()
+        # an odd chart gets a row of its own instead of leaving a hole next to it
+        tail = [dict(charts.pop(), grid_options={"columns": "full"})] if len(charts) % 2 else []
         trends = {"type": "grid", "grid_options": {"columns": "full"}, "columns": 2, "square": False,
-                  "cards": self.trends()}
+                  "cards": charts}
         return {
             "title": t["view"], "path": path, "icon": "mdi:car-electric", "theme": "Aurora",
             "type": "sections", "max_columns": 3,
@@ -436,7 +476,7 @@ class Builder:
                     title_card, hero, blocks]},
                 {"type": "grid", "column_span": 3, "cards": [
                     {"type": "heading", "heading": t["trends"], "heading_style": "title", "icon": "mdi:chart-areaspline"},
-                    trends]},
+                    trends] + tail},
             ],
         }
 

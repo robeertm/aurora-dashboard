@@ -408,6 +408,13 @@ whose entity does not exist show a dash. The suffixes it reads:
 | Service | `next_maintenance` (state = days left; attributes `km_remaining`, `next_date`, `range_days`, `range_distance`) |
 | Software and connection | `xos_version`, `ota_status`, `ota_last_checked`, `ota_update`, `vehicle_identity`, `polling_status`, `next_poll`, `last_renewal`, `remote_capabilities` |
 
+**Trends.** The 7-day lines come from the recorder history; the 30-day charts
+(lowest/highest charge level and average range per day, kilometres driven,
+energy lost while parked, home charging) come from long-term statistics, because
+the short-term history is purged after 10 days by default. They need
+`state_class` on the sensors (`measurement` for charge level and range,
+`total_increasing` for odometer and parked consumption).
+
 **Location** is shown only as the zone name (*home*, *away* or a zone) — never
 coordinates.
 

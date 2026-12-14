@@ -1018,7 +1018,7 @@ button_card_templates:
       dec: ''
       car: car
       alert: ''
-    state_display: "[[[\n  const lang = String((hass.locale && hass.locale.language) || hass.language || 'en');\n  const de = lang.toLowerCase().startsWith('de');\n  const nf = (x, d) => { let n = parseFloat(Number(x).toFixed(d)); if (n === 0) n = 0;\n    try { return new Intl.NumberFormat(lang, {maximumFractionDigits: d}).format(n); } catch (e) { return String(n); } };\n  const hm = (d) => d.toLocaleTimeString(lang, {hour: '2-digit', minute: '2-digit'});\n  const W = de\n    ? {Disconnected: 'Getrennt', Idle: 'Bereit', Charging: 'Lädt', Closed: 'Zu', Open: 'Offen', Connected: 'Verbunden',\n       'Up to date': 'Aktuell', Standby: 'Standby', Dynamic: 'Dynamisch', Active: 'Aktiv', Parked: 'Geparkt',\n       Silent: 'Still', Escalated: 'Nachgefragt', Reconnecting: 'Verbindet', enabled: 'An', disabled: 'Aus',\n       home: 'Zu Hause', not_home: 'Unterwegs', true: 'Ja', false: 'Nein'}\n    : {Disconnected: 'Unplugged', enabled: 'On', disabled: 'Off', home: 'Home', not_home: 'Away', true: 'Yes', false: 'No'};\n  /* weather words of the car's own weather service, short enough for a tile */\n  const SKY = de\n    ? {sunny: 'Sonnig', clear: 'Klar', 'partly cloudy': 'Wolkig', cloudy: 'Bewölkt', overcast: 'Bedeckt', fog: 'Nebel',\n       haze: 'Dunst', mist: 'Dunst', drizzle: 'Niesel', shower: 'Schauer', showers: 'Schauer', thunderstorm: 'Gewitter',\n       rain: 'Regen', snow: 'Schnee', sleet: 'Schneeregen', hail: 'Hagel', windy: 'Windig', dust: 'Staub', sand: 'Sand'}\n    : {};\n  const sky = (t) => {\n    const s = String(t).toLowerCase().trim();\n    const m = s.match(/^(light|moderate|heavy|very heavy|extreme)\\s+(.*)$/);\n    const base = m ? m[2] : s;\n    const w = SKY[base] || SKY[base.replace(/s$/, '')];\n    if (!de) return m && m[1] !== 'moderate' ? t : (m ? base.charAt(0).toUpperCase() + base.slice(1) : t);\n    if (!w) return t;\n    if (!m || m[1] === 'moderate') return w;\n    return (m[1] === 'light' ? 'Etwas ' : 'Viel ') + w;\n  };\n  const f = variables.fmt || '';\n  let st = variables.attr ? entity?.attributes?.[variables.attr] : entity?.state;\n  if (st === null || st === undefined || st === '' || st === 'unknown' || st === 'unavailable' || st === 'none') return '—';\n  const x = parseFloat(st);\n  if (f === 'bar') { if (isNaN(x)) return '—'; try { return new Intl.NumberFormat(lang, {minimumFractionDigits: 2, maximumFractionDigits: 2}).format(x / 100) + ' bar'; } catch (e) { return (x / 100).toFixed(2) + ' bar'; } }\n  if (f === 'level') return isNaN(x) ? '—' : x === 0 ? (de ? 'Aus' : 'Off') : (de ? 'Stufe ' : 'Level ') + nf(x, 0);\n  if (f === 'onoff') return isNaN(x) ? '—' : x === 0 ? (de ? 'Aus' : 'Off') : (de ? 'An' : 'On');\n  if (f === 'min') { if (isNaN(x)) return '—'; const h = Math.floor(x / 60), m = Math.round(x % 60);\n    return h ? h + ' h ' + String(m).padStart(2, '0') + ' min' : m + ' min'; }\n  if (f === 'sec') { if (isNaN(x)) return '—'; return x < 60 ? nf(x, 0) + ' s' : nf(x / 60, 0) + ' min'; }\n  if (f === 'eta') { if (isNaN(x) || x <= 0) return '—'; return hm(new Date(Date.now() + x * 60000)); }\n  if (f === 'time' || f === 'date') { const d = new Date(String(st).replace(' ', 'T')); if (isNaN(d)) return String(st);\n    if (f === 'date') return d.toLocaleDateString(lang, {day: '2-digit', month: '2-digit', year: 'numeric'});\n    return new Date().toDateString() === d.toDateString() ? hm(d)\n      : d.toLocaleDateString(lang, {day: '2-digit', month: '2-digit'}) + ' ' + hm(d); }\n  if (f === 'compass') { if (isNaN(x)) return '—';\n    const R = de ? ['N', 'NNO', 'NO', 'ONO', 'O', 'OSO', 'SO', 'SSO', 'S', 'SSW', 'SW', 'WSW', 'W', 'WNW', 'NW', 'NNW']\n                 : ['N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE', 'S', 'SSW', 'SW', 'WSW', 'W', 'WNW', 'NW', 'NNW'];\n    return R[Math.round((((x % 360) + 360) % 360) / 22.5) % 16] + ' · ' + nf(x, 0) + '°'; }\n  if (f === 'version') return String(st).replace(/^[^0-9]*/, '') || String(st);\n  if (f === 'short') return String(st).replace(/\\s*\\(.*\\)\\s*$/, '');\n  if (f === 'text') return String(st);\n  if (f === 'sky') return sky(st);\n  if (f === 'count') { const m = String(st).match(/-?\\d+/); return m ? nf(parseFloat(m[0]), 0) : String(st); }\n  if (f === 'perkm') {\n    /* what the car's own range implies: usable energy at this charge level over the range */\n    const P = variables.car || 'car';\n    const s = states['sensor.' + P + '_battery'], pc = states['sensor.' + P + '_parked_consumption'];\n    const soc = s ? parseFloat(s.state) : NaN;\n    const cap = pc && pc.attributes ? parseFloat(pc.attributes.usable_battery_kwh) : NaN;\n    if (isNaN(x) || x <= 0 || isNaN(soc) || isNaN(cap)) return '—';\n    return nf(cap * soc / 100 / x * 100, 1) + ' kWh'; }\n  if (f === 'word' || isNaN(x)) {\n    if (W[st] !== undefined) return W[st];\n    if (f === 'word' || variables.attr) return String(st);\n    try { return hass.formatEntityState(entity); } catch (e) { return String(st); } }\n  const a = Math.abs(x);\n  const dec = variables.dec !== '' && variables.dec !== undefined ? Number(variables.dec) : (a >= 100 ? 0 : a >= 10 ? 1 : 2);\n  let u = variables.unit !== '' && variables.unit !== undefined ? variables.unit : (variables.attr ? '' : entity?.attributes?.unit_of_measurement);\n  if (u === 'days' && de) u = 'Tage';\n  return nf(x, dec) + (u ? ' ' + u : '');\n]]]\n"
+    state_display: "[[[\n  const lang = String((hass.locale && hass.locale.language) || hass.language || 'en');\n  const de = lang.toLowerCase().startsWith('de');\n  const nf = (x, d) => { let n = parseFloat(Number(x).toFixed(d)); if (n === 0) n = 0;\n    try { return new Intl.NumberFormat(lang, {maximumFractionDigits: d}).format(n); } catch (e) { return String(n); } };\n  const hm = (d) => d.toLocaleTimeString(lang, {hour: '2-digit', minute: '2-digit'});\n  const W = de\n    ? {Disconnected: 'Getrennt', Idle: 'Bereit', Charging: 'Lädt', Closed: 'Zu', Open: 'Offen', Connected: 'Verbunden',\n       'Up to date': 'Aktuell', Standby: 'Standby', Dynamic: 'Dynamisch', Active: 'Aktiv', Parked: 'Geparkt',\n       Silent: 'Still', Escalated: 'Nachgefragt', Reconnecting: 'Verbindet', enabled: 'An', disabled: 'Aus',\n       home: 'Zu Hause', not_home: 'Unterwegs', true: 'Ja', false: 'Nein'}\n    : {Disconnected: 'Unplugged', enabled: 'On', disabled: 'Off', home: 'Home', not_home: 'Away', true: 'Yes', false: 'No'};\n  /* weather words of the car's own weather service, short enough for a tile */\n  const SKY = de\n    ? {sunny: 'Sonnig', clear: 'Klar', 'partly cloudy': 'Wolkig', cloudy: 'Bewölkt', overcast: 'Bedeckt', fog: 'Nebel',\n       haze: 'Dunst', mist: 'Dunst', drizzle: 'Niesel', shower: 'Schauer', showers: 'Schauer', thunderstorm: 'Gewitter',\n       rain: 'Regen', snow: 'Schnee', sleet: 'Schneeregen', hail: 'Hagel', windy: 'Windig', dust: 'Staub', sand: 'Sand'}\n    : {};\n  const sky = (t) => {\n    const s = String(t).toLowerCase().trim();\n    const m = s.match(/^(light|moderate|heavy|very heavy|extreme)\\s+(.*)$/);\n    const base = m ? m[2] : s;\n    const w = SKY[base] || SKY[base.replace(/s$/, '')];\n    if (!de) return m && m[1] !== 'moderate' ? t : (m ? base.charAt(0).toUpperCase() + base.slice(1) : t);\n    if (!w) return t;\n    if (!m || m[1] === 'moderate') return w;\n    return (m[1] === 'light' ? 'Etwas ' : 'Viel ') + w;\n  };\n  const f = variables.fmt || '';\n  let st = variables.attr ? entity?.attributes?.[variables.attr] : entity?.state;\n  if (st === null || st === undefined || st === '' || st === 'unknown' || st === 'unavailable' || st === 'none') return '—';\n  const x = parseFloat(st);\n  if (f === 'run') return st === 'on' ? (de ? 'Läuft' : 'Running') : st === 'off' ? (de ? 'Aus' : 'Off') : String(st);\n  if (f === 'bar') { if (isNaN(x)) return '—'; try { return new Intl.NumberFormat(lang, {minimumFractionDigits: 2, maximumFractionDigits: 2}).format(x / 100) + ' bar'; } catch (e) { return (x / 100).toFixed(2) + ' bar'; } }\n  if (f === 'level') return isNaN(x) ? '—' : x === 0 ? (de ? 'Aus' : 'Off') : (de ? 'Stufe ' : 'Level ') + nf(x, 0);\n  if (f === 'onoff') return isNaN(x) ? '—' : x === 0 ? (de ? 'Aus' : 'Off') : (de ? 'An' : 'On');\n  if (f === 'min') { if (isNaN(x)) return '—'; const h = Math.floor(x / 60), m = Math.round(x % 60);\n    return h ? h + ' h ' + String(m).padStart(2, '0') + ' min' : m + ' min'; }\n  if (f === 'sec') { if (isNaN(x)) return '—'; return x < 60 ? nf(x, 0) + ' s' : nf(x / 60, 0) + ' min'; }\n  if (f === 'eta') { if (isNaN(x) || x <= 0) return '—'; return hm(new Date(Date.now() + x * 60000)); }\n  if (f === 'time' || f === 'date') { const d = new Date(String(st).replace(' ', 'T')); if (isNaN(d)) return String(st);\n    if (f === 'date') return d.toLocaleDateString(lang, {day: '2-digit', month: '2-digit', year: 'numeric'});\n    return new Date().toDateString() === d.toDateString() ? hm(d)\n      : d.toLocaleDateString(lang, {day: '2-digit', month: '2-digit'}) + ' ' + hm(d); }\n  if (f === 'compass') { if (isNaN(x)) return '—';\n    const R = de ? ['N', 'NNO', 'NO', 'ONO', 'O', 'OSO', 'SO', 'SSO', 'S', 'SSW', 'SW', 'WSW', 'W', 'WNW', 'NW', 'NNW']\n                 : ['N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE', 'S', 'SSW', 'SW', 'WSW', 'W', 'WNW', 'NW', 'NNW'];\n    return R[Math.round((((x % 360) + 360) % 360) / 22.5) % 16] + ' · ' + nf(x, 0) + '°'; }\n  if (f === 'version') return String(st).replace(/^[^0-9]*/, '') || String(st);\n  if (f === 'short') return String(st).replace(/\\s*\\(.*\\)\\s*$/, '');\n  if (f === 'text') return String(st);\n  if (f === 'sky') return sky(st);\n  if (f === 'count') { const m = String(st).match(/-?\\d+/); return m ? nf(parseFloat(m[0]), 0) : String(st); }\n  if (f === 'perkm') {\n    /* what the car's own range implies: usable energy at this charge level over the range */\n    const P = variables.car || 'car';\n    const s = states['sensor.' + P + '_battery'], pc = states['sensor.' + P + '_parked_consumption'];\n    const soc = s ? parseFloat(s.state) : NaN;\n    const cap = pc && pc.attributes ? parseFloat(pc.attributes.usable_battery_kwh) : NaN;\n    if (isNaN(x) || x <= 0 || isNaN(soc) || isNaN(cap)) return '—';\n    return nf(cap * soc / 100 / x * 100, 1) + ' kWh'; }\n  if (f === 'word' || isNaN(x)) {\n    if (W[st] !== undefined) return W[st];\n    if (f === 'word' || variables.attr) return String(st);\n    try { return hass.formatEntityState(entity); } catch (e) { return String(st); } }\n  const a = Math.abs(x);\n  const dec = variables.dec !== '' && variables.dec !== undefined ? Number(variables.dec) : (a >= 100 ? 0 : a >= 10 ? 1 : 2);\n  let u = variables.unit !== '' && variables.unit !== undefined ? variables.unit : (variables.attr ? '' : entity?.attributes?.unit_of_measurement);\n  if (u === 'days' && de) u = 'Tage';\n  return nf(x, dec) + (u ? ' ' + u : '');\n]]]\n"
     styles:
       icon:
       - color: '[[[ return (variables.alert && entity?.state === variables.alert) ? ''#fab387'' : variables.accent; ]]]'
@@ -4041,7 +4041,7 @@ views:
       template: aurora_view_title
       name: Car
       icon: mdi:car-electric
-      label: Vehicle · everything at a glance
+      label: Everything at a glance
       variables:
         accent: '#a6e3a1'
       grid_options:
@@ -4384,7 +4384,7 @@ views:
               accent: '#89dceb'
               accent_bg: rgba(137,220,235,0.10)
               car: car
-              fmt: state
+              fmt: run
           - type: custom:button-card
             template: aurora_car_value
             entity: binary_sensor.car_climate_auto
@@ -5023,9 +5023,11 @@ views:
           label: Battery level in percent — rises while charging, falls while driving
           state_display: "[[[\n  const v = parseFloat(entity?.state);\n  if (isNaN(v)) return '—';\n \
             \ const lang = String((hass.locale && hass.locale.language) || hass.language || 'en');\n \
-            \ const u = entity?.attributes?.unit_of_measurement || '';\n  let txt; try { txt = new Intl.NumberFormat(lang,\
-            \ {maximumFractionDigits: Math.abs(v) >= 100 ? 0 : 1}).format(v); } catch (e) { txt = String(v);\
-            \ }\n  return txt + (u ? ' ' + u : '');\n]]]\n"
+            \ const u = entity?.attributes?.unit_of_measurement || '';\n  if (u === 'kPa') { try { return\
+            \ new Intl.NumberFormat(lang, {minimumFractionDigits: 2, maximumFractionDigits: 2}).format(v\
+            \ / 100) + ' bar'; } catch (e) { return (v / 100).toFixed(2) + ' bar'; } }\n  let txt; try\
+            \ { txt = new Intl.NumberFormat(lang, {maximumFractionDigits: Math.abs(v) >= 100 ? 0 : 1}).format(v);\
+            \ } catch (e) { txt = String(v); }\n  return txt + (u ? ' ' + u : '');\n]]]\n"
           variables:
             accent: '#a6e3a1'
         - type: custom:mini-graph-card
@@ -5057,36 +5059,109 @@ views:
           template: aurora_plot_header
           entity: sensor.car_battery
           name: Charge level · 30 d
-          label: 'One month: how deep the battery goes before it is charged again'
+          label: Lowest and highest level per day — how deep it goes before charging
           state_display: "[[[\n  const v = parseFloat(entity?.state);\n  if (isNaN(v)) return '—';\n \
             \ const lang = String((hass.locale && hass.locale.language) || hass.language || 'en');\n \
-            \ const u = entity?.attributes?.unit_of_measurement || '';\n  let txt; try { txt = new Intl.NumberFormat(lang,\
-            \ {maximumFractionDigits: Math.abs(v) >= 100 ? 0 : 1}).format(v); } catch (e) { txt = String(v);\
-            \ }\n  return txt + (u ? ' ' + u : '');\n]]]\n"
+            \ const u = entity?.attributes?.unit_of_measurement || '';\n  if (u === 'kPa') { try { return\
+            \ new Intl.NumberFormat(lang, {minimumFractionDigits: 2, maximumFractionDigits: 2}).format(v\
+            \ / 100) + ' bar'; } catch (e) { return (v / 100).toFixed(2) + ' bar'; } }\n  let txt; try\
+            \ { txt = new Intl.NumberFormat(lang, {maximumFractionDigits: Math.abs(v) >= 100 ? 0 : 1}).format(v);\
+            \ } catch (e) { txt = String(v); }\n  return txt + (u ? ' ' + u : '');\n]]]\n"
           variables:
             accent: '#a6e3a1'
-        - type: custom:mini-graph-card
-          entities:
+        - type: custom:apexcharts-card
+          graph_span: 30d
+          span:
+            end: day
+          header:
+            show: false
+          apex_config:
+            chart:
+              height: 168
+              toolbar:
+                show: false
+              background: transparent
+              animations:
+                enabled: false
+              parentHeightOffset: 0
+            dataLabels:
+              enabled: false
+            stroke:
+              curve: straight
+            markers:
+              size: 2
+              strokeWidth: 0
+            grid:
+              show: true
+              borderColor: rgba(166,173,200,0.12)
+              strokeDashArray: 3
+              padding:
+                top: 4
+                left: 4
+                right: 6
+                bottom: 0
+            xaxis:
+              axisBorder:
+                show: false
+              axisTicks:
+                show: false
+              labels:
+                style:
+                  colors: '#a6adc8'
+                  fontSize: 9px
+                  fontFamily: ui-monospace, SF Mono, Menlo, monospace
+            yaxis:
+              show: true
+              decimalsInFloat: 0
+              tickAmount: 2
+              labels:
+                style:
+                  colors: '#a6adc8'
+                  fontSize: 9px
+                  fontFamily: ui-monospace, SF Mono, Menlo, monospace
+              min: 0
+              max: 100
+            legend:
+              show: true
+              fontSize: 11px
+              labels:
+                colors: '#a6adc8'
+              markers:
+                width: 8
+                height: 8
+            tooltip:
+              enabled: true
+              theme: dark
+          series:
           - entity: sensor.car_battery
-            name: Charge
+            name: Lowest
+            type: line
+            color: '#fab387'
+            stroke_width: 2
+            statistics:
+              type: min
+              period: day
+              align: start
+            float_precision: 0
+            unit: ' %'
+            show:
+              legend_value: false
+          - entity: sensor.car_battery
+            name: Highest
+            type: line
             color: '#a6e3a1'
-          hours_to_show: 720
-          points_per_hour: 0.5
-          line_width: 1
-          animate: false
-          hour24: true
+            stroke_width: 2
+            statistics:
+              type: max
+              period: day
+              align: start
+            float_precision: 0
+            unit: ' %'
+            show:
+              legend_value: false
+          update_interval: 15min
           show:
-            name: false
-            icon: false
-            state: false
-            legend: false
-            fill: fade
-            labels: true
-            extrema: false
-          smoothing: false
-          height: 146
-          lower_bound: 0
-          upper_bound: 100
+            loading: false
       - type: custom:stack-in-card
         mode: vertical
         cards:
@@ -5097,9 +5172,11 @@ views:
           label: Range the car itself expects at the current level
           state_display: "[[[\n  const v = parseFloat(entity?.state);\n  if (isNaN(v)) return '—';\n \
             \ const lang = String((hass.locale && hass.locale.language) || hass.language || 'en');\n \
-            \ const u = entity?.attributes?.unit_of_measurement || '';\n  let txt; try { txt = new Intl.NumberFormat(lang,\
-            \ {maximumFractionDigits: Math.abs(v) >= 100 ? 0 : 1}).format(v); } catch (e) { txt = String(v);\
-            \ }\n  return txt + (u ? ' ' + u : '');\n]]]\n"
+            \ const u = entity?.attributes?.unit_of_measurement || '';\n  if (u === 'kPa') { try { return\
+            \ new Intl.NumberFormat(lang, {minimumFractionDigits: 2, maximumFractionDigits: 2}).format(v\
+            \ / 100) + ' bar'; } catch (e) { return (v / 100).toFixed(2) + ' bar'; } }\n  let txt; try\
+            \ { txt = new Intl.NumberFormat(lang, {maximumFractionDigits: Math.abs(v) >= 100 ? 0 : 1}).format(v);\
+            \ } catch (e) { txt = String(v); }\n  return txt + (u ? ' ' + u : '');\n]]]\n"
           variables:
             accent: '#94e2d5'
         - type: custom:mini-graph-card
@@ -5130,35 +5207,95 @@ views:
           template: aurora_plot_header
           entity: sensor.car_range
           name: Range · 30 d
-          label: Range over a month — winter and summer show here
+          label: Average range per day — winter and summer show here
           state_display: "[[[\n  const v = parseFloat(entity?.state);\n  if (isNaN(v)) return '—';\n \
             \ const lang = String((hass.locale && hass.locale.language) || hass.language || 'en');\n \
-            \ const u = entity?.attributes?.unit_of_measurement || '';\n  let txt; try { txt = new Intl.NumberFormat(lang,\
-            \ {maximumFractionDigits: Math.abs(v) >= 100 ? 0 : 1}).format(v); } catch (e) { txt = String(v);\
-            \ }\n  return txt + (u ? ' ' + u : '');\n]]]\n"
+            \ const u = entity?.attributes?.unit_of_measurement || '';\n  if (u === 'kPa') { try { return\
+            \ new Intl.NumberFormat(lang, {minimumFractionDigits: 2, maximumFractionDigits: 2}).format(v\
+            \ / 100) + ' bar'; } catch (e) { return (v / 100).toFixed(2) + ' bar'; } }\n  let txt; try\
+            \ { txt = new Intl.NumberFormat(lang, {maximumFractionDigits: Math.abs(v) >= 100 ? 0 : 1}).format(v);\
+            \ } catch (e) { txt = String(v); }\n  return txt + (u ? ' ' + u : '');\n]]]\n"
           variables:
             accent: '#94e2d5'
-        - type: custom:mini-graph-card
-          entities:
+        - type: custom:apexcharts-card
+          graph_span: 30d
+          span:
+            end: day
+          header:
+            show: false
+          apex_config:
+            chart:
+              height: 168
+              toolbar:
+                show: false
+              background: transparent
+              animations:
+                enabled: false
+              parentHeightOffset: 0
+            dataLabels:
+              enabled: false
+            stroke:
+              curve: straight
+            markers:
+              size: 2
+              strokeWidth: 0
+            grid:
+              show: true
+              borderColor: rgba(166,173,200,0.12)
+              strokeDashArray: 3
+              padding:
+                top: 4
+                left: 4
+                right: 6
+                bottom: 0
+            xaxis:
+              axisBorder:
+                show: false
+              axisTicks:
+                show: false
+              labels:
+                style:
+                  colors: '#a6adc8'
+                  fontSize: 9px
+                  fontFamily: ui-monospace, SF Mono, Menlo, monospace
+            yaxis:
+              show: true
+              decimalsInFloat: 0
+              tickAmount: 2
+              labels:
+                style:
+                  colors: '#a6adc8'
+                  fontSize: 9px
+                  fontFamily: ui-monospace, SF Mono, Menlo, monospace
+              min: 0
+            legend:
+              show: false
+              fontSize: 11px
+              labels:
+                colors: '#a6adc8'
+              markers:
+                width: 8
+                height: 8
+            tooltip:
+              enabled: true
+              theme: dark
+          series:
           - entity: sensor.car_range
-            name: Range
+            name: Average
+            type: line
             color: '#94e2d5'
-          hours_to_show: 720
-          points_per_hour: 0.5
-          line_width: 1
-          animate: false
-          hour24: true
+            stroke_width: 2
+            statistics:
+              type: mean
+              period: day
+              align: start
+            float_precision: 0
+            unit: ' km'
+            show:
+              legend_value: false
+          update_interval: 15min
           show:
-            name: false
-            icon: false
-            state: false
-            legend: false
-            fill: fade
-            labels: true
-            extrema: false
-          smoothing: false
-          height: 146
-          lower_bound: 0
+            loading: false
       - type: custom:stack-in-card
         mode: vertical
         cards:
@@ -5169,9 +5306,11 @@ views:
           label: Charging power in kW; each block is one charge
           state_display: "[[[\n  const v = parseFloat(entity?.state);\n  if (isNaN(v)) return '—';\n \
             \ const lang = String((hass.locale && hass.locale.language) || hass.language || 'en');\n \
-            \ const u = entity?.attributes?.unit_of_measurement || '';\n  let txt; try { txt = new Intl.NumberFormat(lang,\
-            \ {maximumFractionDigits: Math.abs(v) >= 100 ? 0 : 1}).format(v); } catch (e) { txt = String(v);\
-            \ }\n  return txt + (u ? ' ' + u : '');\n]]]\n"
+            \ const u = entity?.attributes?.unit_of_measurement || '';\n  if (u === 'kPa') { try { return\
+            \ new Intl.NumberFormat(lang, {minimumFractionDigits: 2, maximumFractionDigits: 2}).format(v\
+            \ / 100) + ' bar'; } catch (e) { return (v / 100).toFixed(2) + ' bar'; } }\n  let txt; try\
+            \ { txt = new Intl.NumberFormat(lang, {maximumFractionDigits: Math.abs(v) >= 100 ? 0 : 1}).format(v);\
+            \ } catch (e) { txt = String(v); }\n  return txt + (u ? ' ' + u : '');\n]]]\n"
           variables:
             accent: '#a6e3a1'
         - type: custom:mini-graph-card
@@ -5205,9 +5344,11 @@ views:
           label: Cabin temperature and the weather at the car
           state_display: "[[[\n  const v = parseFloat(entity?.state);\n  if (isNaN(v)) return '—';\n \
             \ const lang = String((hass.locale && hass.locale.language) || hass.language || 'en');\n \
-            \ const u = entity?.attributes?.unit_of_measurement || '';\n  let txt; try { txt = new Intl.NumberFormat(lang,\
-            \ {maximumFractionDigits: Math.abs(v) >= 100 ? 0 : 1}).format(v); } catch (e) { txt = String(v);\
-            \ }\n  return txt + (u ? ' ' + u : '');\n]]]\n"
+            \ const u = entity?.attributes?.unit_of_measurement || '';\n  if (u === 'kPa') { try { return\
+            \ new Intl.NumberFormat(lang, {minimumFractionDigits: 2, maximumFractionDigits: 2}).format(v\
+            \ / 100) + ' bar'; } catch (e) { return (v / 100).toFixed(2) + ' bar'; } }\n  let txt; try\
+            \ { txt = new Intl.NumberFormat(lang, {maximumFractionDigits: Math.abs(v) >= 100 ? 0 : 1}).format(v);\
+            \ } catch (e) { txt = String(v); }\n  return txt + (u ? ' ' + u : '');\n]]]\n"
           variables:
             accent: '#89dceb'
         - type: custom:mini-graph-card
@@ -5243,9 +5384,11 @@ views:
           label: All four wheels in kPa — one line drifting away means a slow leak
           state_display: "[[[\n  const v = parseFloat(entity?.state);\n  if (isNaN(v)) return '—';\n \
             \ const lang = String((hass.locale && hass.locale.language) || hass.language || 'en');\n \
-            \ const u = entity?.attributes?.unit_of_measurement || '';\n  let txt; try { txt = new Intl.NumberFormat(lang,\
-            \ {maximumFractionDigits: Math.abs(v) >= 100 ? 0 : 1}).format(v); } catch (e) { txt = String(v);\
-            \ }\n  return txt + (u ? ' ' + u : '');\n]]]\n"
+            \ const u = entity?.attributes?.unit_of_measurement || '';\n  if (u === 'kPa') { try { return\
+            \ new Intl.NumberFormat(lang, {minimumFractionDigits: 2, maximumFractionDigits: 2}).format(v\
+            \ / 100) + ' bar'; } catch (e) { return (v / 100).toFixed(2) + ' bar'; } }\n  let txt; try\
+            \ { txt = new Intl.NumberFormat(lang, {maximumFractionDigits: Math.abs(v) >= 100 ? 0 : 1}).format(v);\
+            \ } catch (e) { txt = String(v); }\n  return txt + (u ? ' ' + u : '');\n]]]\n"
           variables:
             accent: '#cba6f7'
         - type: custom:mini-graph-card
@@ -5283,50 +5426,18 @@ views:
         - type: custom:button-card
           template: aurora_plot_header
           entity: sensor.car_odometer
-          name: Odometer · 30 d
-          label: Odometer reading
-          state_display: "[[[\n  const v = parseFloat(entity?.state);\n  if (isNaN(v)) return '—';\n \
-            \ const lang = String((hass.locale && hass.locale.language) || hass.language || 'en');\n \
-            \ const u = entity?.attributes?.unit_of_measurement || '';\n  let txt; try { txt = new Intl.NumberFormat(lang,\
-            \ {maximumFractionDigits: Math.abs(v) >= 100 ? 0 : 1}).format(v); } catch (e) { txt = String(v);\
-            \ }\n  return txt + (u ? ' ' + u : '');\n]]]\n"
-          variables:
-            accent: '#f5c2e7'
-        - type: custom:mini-graph-card
-          entities:
-          - entity: sensor.car_odometer
-            name: Odometer
-            color: '#f5c2e7'
-          hours_to_show: 720
-          points_per_hour: 0.5
-          line_width: 1
-          animate: false
-          hour24: true
-          show:
-            name: false
-            icon: false
-            state: false
-            legend: false
-            fill: fade
-            labels: true
-            extrema: false
-          smoothing: false
-          height: 146
-      - type: custom:stack-in-card
-        mode: vertical
-        cards:
-        - type: custom:button-card
-          template: aurora_plot_header
-          entity: sensor.car_odometer
           name: Distance per day · 30 d
           label: Kilometres driven per day
           state_display: "[[[\n  const v = parseFloat(entity?.state);\n  if (isNaN(v)) return '—';\n \
             \ const lang = String((hass.locale && hass.locale.language) || hass.language || 'en');\n \
-            \ const u = entity?.attributes?.unit_of_measurement || '';\n  let txt; try { txt = new Intl.NumberFormat(lang,\
-            \ {maximumFractionDigits: Math.abs(v) >= 100 ? 0 : 1}).format(v); } catch (e) { txt = String(v);\
-            \ }\n  return txt + (u ? ' ' + u : '');\n]]]\n"
+            \ const u = entity?.attributes?.unit_of_measurement || '';\n  if (u === 'kPa') { try { return\
+            \ new Intl.NumberFormat(lang, {minimumFractionDigits: 2, maximumFractionDigits: 2}).format(v\
+            \ / 100) + ' bar'; } catch (e) { return (v / 100).toFixed(2) + ' bar'; } }\n  let txt; try\
+            \ { txt = new Intl.NumberFormat(lang, {maximumFractionDigits: Math.abs(v) >= 100 ? 0 : 1}).format(v);\
+            \ } catch (e) { txt = String(v); }\n  return txt + (u ? ' ' + u : '');\n]]]\n"
           variables:
             accent: '#89b4fa'
+          show_state: false
         - type: custom:apexcharts-card
           graph_span: 30d
           span:
@@ -5414,14 +5525,115 @@ views:
         cards:
         - type: custom:button-card
           template: aurora_plot_header
+          entity: sensor.car_parked_consumption
+          name: Parked loss per day · 30 d
+          label: Energy the parked car used per day (standby, guard, climate)
+          state_display: "[[[\n  const v = parseFloat(entity?.state);\n  if (isNaN(v)) return '—';\n \
+            \ const lang = String((hass.locale && hass.locale.language) || hass.language || 'en');\n \
+            \ const u = entity?.attributes?.unit_of_measurement || '';\n  if (u === 'kPa') { try { return\
+            \ new Intl.NumberFormat(lang, {minimumFractionDigits: 2, maximumFractionDigits: 2}).format(v\
+            \ / 100) + ' bar'; } catch (e) { return (v / 100).toFixed(2) + ' bar'; } }\n  let txt; try\
+            \ { txt = new Intl.NumberFormat(lang, {maximumFractionDigits: Math.abs(v) >= 100 ? 0 : 1}).format(v);\
+            \ } catch (e) { txt = String(v); }\n  return txt + (u ? ' ' + u : '');\n]]]\n"
+          variables:
+            accent: '#fab387'
+        - type: custom:apexcharts-card
+          graph_span: 30d
+          span:
+            end: day
+          header:
+            show: true
+            show_states: true
+            colorize_states: true
+            standard_format: false
+          apex_config:
+            chart:
+              height: 168
+              toolbar:
+                show: false
+              background: transparent
+              animations:
+                enabled: false
+              parentHeightOffset: 0
+            dataLabels:
+              enabled: false
+            plotOptions:
+              bar:
+                columnWidth: 70%
+                borderRadius: 3
+            grid:
+              show: false
+              padding:
+                top: 6
+                left: 2
+                right: 2
+                bottom: 0
+            xaxis:
+              axisBorder:
+                show: false
+              axisTicks:
+                show: false
+              labels:
+                style:
+                  colors: '#a6adc8'
+                  fontSize: 9px
+                  fontFamily: ui-monospace, SF Mono, Menlo, monospace
+            yaxis:
+              show: false
+            legend:
+              show: false
+            tooltip:
+              enabled: true
+              theme: dark
+          series:
+          - entity: sensor.car_parked_consumption
+            name: kWh / day
+            type: column
+            color: '#fab387'
+            statistics:
+              type: sum
+              period: hour
+            group_by:
+              func: diff
+              duration: 1d
+            float_precision: 1
+            show:
+              in_header: false
+              legend_value: false
+          - entity: sensor.car_parked_consumption
+            name: 30 days total
+            statistics:
+              type: sum
+              period: hour
+            group_by:
+              func: diff
+              duration: 30d
+            float_precision: 0
+            unit: ' kWh'
+            show:
+              in_chart: false
+              in_header: true
+              legend_value: false
+            color: '#fab387'
+            stroke_width: 1
+          update_interval: 15min
+          show:
+            loading: false
+      - type: custom:stack-in-card
+        mode: vertical
+        cards:
+        - type: custom:button-card
+          template: aurora_plot_header
           entity: sensor.charger_energy_today
           name: Charged at home per day · 30 d
           label: Energy the home charger delivered per day
           state_display: "[[[\n  const v = parseFloat(entity?.state);\n  if (isNaN(v)) return '—';\n \
             \ const lang = String((hass.locale && hass.locale.language) || hass.language || 'en');\n \
-            \ const u = entity?.attributes?.unit_of_measurement || '';\n  let txt; try { txt = new Intl.NumberFormat(lang,\
-            \ {maximumFractionDigits: Math.abs(v) >= 100 ? 0 : 1}).format(v); } catch (e) { txt = String(v);\
-            \ }\n  return txt + (u ? ' ' + u : '');\n]]]\n"
+            \ const u = entity?.attributes?.unit_of_measurement || '';\n  if (u === 'kPa') { try { return\
+            \ new Intl.NumberFormat(lang, {minimumFractionDigits: 2, maximumFractionDigits: 2}).format(v\
+            \ / 100) + ' bar'; } catch (e) { return (v / 100).toFixed(2) + ' bar'; } }\n  let txt; try\
+            \ { txt = new Intl.NumberFormat(lang, {maximumFractionDigits: Math.abs(v) >= 100 ? 0 : 1}).format(v);\
+            \ } catch (e) { txt = String(v); }\n  return txt + (u ? ' ' + u : '');\n]]]\n"
           variables:
             accent: '#a6e3a1'
         - type: custom:apexcharts-card

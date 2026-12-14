@@ -81,6 +81,10 @@ class CarValue(unittest.TestCase):
     def test_unknown_is_a_dash(self):
         self.assertEqual(self.show("unavailable", ha_unit="km"), "—")
 
+    def test_climate_reads_running_or_off(self):
+        self.assertEqual(self.show("off", fmt="run"), "Aus")
+        self.assertEqual(self.show("on", hass=EN, fmt="run"), "Running")
+
     def test_compass(self):
         self.assertTrue(self.show("92", fmt="compass").startswith("O"))
         self.assertTrue(self.show("92", hass=EN, fmt="compass").startswith("E"))
@@ -160,6 +164,22 @@ def walk(o):
 
 
 class ReadOnly(unittest.TestCase):
+    def test_thirty_day_charts_use_long_term_statistics(self):
+        # the recorder purges its history after 10 days by default: a 30-day line from history stays empty
+        for node in walk(car_view()):
+            if node.get("type") == "custom:mini-graph-card":
+                self.assertLessEqual(node["hours_to_show"], 24 * 9, node["entities"])
+            if node.get("type") == "custom:apexcharts-card":
+                for s in node["series"]:
+                    self.assertIn("statistics", s)
+
+    def test_trend_grid_has_no_hole(self):
+        for charger in ([], ["--charger-energy", "sensor.x"]):
+            out = subprocess.run([sys.executable, str(ROOT / "tools" / "build_car_view.py"), "--format", "json"] + charger,
+                                 capture_output=True, text=True, check=True).stdout
+            grid = json.loads(out)["sections"][1]["cards"][1]
+            self.assertEqual(len(grid["cards"]) % 2, 0)
+
     def test_example_view_is_the_generator_output(self):
         out = subprocess.run([sys.executable, str(ROOT / "tools" / "build_car_view.py"), "--lang", "en",
                               "--charger-energy", "sensor.charger_energy_today", "--format", "json"],
