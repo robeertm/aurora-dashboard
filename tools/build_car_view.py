@@ -72,7 +72,7 @@ TXT = {
         "l_rng7": "Range the car itself expects at the current level",
         "l_rng30": "Average range per day — winter and summer show here",
         "l_pwr": "Charging power in kW; each block is one charge",
-        "l_pwr2": "Home charger (area) and car (line) in kW, hourly peak; each block is one charge",
+        "l_pwr2": "Home charger (area) and car (line), peak per hour",
         "wallbox": "Home charger",
         "l_tmp": "Cabin temperature and the weather at the car",
         "l_tyre": "All four wheels in bar — one line drifting away means a slow leak",
@@ -115,7 +115,7 @@ TXT = {
         "l_rng7": "Reichweite, die das Auto beim aktuellen Stand selbst erwartet",
         "l_rng30": "Mittlere Reichweite je Tag — Winter und Sommer sieht man hier",
         "l_pwr": "Ladeleistung in kW; jeder Block ist ein Ladevorgang",
-        "l_pwr2": "Wallbox (Fläche) und Auto (Linie) in kW, Höchstwert je Stunde; jeder Block ist eine Ladung",
+        "l_pwr2": "Wallbox (Fläche) und Auto (Linie), Höchstwert je Stunde",
         "wallbox": "Wallbox",
         "l_tmp": "Innenraum und Wetter am Standort des Autos",
         "l_tyre": "Alle vier Räder in bar — läuft eine Linie davon, verliert ein Reifen Luft",
@@ -231,7 +231,7 @@ class Builder:
                 self.tile("sensor", "charge_voltage", "voltage", "mdi:sine-wave", a, dec=0),
                 self.tile("sensor", "charge_port", "port", "mdi:ev-station", a, fmt="word"),
                 self.tile("binary_sensor", "plugged_in", "plug", "mdi:power-plug", a, fmt="state"),
-                self.tile("binary_sensor", "battery_preheating", "preheat", "mdi:heat-wave", a, fmt="state"),
+                self.tile("binary_sensor", "battery_preheating", "preheat", "mdi:heat-wave", a, fmt="run"),
             ]))
 
     def sessions(self):

@@ -13,6 +13,10 @@
 - Car view: the 7-day tyre pressure chart is in bar like the tiles (hourly long-term statistics, rescaled), and the charging power chart never shows an axis from 0 to 0 (at least 0–11 kW). With `--charger-power` it shows the home charger's meter as an area under the car's own line, because the car does not always report while it charges.
 - Car view: a car away from home reads "parked · away" instead of a word that sounded like driving.
 
+### Fixed
+
+- With the system setting "reduce motion" on, every mini-graph on every view stayed an empty frame: the helper switched all animations off, and mini-graph-card fades its line and fill in with an animation. Animations are now cut to their last frame instead, so nothing moves and everything is drawn.
+
 ### Added
 
 - Car view: when a door, hatch or window reports open while the car reports locked, the hero card says so in its first line. A message older than the lock is marked as probably stale (amber, doors grey and still); otherwise the line is red.

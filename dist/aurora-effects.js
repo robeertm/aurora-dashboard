@@ -374,8 +374,17 @@
       .sky { transform: translateZ(0); }
       .leaf, .firefly, .flash, .fogband { animation: none !important; }
     }
+    /* Reduced motion: nothing moves, but every animation still lands on its
+       end state. "animation: none" also dropped the end state of entry
+       animations that fade content IN: mini-graph-card keeps its line and fill
+       at opacity 0 until its reveal animation has run, so with the system
+       setting on, every graph on every view was an empty frame. */
     @media (prefers-reduced-motion: reduce) {
-      * { animation: none !important; }
+      * {
+        animation-duration: .01ms !important;
+        animation-delay: 0s !important;
+        animation-iteration-count: 1 !important;
+      }
     }
   `;
 

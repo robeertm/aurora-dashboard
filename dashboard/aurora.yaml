@@ -4207,7 +4207,7 @@ views:
               accent: '#a6e3a1'
               accent_bg: rgba(166,227,161,0.10)
               car: car
-              fmt: state
+              fmt: run
       - type: custom:stack-in-card
         mode: vertical
         cards:
@@ -5307,7 +5307,7 @@ views:
           template: aurora_plot_header
           entity: sensor.car_charge_power
           name: Charging power · 7 d
-          label: Home charger (area) and car (line) in kW, hourly peak; each block is one charge
+          label: Home charger (area) and car (line), peak per hour
           state_display: "[[[\n  const v = parseFloat(entity?.state);\n  if (isNaN(v)) return '—';\n \
             \ const lang = String((hass.locale && hass.locale.language) || hass.language || 'en');\n \
             \ const u = entity?.attributes?.unit_of_measurement || '';\n  if (u === 'kPa') { try { return\
