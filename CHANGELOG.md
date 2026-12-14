@@ -7,6 +7,8 @@
 
 ## Unreleased
 
+## 2.43.0
+
 ### Added
 
 - **Car view** (`car`): a read-only tab for an electric car. Hero card with a top-down picture of the car: the battery fills up when the tab opens, a cable with flowing dots while charging, tyre pressure per wheel (coloured outside `tyre_min`/`tyre_max`), open doors, boot, bonnet and windows highlighted, lock state, cabin temperature, status line (driving/charging/plugged in/parked and zone), charge line (power, finish time, target) and data freshness. Grouped tiles for battery and charging, charging sessions and consumption, climate and seats, doors/lock/security, driving and location (zone only, never coordinates), software and connection; 7-day trends for state of charge, range, charge power, temperatures and tyre pressures; 30-day charts for the lowest and highest state of charge per day, the average range per day, kilometres driven per day, energy used while parked per day and home charging per day. The 30-day charts read long-term statistics, so they keep working after the recorder has purged its short-term history (10 days by default).
