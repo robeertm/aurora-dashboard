@@ -88,6 +88,13 @@ instance can be rebuilt with <code>tools/demo/demo.sh</code>.</em></p>
     swaying grass, birds on calm days and fireflies on summer nights.
   - Everything is CSS gradients and SVG shapes drawn for this project;
     **no third-party artwork, no image files, nothing to license**.
+- 🚗 **Car view** — one tab for an electric car: a top-down picture of the car
+  whose battery fills up as the tab opens, a charging cable with flowing dots
+  while it charges, each tyre coloured by its pressure, doors, boot, bonnet and
+  windows lighting up when open, plus a service ring that turns amber when the
+  car's own service notice window starts. Grouped tiles for every reading and
+  7/30-day trends. **Read-only**: no card on this tab can send a command to the
+  car.
 - 🚦 **House traffic light** — one card at the top that shows what needs
   attention instead of what is always the same: a window open while that room
   is heating, low batteries, a device fault, laundry finished, lights on with
@@ -379,6 +386,63 @@ into your `aurora_person` template (from 2.37.0 on):
 (`[[[ ... ]]]` is the button-card JavaScript template syntax; keep the
 brackets.) Without these two changes the card keeps pulsing as before and
 ignores the setting.
+
+## Car view
+
+The **Car** tab (path `car`) shows everything a connected electric car reports
+in Home Assistant, grouped and animated in the Aurora style. It is **read-only**:
+the cards only open the more-info dialog, there are no buttons, toggles or
+service calls, so nothing on this tab can wake, unlock or start the car.
+
+It expects entities named `<domain>.<prefix>_<suffix>`; the example uses the
+prefix `car` (`sensor.car_battery`, `binary_sensor.car_driver_door`, …). Tiles
+whose entity does not exist show a dash. The suffixes it reads:
+
+| Group | Suffixes |
+| --- | --- |
+| Picture and status | `battery`, `range`, `charging`, `charging_state`, `plugged_in`, `charge_port`, `charge_power`, `charge_time_remaining`, `max_charge`, `shift_state`, `speed`, `lock`, `driver_door`, `passenger_door`, `rear_left_door`, `rear_right_door`, `trunk`, `bonnet`, `windows`, `climate`, `cabin_temperature`, `weather_at_vehicle`, `last_charge_energy`, `last_charge_range_added`, `last_data_update`, `credentials_valid`, `mqtt_connected`, `tyre_pressure_front_left/front_right/rear_left/rear_right` (kPa), `device_tracker.<prefix>_location` |
+| Battery and charging | `charge_current_limit`, `charge_current`, `charge_voltage`, `battery_preheating` |
+| Charging sessions and consumption | `last_charge_duration`, `fast_charge_added_range`, `parked_consumption` (attributes `yesterday_kwh`, `soc_drop_percent_today`, `usable_battery_kwh`), `range_type` |
+| Climate and seats | `set_temperature`, `climate_auto`, `hvac_fan_speed`, `defrost`, `mirror_heating`, `hvac_quick_warm`, `hvac_quick_cool`, `hvac_schedules`, `left_comfort_preon_countdown`, seat and steering wheel heating/ventilation |
+| Doors, lock and security | `temporary_lock`, `sentinel_mode`, `x_guard_camera`, `trunk_power`, `trunk_power_timer`, `vehicle_mode`, `heading`, `odometer` |
+| Service | `next_maintenance` (state = days left; attributes `km_remaining`, `next_date`, `range_days`, `range_distance`) |
+| Software and connection | `xos_version`, `ota_status`, `ota_last_checked`, `ota_update`, `vehicle_identity`, `polling_status`, `next_poll`, `last_renewal`, `remote_capabilities` |
+
+**Location** is shown only as the zone name (*home*, *away* or a zone) — never
+coordinates.
+
+**Service ring.** The outer ring is the days left, the inner ring the
+kilometres left, both as a share of the service interval. Set the interval on
+the card (defaults: one year, 20,000 km):
+
+```yaml
+- type: custom:button-card
+  template: aurora_service
+  entity: sensor.car_next_maintenance
+  variables:
+    interval_days: 365
+    interval_km: 20000
+```
+
+The ring turns amber when the days or kilometres left reach the car's own
+notice window (`range_days`, `range_distance`) and red when the service is due.
+
+**Tyres** are green between `tyre_min` and `tyre_max` (kPa, defaults 230 and
+320, variables of `aurora_car`) and amber outside.
+
+**Building the tab for your car.** The view is generated, so a different
+prefix, language or home charger is one command:
+
+```bash
+python3 tools/build_car_view.py --prefix my_car --lang en \
+  --charger-energy sensor.home_charger_energy_today > car-view.yaml
+```
+
+Paste the output under `views:`. `--charger-energy` adds a "home charging per
+day" chart and tile; leave it out if you have no such sensor. The pictures
+only animate `transform` and `opacity`, and a new reading changes CSS custom
+properties instead of rebuilding the card, so the battery fill does not
+restart every time the car reports.
 
 ## Keeping switches out of the counter
 

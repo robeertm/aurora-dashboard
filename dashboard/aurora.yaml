@@ -944,6 +944,111 @@ button_card_templates:
     styles:
       icon:
       - color: "[[[\n  const s = states['input_select.sky_mode'];\n  const m = s ? s.state : 'Auto';\n  if (m === 'Day') return '#f9e2af';\n  if (m === 'Dusk') return '#fab387';\n  if (m === 'Night') return '#b4befe';\n  return '#94e2d5';\n]]]\n"
+  aurora_car:
+    template: aurora_base
+    entity: '[[[ return ''sensor.'' + (variables.car || ''car'') + ''_battery''; ]]]'
+    show_icon: false
+    show_name: false
+    show_state: false
+    tap_action:
+      action: more-info
+    variables:
+      car: car
+      title: ''
+      tyre_min: 230
+      tyre_max: 320
+      s: "[[[\n  /* Everything the car card shows, computed once per render. The\n     picture itself is a constant string; only these values change, and\n     they reach it as CSS custom properties, so a new reading never\n     rebuilds the picture and never restarts an animation. */\n  const P = variables.car || 'car';\n  const st = (d, k) => states[d + '.' + P + '_' + k];\n  const val = (d, k) => { const e = st(d, k); return e ? e.state : undefined; };\n  const num = (d, k) => { const x = parseFloat(val(d, k)); return isNaN(x) ? null : x; };\n  const on = (d, k) => val(d, k) === 'on';\n  const lang = String((hass.locale && hass.locale.language) || hass.language || 'en');\n  const de = lang.toLowerCase().startsWith('de');\n  const nf = (x, d) => { let n = parseFloat(Number(x).toFixed(d)); if (n === 0) n = 0;\n    try { return new Intl.NumberFormat(lang, {maximumFractionDigits: d}).format(n); } catch (e) { return String(n); } };\n  const hm = (d) => d.toLocaleTimeString(lang, {hour: '2-digit', minute: '2-digit'});\n  const T = de\n    ? {drive: 'Fährt', charge: 'Lädt', plug: 'Kabel steckt', park: 'Parkt', home: 'zu Hause', away: 'unterwegs',\n       until: 'fertig', target: 'Ziel', last: 'Letzte Ladung', inside: 'Innen', outside: 'Außen', clima: 'Klima an',\n       data: 'Daten', login: 'Anmeldung abgelaufen', nodata: 'keine Daten', locked: 'verriegelt', unlocked: 'offen',\n       range: 'Reichweite', open: 'offen'}\n    : {drive: 'Driving', charge: 'Charging', plug: 'Plugged in', park: 'Parked', home: 'home', away: 'away',\n       until: 'done', target: 'target', last: 'Last charge', inside: 'Inside', outside: 'Outside', clima: 'climate on',\n       data: 'Data', login: 'login expired', nodata: 'no data', locked: 'locked', unlocked: 'unlocked',\n       range: 'Range', open: 'open'};\n  const q = (x) => JSON.stringify(String(x));\n  const soc = num('sensor', 'battery');\n  const range = num('sensor', 'range');\n  const charging = on('binary_sensor', 'charging') || val('sensor', 'charging_state') === 'Charging';\n  const plugged = on('binary_sensor', 'plugged_in') || val('sensor', 'charge_port') === 'Connected';\n  const power = num('sensor', 'charge_power');\n  const rem = num('sensor', 'charge_time_remaining');\n  const limit = num('sensor', 'max_charge');\n  const speed = num('sensor', 'speed') || 0;\n  const gear = val('sensor', 'shift_state');\n  const driving = (gear === 'D' || gear === 'R') || speed > 1;\n  const loc = states['device_tracker.' + P + '_location'];\n  const where = !loc || ['unknown', 'unavailable'].includes(loc.state) ? ''\n    : loc.state === 'home' ? T.home : loc.state === 'not_home' ? T.away : loc.state;\n  let status, tone;\n  if (driving) { status = T.drive + (speed > 1 ? ' · ' + nf(speed, 0) + ' km/h' : ''); tone = '#89b4fa'; }\n  else if (charging) { status = T.charge + (power ? ' · ' + nf(power, 1) + ' kW' : ''); tone = '#a6e3a1'; }\n  else if (plugged) { status = T.plug + (where ? ' · ' + where : ''); tone = '#94e2d5'; }\n  else { status = T.park + (where ? ' · ' + where : ''); tone = '#a6adc8'; }\n  /* doors: left-hand drive, the driver sits front left */\n  const D = {fl: on('binary_sensor', 'driver_door'), fr: on('binary_sensor', 'passenger_door'),\n    rl: on('binary_sensor', 'rear_left_door'), rr: on('binary_sensor', 'rear_right_door'),\n    trunk: on('binary_sensor', 'trunk'), bonnet: on('binary_sensor', 'bonnet'), win: on('binary_sensor', 'windows')};\n  const anyOpen = Object.values(D).some(Boolean);\n  const unlocked = on('binary_sensor', 'lock');\n  /* tyres: kPa from the car, bar on screen; off when far from the others or outside the limits */\n  const TY = {fl: num('sensor', 'tyre_pressure_front_left'), fr: num('sensor', 'tyre_pressure_front_right'),\n    rl: num('sensor', 'tyre_pressure_rear_left'), rr: num('sensor', 'tyre_pressure_rear_right')};\n  const have = Object.values(TY).filter((x) => x !== null);\n  const mean = have.length ? have.reduce((a, b) => a + b, 0) / have.length : null;\n  const lo = parseFloat(variables.tyre_min) || 230, hi = parseFloat(variables.tyre_max) || 320;\n  const tyre = (x) => x === null ? {t: '—', c: '#6c7086'}\n    : {t: nf(x / 100, 1), c: (x < lo || x > hi) ? '#f38ba8' : (mean !== null && Math.abs(x - mean) > 20) ? '#fab387' : '#a6e3a1'};\n  const cabin = num('sensor', 'cabin_temperature');\n  const outside = num('sensor', 'weather_at_vehicle');\n  const clima = on('binary_sensor', 'climate');\n  let charge;\n  if (charging) {\n    const parts = [power !== null ? nf(power, 1) + ' kW' : ''];\n    if (rem) parts.push(T.until + ' ' + hm(new Date(Date.now() + rem * 60000)));\n    if (limit) parts.push(T.target + ' ' + nf(limit, 0) + ' %');\n    charge = parts.filter(Boolean).join(' · ');\n  } else {\n    const le = num('sensor', 'last_charge_energy'), lk = num('sensor', 'last_charge_range_added');\n    charge = T.last + (le !== null ? ' ' + nf(le, 1) + ' kWh' : '') + (lk ? ' · +' + nf(lk, 0) + ' km' : '');\n  }\n  const clim = [cabin !== null ? T.inside + ' ' + nf(cabin, 1) + ' °C' : '', outside !== null ? T.outside + ' ' + nf(outside, 1) + ' °C' : '', clima ? T.clima : '']\n    .filter(Boolean).join(' · ') || '—';\n  const lu = val('sensor', 'last_data_update');\n  const d = lu ? new Date(lu) : null;\n  const age = d && !isNaN(d) ? (Date.now() - d.getTime()) / 60000 : null;\n  const login = val('binary_sensor', 'credentials_valid');\n  const live = on('binary_sensor', 'mqtt_connected');\n  let fresh, ftone;\n  if (login === 'off') { fresh = T.login; ftone = '#f38ba8'; }\n  else if (age === null) { fresh = T.nodata; ftone = '#6c7086'; }\n  else {\n    const same = new Date().toDateString() === d.toDateString();\n    fresh = T.data + ' ' + (same ? hm(d) : d.toLocaleDateString(lang, {day: '2-digit', month: '2-digit'}) + ' ' + hm(d)) + (live ? ' · live' : '');\n    ftone = age < 120 && live ? '#a6e3a1' : age < 720 ? '#f9e2af' : '#fab387';\n  }\n  const f = soc === null ? 0 : Math.max(0, Math.min(1, soc / 100));\n  const bat = charging ? '#94e2d5' : f < 0.2 ? '#f38ba8' : f < 0.4 ? '#fab387' : '#a6e3a1';\n  const run = (b) => b ? 'running' : 'paused';\n  return {\n    soc: f.toFixed(3), bat: bat, tone: tone, ftone: ftone,\n    t_soc: q(soc === null ? '—' : nf(soc, 0) + ' %'),\n    t_range: q(range === null ? '' : nf(range, 0) + ' km ' + (de ? 'Reichweite' : 'range')),\n    t_status: q(status), t_charge: q(charge), t_clima: q(clim), t_fresh: q(fresh),\n    t_lock: q(unlocked ? T.unlocked : T.locked), lock: unlocked ? '#fab387' : '#a6e3a1',\n    charging: charging ? 1 : 0, plugged: (plugged || charging) ? 1 : 0, driving: driving ? 1 : 0,\n    flow: run(charging), drive: run(driving), fan: run(clima), blink: run(anyOpen || unlocked),\n    clima: clima ? 1 : 0, unlocked: unlocked ? 1 : 0,\n    fl: D.fl ? 1 : 0, fr: D.fr ? 1 : 0, rl: D.rl ? 1 : 0, rr: D.rr ? 1 : 0,\n    trunk: D.trunk ? 1 : 0, bonnet: D.bonnet ? 1 : 0, win: D.win ? 1 : 0,\n    tfl: q(tyre(TY.fl).t), tfr: q(tyre(TY.fr).t), trl: q(tyre(TY.rl).t), trr: q(tyre(TY.rr).t),\n    cfl: tyre(TY.fl).c, cfr: tyre(TY.fr).c, crl: tyre(TY.rl).c, crr: tyre(TY.rr).c,\n    t_cabin: q(cabin === null ? '' : nf(cabin, 0) + '°')\n  };\n]]]\n"
+    custom_fields:
+      car: "[[[\n  /* Constant markup: it only changes with the language or the title. */\n  const P = variables.car || 'car';\n  const lang = String((hass.locale && hass.locale.language) || hass.language || 'en');\n  const de = lang.toLowerCase().startsWith('de');\n  const idn = states['sensor.' + P + '_vehicle_identity'];\n  const title = variables.title || (idn && !['unknown', 'unavailable'].includes(idn.state) ? idn.state : (de ? 'Auto' : 'Car'));\n  const esc = (s) => String(s).replace(/[&<>\"]/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '\"': '&quot;'}[c]));\n  const dots = '<i></i><i></i><i></i><i></i><i></i>';\n  return '<div class=\"cw\">' +\n    '<div class=\"info\">' +\n      '<div class=\"ttl\"><span class=\"nm\">' + esc(title) + '</span>' +\n        '<span class=\"pill\"><i class=\"dot\"></i><span class=\"v st\"></span></span></div>' +\n      '<div class=\"big\"><span class=\"v soc\"></span><span class=\"v rng\"></span></div>' +\n      '<div class=\"chips\">' +\n        '<span class=\"chip ch\"><ha-icon icon=\"mdi:ev-station\"></ha-icon><span class=\"v chg\"></span></span>' +\n        '<span class=\"chip\"><ha-icon icon=\"mdi:thermometer\"></ha-icon><span class=\"v cli\"></span></span>' +\n        '<span class=\"chip fr\"><ha-icon icon=\"mdi:access-point-network\"></ha-icon><span class=\"v frs\"></span></span>' +\n      '</div>' +\n    '</div>' +\n    '<div class=\"stage\">' +\n      '<svg viewBox=\"0 0 480 240\" aria-hidden=\"true\">' +\n        '<g class=\"streaks\"><path d=\"M8 92h46M0 120h40M12 148h44\"/></g>' +\n        '<path class=\"cable\" d=\"M0 228H84q10 0 10-10V206\"/>' +\n        '<rect class=\"wheel\" x=\"100\" y=\"30\" width=\"60\" height=\"17\" rx=\"6\"/>' +\n        '<rect class=\"wheel\" x=\"330\" y=\"30\" width=\"60\" height=\"17\" rx=\"6\"/>' +\n        '<rect class=\"wheel\" x=\"100\" y=\"193\" width=\"60\" height=\"17\" rx=\"6\"/>' +\n        '<rect class=\"wheel\" x=\"330\" y=\"193\" width=\"60\" height=\"17\" rx=\"6\"/>' +\n        '<path class=\"body\" d=\"M72 66C72 50 84 42 104 41H372C414 42 442 62 448 92L450 120L448 148C442 178 414 198 372 199H104C84 198 72 190 72 174Z\"/>' +\n        '<path class=\"mirror\" d=\"M316 41l6-9h12l-4 9zM316 199l6 9h12l-4-9z\"/>' +\n        '<g class=\"dg rl\"><rect class=\"door\" x=\"166\" y=\"41\" width=\"80\" height=\"14\" rx=\"4\"/></g>' +\n        '<g class=\"dg fl\"><rect class=\"door\" x=\"248\" y=\"41\" width=\"80\" height=\"14\" rx=\"4\"/></g>' +\n        '<g class=\"dg rr\"><rect class=\"door\" x=\"166\" y=\"185\" width=\"80\" height=\"14\" rx=\"4\"/></g>' +\n        '<g class=\"dg fr\"><rect class=\"door\" x=\"248\" y=\"185\" width=\"80\" height=\"14\" rx=\"4\"/></g>' +\n        '<path class=\"seam\" d=\"M166 41v14M247 41v14M328 41v14M166 199v-14M247 199v-14M328 199v-14\"/>' +\n        '<path class=\"glass\" d=\"M150 60H332C356 62 370 80 372 120C370 160 356 178 332 180H150C134 178 126 160 125 120C126 80 134 62 150 60Z\"/>' +\n        '<path class=\"roof\" d=\"M156 70H318C330 72 334 90 334 120C334 150 330 168 318 170H156C146 168 142 150 142 120C142 90 146 72 156 70Z\"/>' +\n        '<path class=\"lamp front\" d=\"M436 78C444 96 446 108 446 120C446 132 444 144 436 162\"/>' +\n        '<path class=\"lamp rear\" d=\"M75 70V170\"/>' +\n        '<path class=\"seam\" d=\"M378 66C392 90 394 104 394 120C394 136 392 150 378 174\"/>' +\n        '<g class=\"dg trunk\"><rect class=\"hatch\" x=\"80\" y=\"68\" width=\"38\" height=\"104\" rx=\"12\"/></g>' +\n        '<g class=\"dg bonnet\"><path class=\"hatch\" d=\"M384 64C414 68 434 86 438 120C434 154 414 172 384 176Z\"/></g>' +\n        '<circle class=\"port\" cx=\"94\" cy=\"199\" r=\"5\"/>' +\n      '</svg>' +\n      '<div class=\"flow\">' + dots + '</div>' +\n      '<div class=\"bat\"><div class=\"fill\"><div class=\"sweep\"></div></div></div>' +\n      '<span class=\"t tfl v\"></span><span class=\"t tfr v\"></span><span class=\"t trl v\"></span><span class=\"t trr v\"></span>' +\n      '<span class=\"ic lock\"><ha-icon class=\"lk\" icon=\"mdi:lock\"></ha-icon><ha-icon class=\"ul\" icon=\"mdi:lock-open-variant\"></ha-icon></span>' +\n      '<span class=\"ic fan\"><ha-icon icon=\"mdi:fan\"></ha-icon><span class=\"v cab\"></span></span>' +\n    '</div>' +\n  '</div>';\n]]]\n"
+    styles:
+      card:
+      - padding: 14px 18px 16px 18px
+      - overflow: hidden
+      grid:
+      - grid-template-areas: '"car"'
+      - grid-template-columns: minmax(0, 1fr)
+      custom_fields:
+        car:
+        - white-space: normal
+        - overflow: visible
+        - text-overflow: clip
+        - --soc: '[[[ return variables.s.soc; ]]]'
+        - --bat: '[[[ return variables.s.bat; ]]]'
+        - --tone: '[[[ return variables.s.tone; ]]]'
+        - --ftone: '[[[ return variables.s.ftone; ]]]'
+        - --t-soc: '[[[ return variables.s.t_soc; ]]]'
+        - --t-range: '[[[ return variables.s.t_range; ]]]'
+        - --t-status: '[[[ return variables.s.t_status; ]]]'
+        - --t-charge: '[[[ return variables.s.t_charge; ]]]'
+        - --t-clima: '[[[ return variables.s.t_clima; ]]]'
+        - --t-fresh: '[[[ return variables.s.t_fresh; ]]]'
+        - --t-cabin: '[[[ return variables.s.t_cabin; ]]]'
+        - --lock: '[[[ return variables.s.lock; ]]]'
+        - --unlocked: '[[[ return variables.s.unlocked; ]]]'
+        - --charging: '[[[ return variables.s.charging; ]]]'
+        - --plugged: '[[[ return variables.s.plugged; ]]]'
+        - --driving: '[[[ return variables.s.driving; ]]]'
+        - --clima: '[[[ return variables.s.clima; ]]]'
+        - --flow-play: '[[[ return variables.s.flow; ]]]'
+        - --drive-play: '[[[ return variables.s.drive; ]]]'
+        - --fan-play: '[[[ return variables.s.fan; ]]]'
+        - --blink-play: '[[[ return variables.s.blink; ]]]'
+        - --d-fl: '[[[ return variables.s.fl; ]]]'
+        - --d-fr: '[[[ return variables.s.fr; ]]]'
+        - --d-rl: '[[[ return variables.s.rl; ]]]'
+        - --d-rr: '[[[ return variables.s.rr; ]]]'
+        - --d-trunk: '[[[ return variables.s.trunk; ]]]'
+        - --d-bonnet: '[[[ return variables.s.bonnet; ]]]'
+        - --d-win: '[[[ return variables.s.win; ]]]'
+        - --t-fl: '[[[ return variables.s.tfl; ]]]'
+        - --t-fr: '[[[ return variables.s.tfr; ]]]'
+        - --t-rl: '[[[ return variables.s.trl; ]]]'
+        - --t-rr: '[[[ return variables.s.trr; ]]]'
+        - --c-fl: '[[[ return variables.s.cfl; ]]]'
+        - --c-fr: '[[[ return variables.s.cfr; ]]]'
+        - --c-rl: '[[[ return variables.s.crl; ]]]'
+        - --c-rr: '[[[ return variables.s.crr; ]]]'
+    extra_styles: "/* Car card. Only transform and opacity move; every value arrives as a\n   custom property on #car, so the markup below is built once. */\n#car { width: 100%; }\n.cw { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);\n  gap: 6px 28px; align-items: center; text-align: left; justify-items: stretch; }\n.info { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; min-width: 0; }\n.ttl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }\n.nm { font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 13px; font-weight: 700;\n  letter-spacing: .16em; text-transform: uppercase; color: #cdd6f4; }\n.pill { display: inline-flex; align-items: center; gap: 7px; padding: 4px 11px 4px 9px;\n  border-radius: 999px; border: 1px solid var(--tone); color: var(--tone);\n  font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 11px; font-weight: 700;\n  letter-spacing: .08em; text-transform: uppercase; background: rgba(17,17,27,.35); }\n.pill .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--tone);\n  animation: car-blip 1.6s ease-in-out infinite; }\n.v.st::after { content: var(--t-status); }\n.big { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 14px; }\n.v.soc::after { content: var(--t-soc); }\n.v.soc { font-size: clamp(40px, 6vw, 64px); font-weight: 800; line-height: 1; letter-spacing: -.02em;\n  color: var(--bat); text-shadow: 0 0 28px color-mix(in srgb, var(--bat) 45%, transparent); }\n.v.rng::after { content: var(--t-range); }\n.v.rng { font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 14px; font-weight: 700;\n  letter-spacing: .06em; color: #a6adc8; }\n.chips { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; width: 100%; }\n.chip { display: flex; justify-content: flex-start; align-items: center; gap: 8px; text-align: left; min-height: 22px; color: #bac2de;\n  font-size: 12.5px; line-height: 1.3; }\n.chip ha-icon { --mdc-icon-size: 17px; color: #7f849c; flex: 0 0 auto; }\n.chip.ch ha-icon { color: var(--bat); }\n.chip.fr ha-icon { color: var(--ftone); }\n.v.chg::after { content: var(--t-charge); }\n.v.cli::after { content: var(--t-clima); }\n.v.frs::after { content: var(--t-fresh); }\n.stage { position: relative; width: 100%; max-width: 640px; justify-self: center; aspect-ratio: 2 / 1; }\n.stage svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }\n.body { fill: rgba(205,214,244,.06); stroke: rgba(205,214,244,.42); stroke-width: 2; }\n.glass { fill: rgba(137,180,250,.08); stroke: rgba(137,180,250,.30); stroke-width: 1.4; }\n.wheel { fill: #313244; stroke: rgba(205,214,244,.25); }\n.mirror { fill: rgba(205,214,244,.18); }\n.seam { stroke: rgba(205,214,244,.16); stroke-width: 1.2; fill: none; }\n.roof { fill: rgba(17,17,27,.38); stroke: none; }\n.lamp { fill: none; stroke-width: 3; stroke-linecap: round; }\n.lamp.front { stroke: rgba(249,226,175,.75); }\n.lamp.rear { stroke: rgba(243,139,168,.7); }\n.dg { opacity: 0; }\n.dg.fl { opacity: var(--d-fl); } .dg.fr { opacity: var(--d-fr); }\n.dg.rl { opacity: var(--d-rl); } .dg.rr { opacity: var(--d-rr); }\n.dg.trunk { opacity: var(--d-trunk); } .dg.bonnet { opacity: var(--d-bonnet); }\n.door { fill: #fab387; }\n.hatch { fill: rgba(250,179,135,.32); stroke: #fab387; stroke-width: 1.5; }\n.glass { stroke: color-mix(in srgb, #fab387 calc(var(--d-win) * 100%), rgba(137,180,250,.30)); }\n.door, .hatch { animation: car-blink 1.6s ease-in-out infinite; animation-play-state: var(--blink-play, paused); }\n.cable { fill: none; stroke: var(--bat); stroke-width: 3; stroke-linecap: round; opacity: calc(var(--plugged) * .85); }\n.port { fill: var(--bat); opacity: calc(.25 + var(--plugged) * .75); }\n.streaks path { stroke: rgba(137,180,250,.55); stroke-width: 2; stroke-linecap: round; fill: none; }\n.streaks { opacity: var(--driving); animation: car-streak .9s linear infinite;\n  animation-play-state: var(--drive-play, paused); }\n.flow { position: absolute; left: 0; top: 95%; width: 19.6%; height: 0; opacity: var(--charging); }\n.flow i { position: absolute; left: 0; top: -3px; width: 100%; height: 6px;\n  animation: car-flow 1.5s linear infinite; animation-play-state: var(--flow-play, paused); }\n.flow i::before { content: ''; position: absolute; left: 0; top: 0; width: 6px; height: 6px; border-radius: 50%;\n  background: #f9fffb; box-shadow: 0 0 6px var(--bat); }\n.flow i:nth-child(2) { animation-delay: -.3s; } .flow i:nth-child(3) { animation-delay: -.6s; }\n.flow i:nth-child(4) { animation-delay: -.9s; } .flow i:nth-child(5) { animation-delay: -1.2s; }\n.bat { position: absolute; left: 30%; top: 36.5%; width: 42%; height: 27%; border-radius: 9px;\n  border: 1.5px solid color-mix(in srgb, var(--bat) 70%, transparent); background: rgba(17,17,27,.45);\n  overflow: hidden; }\n.fill { position: absolute; inset: 3px; border-radius: 6px; transform-origin: left center;\n  transform: scaleX(var(--soc)); transition: transform 1.4s cubic-bezier(.2,.8,.2,1);\n  background: linear-gradient(90deg, color-mix(in srgb, var(--bat) 55%, transparent), var(--bat));\n  animation: car-fill 1.8s cubic-bezier(.2,.8,.2,1) both; overflow: hidden; }\n.sweep { position: absolute; inset: 0; opacity: var(--charging);\n  background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,.55) 50%, transparent 100%);\n  transform: translateX(-100%); animation: car-sweep 2.2s ease-in-out infinite;\n  animation-play-state: var(--flow-play, paused); }\n.t { position: absolute; font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: clamp(10px, 1.1vw, 12.5px);\n  font-weight: 700; transform: translateX(-50%); white-space: nowrap; }\n.t::after { content: var(--tx) ' bar'; }\n.tfl { left: 74.6%; top: 2%; color: var(--c-fl); --tx: var(--t-fl); }\n.trl { left: 27%; top: 2%; color: var(--c-rl); --tx: var(--t-rl); }\n.tfr { left: 74.6%; bottom: 2%; color: var(--c-fr); --tx: var(--t-fr); }\n.trr { left: 27%; bottom: 2%; color: var(--c-rr); --tx: var(--t-rr); }\n.ic { position: absolute; top: 50%; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 2px; }\n.ic ha-icon { --mdc-icon-size: clamp(16px, 2vw, 22px); }\n.ic.lock { left: 20.2%; color: var(--lock); }\n.ic.lock .lk { opacity: calc(1 - var(--unlocked)); }\n.ic.lock .ul { position: absolute; left: 0; opacity: var(--unlocked); }\n.ic.fan { left: 85%; color: color-mix(in srgb, #89dceb calc(40% + var(--clima) * 60%), #45475a); flex-direction: column; }\n.ic.fan ha-icon { animation: car-spin 1.6s linear infinite; animation-play-state: var(--fan-play, paused); }\n.v.cab::after { content: var(--t-cabin); }\n.v.cab { font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 10.5px; font-weight: 700; color: #bac2de; }\n@keyframes car-fill { from { transform: scaleX(0); } }\n@keyframes car-sweep { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }\n@keyframes car-flow { 0% { transform: translateX(0); opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { transform: translateX(100%); opacity: 0; } }\n@keyframes car-streak { 0% { transform: translateX(0); } 100% { transform: translateX(-18px); } }\n@keyframes car-spin { to { transform: rotate(360deg); } }\n@keyframes car-blink { 0%, 100% { opacity: .9; } 50% { opacity: .35; } }\n@keyframes car-blip { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }\n@media (max-width: 700px) {\n  .cw { grid-template-columns: minmax(0, 1fr); gap: 12px; }\n  .stage { justify-self: center; max-width: 100%; }\n  .v.soc { font-size: 44px; }\n  .chip { font-size: 12px; }\n}\n"
+  aurora_car_value:
+    template: aurora_metric
+    variables:
+      fmt: ''
+      attr: ''
+      unit: ''
+      dec: ''
+      car: car
+      alert: ''
+    state_display: "[[[\n  const lang = String((hass.locale && hass.locale.language) || hass.language || 'en');\n  const de = lang.toLowerCase().startsWith('de');\n  const nf = (x, d) => { let n = parseFloat(Number(x).toFixed(d)); if (n === 0) n = 0;\n    try { return new Intl.NumberFormat(lang, {maximumFractionDigits: d}).format(n); } catch (e) { return String(n); } };\n  const hm = (d) => d.toLocaleTimeString(lang, {hour: '2-digit', minute: '2-digit'});\n  const W = de\n    ? {Disconnected: 'Getrennt', Idle: 'Bereit', Charging: 'Lädt', Closed: 'Zu', Open: 'Offen', Connected: 'Verbunden',\n       'Up to date': 'Aktuell', Standby: 'Standby', Dynamic: 'Dynamisch', Active: 'Aktiv', Parked: 'Geparkt',\n       Silent: 'Still', Escalated: 'Nachgefragt', Reconnecting: 'Verbindet', enabled: 'An', disabled: 'Aus',\n       home: 'Zu Hause', not_home: 'Unterwegs', true: 'Ja', false: 'Nein'}\n    : {Disconnected: 'Unplugged', enabled: 'On', disabled: 'Off', home: 'Home', not_home: 'Away', true: 'Yes', false: 'No'};\n  /* weather words of the car's own weather service, short enough for a tile */\n  const SKY = de\n    ? {sunny: 'Sonnig', clear: 'Klar', 'partly cloudy': 'Wolkig', cloudy: 'Bewölkt', overcast: 'Bedeckt', fog: 'Nebel',\n       haze: 'Dunst', mist: 'Dunst', drizzle: 'Niesel', shower: 'Schauer', showers: 'Schauer', thunderstorm: 'Gewitter',\n       rain: 'Regen', snow: 'Schnee', sleet: 'Schneeregen', hail: 'Hagel', windy: 'Windig', dust: 'Staub', sand: 'Sand'}\n    : {};\n  const sky = (t) => {\n    const s = String(t).toLowerCase().trim();\n    const m = s.match(/^(light|moderate|heavy|very heavy|extreme)\\s+(.*)$/);\n    const base = m ? m[2] : s;\n    const w = SKY[base] || SKY[base.replace(/s$/, '')];\n    if (!de) return m && m[1] !== 'moderate' ? t : (m ? base.charAt(0).toUpperCase() + base.slice(1) : t);\n    if (!w) return t;\n    if (!m || m[1] === 'moderate') return w;\n    return (m[1] === 'light' ? 'Etwas ' : 'Viel ') + w;\n  };\n  const f = variables.fmt || '';\n  let st = variables.attr ? entity?.attributes?.[variables.attr] : entity?.state;\n  if (st === null || st === undefined || st === '' || st === 'unknown' || st === 'unavailable' || st === 'none') return '—';\n  const x = parseFloat(st);\n  if (f === 'bar') { if (isNaN(x)) return '—'; try { return new Intl.NumberFormat(lang, {minimumFractionDigits: 2, maximumFractionDigits: 2}).format(x / 100) + ' bar'; } catch (e) { return (x / 100).toFixed(2) + ' bar'; } }\n  if (f === 'level') return isNaN(x) ? '—' : x === 0 ? (de ? 'Aus' : 'Off') : (de ? 'Stufe ' : 'Level ') + nf(x, 0);\n  if (f === 'onoff') return isNaN(x) ? '—' : x === 0 ? (de ? 'Aus' : 'Off') : (de ? 'An' : 'On');\n  if (f === 'min') { if (isNaN(x)) return '—'; const h = Math.floor(x / 60), m = Math.round(x % 60);\n    return h ? h + ' h ' + String(m).padStart(2, '0') + ' min' : m + ' min'; }\n  if (f === 'sec') { if (isNaN(x)) return '—'; return x < 60 ? nf(x, 0) + ' s' : nf(x / 60, 0) + ' min'; }\n  if (f === 'eta') { if (isNaN(x) || x <= 0) return '—'; return hm(new Date(Date.now() + x * 60000)); }\n  if (f === 'time' || f === 'date') { const d = new Date(String(st).replace(' ', 'T')); if (isNaN(d)) return String(st);\n    if (f === 'date') return d.toLocaleDateString(lang, {day: '2-digit', month: '2-digit', year: 'numeric'});\n    return new Date().toDateString() === d.toDateString() ? hm(d)\n      : d.toLocaleDateString(lang, {day: '2-digit', month: '2-digit'}) + ' ' + hm(d); }\n  if (f === 'compass') { if (isNaN(x)) return '—';\n    const R = de ? ['N', 'NNO', 'NO', 'ONO', 'O', 'OSO', 'SO', 'SSO', 'S', 'SSW', 'SW', 'WSW', 'W', 'WNW', 'NW', 'NNW']\n                 : ['N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE', 'S', 'SSW', 'SW', 'WSW', 'W', 'WNW', 'NW', 'NNW'];\n    return R[Math.round((((x % 360) + 360) % 360) / 22.5) % 16] + ' · ' + nf(x, 0) + '°'; }\n  if (f === 'version') return String(st).replace(/^[^0-9]*/, '') || String(st);\n  if (f === 'short') return String(st).replace(/\\s*\\(.*\\)\\s*$/, '');\n  if (f === 'text') return String(st);\n  if (f === 'sky') return sky(st);\n  if (f === 'count') { const m = String(st).match(/-?\\d+/); return m ? nf(parseFloat(m[0]), 0) : String(st); }\n  if (f === 'perkm') {\n    /* what the car's own range implies: usable energy at this charge level over the range */\n    const P = variables.car || 'car';\n    const s = states['sensor.' + P + '_battery'], pc = states['sensor.' + P + '_parked_consumption'];\n    const soc = s ? parseFloat(s.state) : NaN;\n    const cap = pc && pc.attributes ? parseFloat(pc.attributes.usable_battery_kwh) : NaN;\n    if (isNaN(x) || x <= 0 || isNaN(soc) || isNaN(cap)) return '—';\n    return nf(cap * soc / 100 / x * 100, 1) + ' kWh'; }\n  if (f === 'word' || isNaN(x)) {\n    if (W[st] !== undefined) return W[st];\n    if (f === 'word' || variables.attr) return String(st);\n    try { return hass.formatEntityState(entity); } catch (e) { return String(st); } }\n  const a = Math.abs(x);\n  const dec = variables.dec !== '' && variables.dec !== undefined ? Number(variables.dec) : (a >= 100 ? 0 : a >= 10 ? 1 : 2);\n  let u = variables.unit !== '' && variables.unit !== undefined ? variables.unit : (variables.attr ? '' : entity?.attributes?.unit_of_measurement);\n  if (u === 'days' && de) u = 'Tage';\n  return nf(x, dec) + (u ? ' ' + u : '');\n]]]\n"
+    styles:
+      icon:
+      - color: '[[[ return (variables.alert && entity?.state === variables.alert) ? ''#fab387'' : variables.accent; ]]]'
+      - animation: '[[[ return (variables.alert && entity?.state === variables.alert) ? ''aurora-pulse 1.6s ease-in-out infinite'' : ''none''; ]]]'
+      state:
+      - color: '[[[ return (variables.alert && entity?.state === variables.alert) ? ''#fab387'' : ''inherit''; ]]]'
+  aurora_service:
+    template: aurora_base
+    show_icon: false
+    show_name: false
+    show_state: false
+    tap_action:
+      action: more-info
+    variables:
+      interval_days: 365
+      interval_km: 20000
+    custom_fields:
+      svc: "[[[\n  /* Next service from the car: days left (state or days_remaining), km left\n     (km_remaining), and the car's own warning window (range_days,\n     range_distance). Rings show what is LEFT of the interval. */\n  const lang = String((hass.locale && hass.locale.language) || hass.language || 'en');\n  const de = lang.toLowerCase().startsWith('de');\n  const nf = (x, d) => { try { return new Intl.NumberFormat(lang, {maximumFractionDigits: d}).format(x); } catch (e) { return String(x); } };\n  const a = entity?.attributes || {};\n  const days = parseFloat(a.days_remaining !== undefined ? a.days_remaining : entity?.state);\n  const km = parseFloat(a.km_remaining);\n  const wd = parseFloat(a.range_days), wk = parseFloat(a.range_distance);\n  const iD = parseFloat(variables.interval_days) || 365, iK = parseFloat(variables.interval_km) || 20000;\n  const due = (!isNaN(days) && days <= 0) || (!isNaN(km) && km <= 0);\n  const soon = !due && ((!isNaN(days) && !isNaN(wd) && days <= wd) || (!isNaN(km) && !isNaN(wk) && km <= wk));\n  const tone = due ? '#f38ba8' : soon ? '#fab387' : '#a6e3a1';\n  const word = due ? (de ? 'fällig' : 'due') : soon ? (de ? 'bald fällig' : 'due soon') : (de ? 'alles gut' : 'all good');\n  const fr = (x, t) => isNaN(x) ? 0 : Math.max(0, Math.min(1, x / t));\n  const C1 = 2 * Math.PI * 44, C2 = 2 * Math.PI * 33;\n  const ring = (r, C, f, cls) => '<circle class=\"tr\" cx=\"55\" cy=\"55\" r=\"' + r + '\"/>' +\n    '<circle class=\"' + cls + '\" cx=\"55\" cy=\"55\" r=\"' + r + '\" stroke-dasharray=\"' + (C * f).toFixed(1) + ' ' + C.toFixed(1) + '\"/>';\n  let date = '';\n  if (a.next_date) { const d = new Date(String(a.next_date).replace(' ', 'T')); if (!isNaN(d)) date = d.toLocaleDateString(lang, {day: '2-digit', month: '2-digit', year: 'numeric'}); }\n  const dTxt = isNaN(days) ? '—' : (de ? 'in ' + nf(days, 0) + (days === 1 ? ' Tag' : ' Tagen') : 'in ' + nf(days, 0) + (days === 1 ? ' day' : ' days'));\n  const kTxt = isNaN(km) ? '—' : (de ? 'in ' : 'in ') + nf(km, 0) + ' km';\n  return '<div class=\"sv' + (due || soon ? ' hot' : '') + '\" style=\"--tone:' + tone + '\">' +\n    '<div class=\"halo\"></div>' +\n    '<svg viewBox=\"0 0 110 110\" aria-hidden=\"true\"><g transform=\"rotate(-90 55 55)\">' +\n      ring(44, C1, fr(days, iD), 'rd') + ring(33, C2, fr(km, iK), 'rk') + '</g>' +\n      '<text x=\"55\" y=\"52\" class=\"n\">' + (isNaN(days) ? '—' : nf(days, 0)) + '</text>' +\n      '<text x=\"55\" y=\"68\" class=\"u\">' + (de ? 'TAGE' : 'DAYS') + '</text></svg>' +\n    '<div class=\"tx\">' +\n      '<div class=\"h\"><ha-icon icon=\"mdi:car-wrench\"></ha-icon>' + (de ? 'Nächste Wartung' : 'Next service') + '</div>' +\n      '<div class=\"r\"><i class=\"k d\"></i>' + dTxt + (date ? '<span> · ' + (de ? 'am ' : 'on ') + date + '</span>' : '') + '</div>' +\n      '<div class=\"r\"><i class=\"k m\"></i>' + kTxt + '</div>' +\n      '<div class=\"i\">' + (de ? 'Intervall ' : 'Interval ') + nf(iD, 0) + (de ? ' Tage · ' : ' days · ') + nf(iK, 0) + ' km' +\n        (isNaN(wd) && isNaN(wk) ? '' : ' · ' + (de ? 'Hinweis ab ' : 'notice from ') + [isNaN(wd) ? '' : nf(wd, 0) + (de ? ' Tagen' : ' days'), isNaN(wk) ? '' : nf(wk, 0) + ' km'].filter(Boolean).join(' / ')) + '</div>' +\n      '<div class=\"p\">' + word + '</div>' +\n    '</div></div>';\n]]]\n"
+    styles:
+      card:
+      - padding: 12px 16px
+      grid:
+      - grid-template-areas: '"svc"'
+      - grid-template-columns: minmax(0, 1fr)
+      custom_fields:
+        svc:
+        - white-space: normal
+        - overflow: visible
+        - text-overflow: clip
+    extra_styles: ".sv { position: relative; display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 16px;\n  align-items: center; text-align: left; min-height: 116px; }\n.halo { position: absolute; inset: -12px -16px; border-radius: inherit; pointer-events: none; opacity: 0;\n  background: radial-gradient(circle at 55px 50%, color-mix(in srgb, var(--tone) 30%, transparent), transparent 70%); }\n.sv.hot .halo { animation: svc-halo 2.4s ease-in-out infinite; }\nsvg { width: 110px; height: 110px; display: block; }\n.tr { fill: none; stroke: rgba(205,214,244,.10); stroke-width: 8; }\n.rd, .rk { fill: none; stroke-width: 8; stroke-linecap: round; animation: svc-draw 1.6s cubic-bezier(.2,.8,.2,1) both; }\n.rd { stroke: var(--tone); }\n.rk { stroke: #89b4fa; animation-delay: .2s; }\n.n { fill: #cdd6f4; font-size: 26px; font-weight: 800; text-anchor: middle; }\n.u { fill: #a6adc8; font-size: 8.5px; font-weight: 700; letter-spacing: .18em; text-anchor: middle;\n  font-family: ui-monospace, 'SF Mono', Menlo, monospace; }\n.tx { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-width: 0; text-align: left; }\n.h { display: flex; justify-content: flex-start; align-items: center; gap: 8px; font-family: ui-monospace, 'SF Mono', Menlo, monospace;\n  font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #cdd6f4; }\n.h ha-icon { --mdc-icon-size: 18px; color: var(--tone); }\n.r { display: flex; align-items: center; flex-wrap: wrap; gap: 0 6px; font-size: 14px; font-weight: 600; color: #cdd6f4; }\n.r span { color: #a6adc8; font-weight: 500; }\n.i { font-size: 12px; color: #a6adc8; line-height: 1.35; }\n.k { width: 9px; height: 9px; border-radius: 50%; flex: 0 0 auto; }\n.k.d { background: var(--tone); } .k.m { background: #89b4fa; }\n.p { align-self: flex-start; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--tone); color: var(--tone);\n  font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 10.5px; font-weight: 700; letter-spacing: .1em;\n  text-transform: uppercase; }\n@keyframes svc-draw { from { stroke-dasharray: 0 400; } }\n@keyframes svc-halo { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }\n"
 views:
 - title: Overview
   path: home
@@ -3918,6 +4023,1489 @@ views:
                 device_class: power
             exclude:
             - state: unavailable
+- title: Car
+  path: car
+  icon: mdi:car-electric
+  theme: Aurora
+  type: sections
+  max_columns: 3
+  sections:
+  - type: grid
+    column_span: 3
+    cards:
+    - type: custom:button-card
+      template: aurora_sky
+      grid_options:
+        columns: full
+    - type: custom:button-card
+      template: aurora_view_title
+      name: Car
+      icon: mdi:car-electric
+      label: Vehicle · everything at a glance
+      variables:
+        accent: '#a6e3a1'
+      grid_options:
+        columns: full
+    - type: custom:button-card
+      template: aurora_car
+      variables:
+        car: car
+      grid_options:
+        columns: full
+    - type: grid
+      grid_options:
+        columns: full
+      columns: 2
+      square: false
+      cards:
+      - type: custom:stack-in-card
+        mode: vertical
+        cards:
+        - type: custom:button-card
+          template: aurora_room
+          entity: sensor.car_charging_state
+          name: Battery & charging
+          icon: mdi:battery-charging-high
+          state_display: "[[[\n  if (entity == null) return '—';\n  const lang = String((hass.locale &&\
+            \ hass.locale.language) || hass.language || 'en');\n  const de = lang.toLowerCase().startsWith('de');\n\
+            \  const st = entity?.state;\n  if (st === 'unknown' || st === 'unavailable') return '—';\n\
+            \  const v = parseFloat(st);\n  if (isNaN(v)) {\n    const W = de ? {Disconnected: 'Getrennt',\
+            \ Idle: 'Bereit', Charging: 'Lädt'} : {Disconnected: 'Unplugged'};\n    if (W[st]) return\
+            \ W[st].toUpperCase();\n    try { return String(hass.formatEntityState(entity)).toUpperCase();\
+            \ } catch (e) { return String(st).toUpperCase(); }\n  }\n  let u = entity?.attributes?.unit_of_measurement\
+            \ || '';\n  if (u === 'days' && de) u = 'Tage';\n  let txt; try { txt = new Intl.NumberFormat(lang,\
+            \ {maximumFractionDigits: Math.abs(v) >= 100 ? 0 : 1}).format(v); } catch (e) { txt = String(v);\
+            \ }\n  return txt + (u ? ' ' + u : '');\n]]]\n"
+          variables:
+            accent: '#a6e3a1'
+            accent_bg: rgba(166,227,161,0.10)
+        - type: grid
+          columns: 3
+          square: false
+          cards:
+          - type: custom:button-card
+            template: aurora_car_value
+            entity: sensor.car_battery
+            name: Charge
+            icon: mdi:battery-high
+            variables:
+              accent: '#a6e3a1'
+              accent_bg: rgba(166,227,161,0.10)
+              car: car
+              dec: 0
+          - type: custom:button-card
+            template: aurora_car_value
+            entity: sensor.car_range
+            name: Range
+            icon: mdi:map-marker-distance
+            variables:
+              accent: '#a6e3a1'
+              accent_bg: rgba(166,227,161,0.10)
+              car: car
+              dec: 0
+          - type: custom:button-card
+            template: aurora_car_value
+            entity: sensor.car_charge_power
+            name: Power
+            icon: mdi:flash
+            variables:
+              accent: '#a6e3a1'
+              accent_bg: rgba(166,227,161,0.10)
+              car: car
+              dec: 1
+          - type: custom:button-card
+            template: aurora_car_value
+            entity: sensor.car_charge_time_remaining
+            name: Time left
+            icon: mdi:timer-sand
+            variables:
+              accent: '#a6e3a1'
+              accent_bg: rgba(166,227,161,0.10)
+              car: car
+              fmt: min
+          - type: custom:button-card
+            template: aurora_car_value
+            entity: sensor.car_charge_time_remaining
+            name: Done at
+            icon: mdi:clock-check-outline
+            variables:
+              accent: '#a6e3a1'
+              accent_bg: rgba(166,227,161,0.10)
+              car: car
+              fmt: eta
+          - type: custom:button-card
+            template: aurora_car_value
+            entity: sensor.car_max_charge
+            name: Limit
+            icon: mdi:battery-arrow-up
+            variables:
+              accent: '#a6e3a1'
+              accent_bg: rgba(166,227,161,0.10)
+              car: car
+              dec: 0
+          - type: custom:button-card
+            template: aurora_car_value
+            entity: sensor.car_charge_current_limit
+            name: Max current
+            icon: mdi:current-ac
+            variables:
+              accent: '#a6e3a1'
+              accent_bg: rgba(166,227,161,0.10)
+              car: car
+              unit: A
+              dec: 0
+          - type: custom:button-card
+            template: aurora_car_value
+            entity: sensor.car_charge_current
+            name: Current
+            icon: mdi:current-dc
+            variables:
+              accent: '#a6e3a1'
+              accent_bg: rgba(166,227,161,0.10)
+              car: car
+              dec: 1
+          - type: custom:button-card
+            template: aurora_car_value
+            entity: sensor.car_charge_voltage
+            name: Voltage
+            icon: mdi:sine-wave
+            variables:
+              accent: '#a6e3a1'
+              accent_bg: rgba(166,227,161,0.10)
+              car: car
+              dec: 0
+          - type: custom:button-card
+            template: aurora_car_value
+            entity: sensor.car_charge_port
+            name: Charge port
+            icon: mdi:ev-station
+            variables:
+              accent: '#a6e3a1'
+              accent_bg: rgba(166,227,161,0.10)
+              car: car
+              fmt: word
+          - type: custom:button-card
+            template: aurora_car_value
+            entity: binary_sensor.car_plugged_in
+            name: Cable
+            icon: mdi:power-plug
+            variables:
+              accent: '#a6e3a1'
+              accent_bg: rgba(166,227,161,0.10)
+              car: car
+              fmt: state
+          - type: custom:button-card
+            template: aurora_car_value
+            entity: binary_sensor.car_battery_preheating
+            name: Preheating
+            icon: mdi:heat-wave
+            variables:
+              accent: '#a6e3a1'
+              accent_bg: rgba(166,227,161,0.10)
+              car: car
+              fmt: state
+      - type: custom:stack-in-card
+        mode: vertical
+        cards:
+        - type: custom:button-card
+          template: aurora_room
+          entity: sensor.car_last_charge_energy
+          name: Charging & consumption
+          icon: mdi:ev-station
+          state_display: '[[[ return ''''; ]]]
+
+            '
+          variables:
+            accent: '#94e2d5'
+            accent_bg: rgba(148,226,213,0.10)
+        - type: grid
+          columns: 3
+          square: false
+          cards:
+          - type: custom:button-card
+            template: aurora_car_value
+            entity: sensor.car_last_charge_energy
+            name: Last charge
+            icon: mdi:battery-plus
+            variables:
+              accent: '#94e2d5'
+              accent_bg: rgba(148,226,213,0.10)
+              car: car
+              dec: 1
+          - type: custom:button-card
+            template: aurora_car_value
+            entity: sensor.car_last_charge_duration
+            name: Duration
+            icon: mdi:timer-outline
+            variables:
+              accent: '#94e2d5'
+              accent_bg: rgba(148,226,213,0.10)
+              car: car
+              fmt: min
+          - type: custom:button-card
+            template: aurora_car_value
+            entity: sensor.car_last_charge_range_added
+            name: +Range
+            icon: mdi:map-marker-plus
+            variables:
+              accent: '#94e2d5'
+              accent_bg: rgba(148,226,213,0.10)
+              car: car
+              unit: km
+              dec: 0
+          - type: custom:button-card
+            template: aurora_car_value
+            entity: sensor.car_fast_charge_added_range
+            name: Fast +km
+            icon: mdi:lightning-bolt-circle
+            variables:
+              accent: '#94e2d5'
+              accent_bg: rgba(148,226,213,0.10)
+              car: car
+              unit: km
+              dec: 0
+          - type: custom:button-card
+            template: aurora_car_value
+            entity: sensor.car_range
+            name: Per 100 km
+            icon: mdi:speedometer
+            variables:
+              accent: '#94e2d5'
+              accent_bg: rgba(148,226,213,0.10)
+              car: car
+              fmt: perkm
+          - type: custom:button-card
+            template: aurora_car_value
+            entity: sensor.charger_energy_today
+            name: Charger today
+            icon: mdi:home-lightning-bolt
+            variables:
+              accent: '#94e2d5'
+              accent_bg: rgba(148,226,213,0.10)
+              car: car
+              dec: 1
+          - type: custom:button-card
+            template: aurora_car_value
+            entity: sensor.car_parked_consumption
+            name: Parked today
+            icon: mdi:battery-clock
+            variables:
+              accent: '#94e2d5'
+              accent_bg: rgba(148,226,213,0.10)
+              car: car
+              dec: 1
+          - type: custom:button-card
+            template: aurora_car_value
+            entity: sensor.car_parked_consumption
+            name: Parked y'day
+            icon: mdi:battery-clock-outline
+            variables:
+              accent: '#94e2d5'
+              accent_bg: rgba(148,226,213,0.10)
+              car: car
+              attr: yesterday_kwh
+              unit: kWh
+              dec: 1
+          - type: custom:button-card
+            template: aurora_car_value
+            entity: sensor.car_parked_consumption
+            name: Loss today
+            icon: mdi:battery-minus
+            variables:
+              accent: '#94e2d5'
+              accent_bg: rgba(148,226,213,0.10)
+              car: car
+              attr: soc_drop_percent_today
+              unit: '%'
+              dec: 1
+          - type: custom:button-card
+            template: aurora_car_value
+            entity: sensor.car_parked_consumption
+            name: Usable
+            icon: mdi:battery
+            variables:
+              accent: '#94e2d5'
+              accent_bg: rgba(148,226,213,0.10)
+              car: car
+              attr: usable_battery_kwh
+              unit: kWh
+              dec: 0
+      - type: custom:stack-in-card
+        mode: vertical
+        cards:
+        - type: custom:button-card
+          template: aurora_room
+          entity: sensor.car_cabin_temperature
+          name: Climate & cabin
+          icon: mdi:car-seat-heater
+          state_display: "[[[\n  if (entity == null) return '—';\n  const lang = String((hass.locale &&\
+            \ hass.locale.language) || hass.language || 'en');\n  const de = lang.toLowerCase().startsWith('de');\n\
+            \  const st = entity?.state;\n  if (st === 'unknown' || st === 'unavailable') return '—';\n\
+            \  const v = parseFloat(st);\n  if (isNaN(v)) {\n    const W = de ? {Disconnected: 'Getrennt',\
+            \ Idle: 'Bereit', Charging: 'Lädt'} : {Disconnected: 'Unplugged'};\n    if (W[st]) return\
+            \ W[st].toUpperCase();\n    try { return String(hass.formatEntityState(entity)).toUpperCase();\
+            \ } catch (e) { return String(st).toUpperCase(); }\n  }\n  let u = entity?.attributes?.unit_of_measurement\
+            \ || '';\n  if (u === 'days' && de) u = 'Tage';\n  let txt; try { txt = new Intl.NumberFormat(lang,\
+            \ {maximumFractionDigits: Math.abs(v) >= 100 ? 0 : 1}).format(v); } catch (e) { txt = String(v);\
+            \ }\n  return txt + (u ? ' ' + u : '');\n]]]\n"
+          variables:
+            accent: '#89dceb'
+            accent_bg: rgba(137,220,235,0.10)
+        - type: grid
+          columns: 3
+          square: false
+          cards:
+          - type: custom:button-card
+            template: aurora_car_value
+            entity: sensor.car_set_temperature
+            name: Set
+            icon: mdi:thermometer-lines
+            variables:
+              accent: '#89dceb'
+              accent_bg: rgba(137,220,235,0.10)
+              car: car
+              dec: 1
+          - type: custom:button-card
+            template: aurora_car_value
+            entity: sensor.car_weather_at_vehicle
+            name: Outside
+            icon: mdi:thermometer-low
+            variables:
+              accent: '#89dceb'
+              accent_bg: rgba(137,220,235,0.10)
+              car: car
+              dec: 1
+          - type: custom:button-card
+            template: aurora_car_value
+            entity: binary_sensor.car_climate
+            name: Climate
+            icon: mdi:air-conditioner
+            variables:
+              accent: '#89dceb'
+              accent_bg: rgba(137,220,235,0.10)
+              car: car
+              fmt: state
+          - type: custom:button-card
+            template: aurora_car_value
+            entity: binary_sensor.car_climate_auto
+            name: Auto
+            icon: mdi:fan-auto
+            variables:
+              accent: '#89dceb'
+              accent_bg: rgba(137,220,235,0.10)
+              car: car
+              fmt: state
+          - type: custom:button-card
+            template: aurora_car_value
+            entity: sensor.car_hvac_fan_speed
+            name: Fan
+            icon: mdi:fan
+            variables:
+              accent: '#89dceb'
+              accent_bg: rgba(137,220,235,0.10)
+              car: car
+              fmt: level
+          - type: custom:button-card
+            template: aurora_car_value
+            entity: binary_sensor.car_defrost
+            name: Defrost
+            icon: mdi:car-defrost-front
+            variables:
+              accent: '#89dceb'
+              accent_bg: rgba(137,220,235,0.10)
+              car: car
+              fmt: state
+          - type: custom:button-card
+            template: aurora_car_value
+            entity: binary_sensor.car_mirror_heating
+            name: Mirrors
+            icon: mdi:car-side
+            variables:
+              accent: '#89dceb'
+              accent_bg: rgba(137,220,235,0.10)
+              car: car
+              fmt: state
+          - type: custom:button-card
+            template: aurora_car_value
+            entity: sensor.car_hvac_quick_warm
+            name: Quick heat
+            icon: mdi:sun-thermometer
+            variables:
+              accent: '#89dceb'
+              accent_bg: rgba(137,220,235,0.10)
+              car: car
+              fmt: onoff
+          - type: custom:button-card
+            template: aurora_car_value
+            entity: sensor.car_hvac_quick_cool
+            name: Quick cool
+            icon: mdi:snowflake-thermometer
+            variables:
+              accent: '#89dceb'
+              accent_bg: rgba(137,220,235,0.10)
+              car: car
+              fmt: onoff
+          - type: custom:button-card
+            template: aurora_car_value
+            entity: sensor.car_hvac_schedules
+            name: Schedules
+            icon: mdi:calendar-clock
+            variables:
+              accent: '#89dceb'
+              accent_bg: rgba(137,220,235,0.10)
+              car: car
+              dec: 0
+          - type: custom:button-card
+            template: aurora_car_value
+            entity: sensor.car_hvac_schedules
+            name: Next start
+            icon: mdi:clock-start
+            variables:
+              accent: '#89dceb'
+              accent_bg: rgba(137,220,235,0.10)
+              car: car
+              fmt: time
+              attr: next_start_time
+          - type: custom:button-card
+            template: aurora_car_value
+            entity: sensor.car_left_comfort_preon_countdown
+            name: Pre-run
+            icon: mdi:timer-play-outline
+            variables:
+              accent: '#89dceb'
+              accent_bg: rgba(137,220,235,0.10)
+              car: car
+              fmt: sec
+        - type: custom:button-card
+          template: aurora_group_header
+          name: Seats & steering wheel
+          icon: mdi:car-seat-heater
+          variables:
+            accent: '#fab387'
+        - type: grid
+          columns: 3
+          square: false
+          cards:
+          - type: custom:button-card
+            template: aurora_car_value
+            entity: sensor.car_driver_seat_heating
+            name: Driver
+            icon: mdi:car-seat-heater
+            variables:
+              accent: '#fab387'
+              accent_bg: rgba(250,179,135,0.10)
+              car: car
+              fmt: level
+          - type: custom:button-card
+            template: aurora_car_value
+            entity: sensor.car_passenger_seat_heating
+            name: Passenger
+            icon: mdi:car-seat-heater
+            variables:
+              accent: '#fab387'
+              accent_bg: rgba(250,179,135,0.10)
+              car: car
+              fmt: level
+          - type: custom:button-card
+            template: aurora_car_value
+            entity: sensor.car_steering_wheel_heating
+            name: Wheel
+            icon: mdi:steering
+            variables:
+              accent: '#fab387'
+              accent_bg: rgba(250,179,135,0.10)
+              car: car
+              fmt: level
+          - type: custom:button-card
+            template: aurora_car_value
+            entity: sensor.car_left_rear_seat_heating
+            name: Rear left
+            icon: mdi:car-seat-heater
+            variables:
+              accent: '#fab387'
+              accent_bg: rgba(250,179,135,0.10)
+              car: car
+              fmt: level
+          - type: custom:button-card
+            template: aurora_car_value
+            entity: sensor.car_right_rear_seat_heating
+            name: Rear right
+            icon: mdi:car-seat-heater
+            variables:
+              accent: '#fab387'
+              accent_bg: rgba(250,179,135,0.10)
+              car: car
+              fmt: level
+          - type: custom:button-card
+            template: aurora_car_value
+            entity: sensor.car_driver_seat_ventilation
+            name: Vent left
+            icon: mdi:car-seat-cooler
+            variables:
+              accent: '#fab387'
+              accent_bg: rgba(250,179,135,0.10)
+              car: car
+              fmt: level
+          - type: custom:button-card
+            template: aurora_car_value
+            entity: sensor.car_passenger_seat_ventilation
+            name: Vent right
+            icon: mdi:car-seat-cooler
+            variables:
+              accent: '#fab387'
+              accent_bg: rgba(250,179,135,0.10)
+              car: car
+              fmt: level
+      - type: custom:stack-in-card
+        mode: vertical
+        cards:
+        - type: custom:button-card
+          template: aurora_room
+          entity: binary_sensor.car_lock
+          name: Doors, lock & security
+          icon: mdi:car-door-lock
+          state_display: "[[[\n  if (entity == null) return '—';\n  const lang = String((hass.locale &&\
+            \ hass.locale.language) || hass.language || 'en');\n  const de = lang.toLowerCase().startsWith('de');\n\
+            \  const st = entity?.state;\n  if (st === 'unknown' || st === 'unavailable') return '—';\n\
+            \  const v = parseFloat(st);\n  if (isNaN(v)) {\n    const W = de ? {Disconnected: 'Getrennt',\
+            \ Idle: 'Bereit', Charging: 'Lädt'} : {Disconnected: 'Unplugged'};\n    if (W[st]) return\
+            \ W[st].toUpperCase();\n    try { return String(hass.formatEntityState(entity)).toUpperCase();\
+            \ } catch (e) { return String(st).toUpperCase(); }\n  }\n  let u = entity?.attributes?.unit_of_measurement\
+            \ || '';\n  if (u === 'days' && de) u = 'Tage';\n  let txt; try { txt = new Intl.NumberFormat(lang,\
+            \ {maximumFractionDigits: Math.abs(v) >= 100 ? 0 : 1}).format(v); } catch (e) { txt = String(v);\
+            \ }\n  return txt + (u ? ' ' + u : '');\n]]]\n"
+          variables:
+            accent: '#f9e2af'
+            accent_bg: rgba(249,226,175,0.10)
+        - type: grid
+          columns: 3
+          square: false
+          cards:
+          - type: custom:button-card
+            template: aurora_car_value
+            entity: binary_sensor.car_driver_door
+            name: Driver door
+            icon: mdi:car-door
+            variables:
+              accent: '#f9e2af'
+              accent_bg: rgba(249,226,175,0.10)
+              car: car
+              fmt: state
+              alert: 'on'
+          - type: custom:button-card
+            template: aurora_car_value
+            entity: binary_sensor.car_passenger_door
+            name: Front right
+            icon: mdi:car-door
+            variables:
+              accent: '#f9e2af'
+              accent_bg: rgba(249,226,175,0.10)
+              car: car
+              fmt: state
+              alert: 'on'
+          - type: custom:button-card
+            template: aurora_car_value
+            entity: binary_sensor.car_rear_left_door
+            name: Rear left
+            icon: mdi:car-door
+            variables:
+              accent: '#f9e2af'
+              accent_bg: rgba(249,226,175,0.10)
+              car: car
+              fmt: state
+              alert: 'on'
+          - type: custom:button-card
+            template: aurora_car_value
+            entity: binary_sensor.car_rear_right_door
+            name: Rear right
+            icon: mdi:car-door
+            variables:
+              accent: '#f9e2af'
+              accent_bg: rgba(249,226,175,0.10)
+              car: car
+              fmt: state
+              alert: 'on'
+          - type: custom:button-card
+            template: aurora_car_value
+            entity: binary_sensor.car_trunk
+            name: Tailgate
+            icon: mdi:car-back
+            variables:
+              accent: '#f9e2af'
+              accent_bg: rgba(249,226,175,0.10)
+              car: car
+              fmt: state
+              alert: 'on'
+          - type: custom:button-card
+            template: aurora_car_value
+            entity: binary_sensor.car_bonnet
+            name: Front trunk
+            icon: mdi:car-select
+            variables:
+              accent: '#f9e2af'
+              accent_bg: rgba(249,226,175,0.10)
+              car: car
+              fmt: state
+              alert: 'on'
+          - type: custom:button-card
+            template: aurora_car_value
+            entity: binary_sensor.car_windows
+            name: Windows
+            icon: mdi:car-door
+            variables:
+              accent: '#f9e2af'
+              accent_bg: rgba(249,226,175,0.10)
+              car: car
+              fmt: state
+              alert: 'on'
+          - type: custom:button-card
+            template: aurora_car_value
+            entity: binary_sensor.car_temporary_lock
+            name: Short lock
+            icon: mdi:lock-clock
+            variables:
+              accent: '#f9e2af'
+              accent_bg: rgba(249,226,175,0.10)
+              car: car
+              fmt: state
+              alert: 'on'
+          - type: custom:button-card
+            template: aurora_car_value
+            entity: binary_sensor.car_sentinel_mode
+            name: Sentry
+            icon: mdi:shield-car
+            variables:
+              accent: '#f9e2af'
+              accent_bg: rgba(249,226,175,0.10)
+              car: car
+              fmt: state
+          - type: custom:button-card
+            template: aurora_car_value
+            entity: binary_sensor.car_x_guard_camera
+            name: Camera
+            icon: mdi:cctv
+            variables:
+              accent: '#f9e2af'
+              accent_bg: rgba(249,226,175,0.10)
+              car: car
+              fmt: state
+          - type: custom:button-card
+            template: aurora_car_value
+            entity: binary_sensor.car_trunk_power
+            name: Socket
+            icon: mdi:power-socket-eu
+            variables:
+              accent: '#f9e2af'
+              accent_bg: rgba(249,226,175,0.10)
+              car: car
+              fmt: state
+          - type: custom:button-card
+            template: aurora_car_value
+            entity: sensor.car_trunk_power_timer
+            name: Socket timer
+            icon: mdi:timer-cog-outline
+            variables:
+              accent: '#f9e2af'
+              accent_bg: rgba(249,226,175,0.10)
+              car: car
+              fmt: min
+        - type: custom:button-card
+          template: aurora_group_header
+          name: Driving & location
+          icon: mdi:steering
+          variables:
+            accent: '#89b4fa'
+        - type: grid
+          columns: 3
+          square: false
+          cards:
+          - type: custom:button-card
+            template: aurora_car_value
+            entity: sensor.car_shift_state
+            name: Gear
+            icon: mdi:car-shift-pattern
+            variables:
+              accent: '#89b4fa'
+              accent_bg: rgba(137,180,250,0.10)
+              car: car
+              fmt: word
+          - type: custom:button-card
+            template: aurora_car_value
+            entity: sensor.car_speed
+            name: Speed
+            icon: mdi:speedometer
+            variables:
+              accent: '#89b4fa'
+              accent_bg: rgba(137,180,250,0.10)
+              car: car
+              dec: 0
+          - type: custom:button-card
+            template: aurora_car_value
+            entity: sensor.car_vehicle_mode
+            name: Mode
+            icon: mdi:car-info
+            variables:
+              accent: '#89b4fa'
+              accent_bg: rgba(137,180,250,0.10)
+              car: car
+              fmt: word
+          - type: custom:button-card
+            template: aurora_car_value
+            entity: device_tracker.car_location
+            name: Location
+            icon: mdi:map-marker
+            variables:
+              accent: '#89b4fa'
+              accent_bg: rgba(137,180,250,0.10)
+              car: car
+              fmt: word
+          - type: custom:button-card
+            template: aurora_car_value
+            entity: sensor.car_heading
+            name: Heading
+            icon: mdi:compass-outline
+            variables:
+              accent: '#89b4fa'
+              accent_bg: rgba(137,180,250,0.10)
+              car: car
+              fmt: compass
+          - type: custom:button-card
+            template: aurora_car_value
+            entity: sensor.car_weather_at_vehicle
+            name: Weather
+            icon: mdi:weather-partly-snowy-rainy
+            variables:
+              accent: '#89b4fa'
+              accent_bg: rgba(137,180,250,0.10)
+              car: car
+              fmt: sky
+              attr: condition
+          - type: custom:button-card
+            template: aurora_car_value
+            entity: sensor.car_odometer
+            name: Odometer
+            icon: mdi:counter
+            variables:
+              accent: '#89b4fa'
+              accent_bg: rgba(137,180,250,0.10)
+              car: car
+              dec: 0
+      - type: custom:stack-in-card
+        mode: vertical
+        cards:
+        - type: custom:button-card
+          template: aurora_room
+          entity: sensor.car_next_maintenance
+          name: Service & tyres
+          icon: mdi:car-wrench
+          state_display: '[[[ return ''''; ]]]
+
+            '
+          variables:
+            accent: '#cba6f7'
+            accent_bg: rgba(203,166,247,0.10)
+        - type: custom:button-card
+          template: aurora_service
+          entity: sensor.car_next_maintenance
+        - type: grid
+          columns: 2
+          square: false
+          cards:
+          - type: custom:button-card
+            template: aurora_car_value
+            entity: sensor.car_tyre_pressure_front_left
+            name: Front left
+            icon: mdi:tire
+            variables:
+              accent: '#cba6f7'
+              accent_bg: rgba(203,166,247,0.10)
+              car: car
+              fmt: bar
+          - type: custom:button-card
+            template: aurora_car_value
+            entity: sensor.car_tyre_pressure_front_right
+            name: Front right
+            icon: mdi:tire
+            variables:
+              accent: '#cba6f7'
+              accent_bg: rgba(203,166,247,0.10)
+              car: car
+              fmt: bar
+          - type: custom:button-card
+            template: aurora_car_value
+            entity: sensor.car_tyre_pressure_rear_left
+            name: Rear left
+            icon: mdi:tire
+            variables:
+              accent: '#cba6f7'
+              accent_bg: rgba(203,166,247,0.10)
+              car: car
+              fmt: bar
+          - type: custom:button-card
+            template: aurora_car_value
+            entity: sensor.car_tyre_pressure_rear_right
+            name: Rear right
+            icon: mdi:tire
+            variables:
+              accent: '#cba6f7'
+              accent_bg: rgba(203,166,247,0.10)
+              car: car
+              fmt: bar
+      - type: custom:stack-in-card
+        mode: vertical
+        cards:
+        - type: custom:button-card
+          template: aurora_room
+          entity: binary_sensor.car_mqtt_connected
+          name: Software & connection
+          icon: mdi:access-point-network
+          state_display: "[[[\n  if (entity == null) return '—';\n  const lang = String((hass.locale &&\
+            \ hass.locale.language) || hass.language || 'en');\n  const de = lang.toLowerCase().startsWith('de');\n\
+            \  const st = entity?.state;\n  if (st === 'unknown' || st === 'unavailable') return '—';\n\
+            \  const v = parseFloat(st);\n  if (isNaN(v)) {\n    const W = de ? {Disconnected: 'Getrennt',\
+            \ Idle: 'Bereit', Charging: 'Lädt'} : {Disconnected: 'Unplugged'};\n    if (W[st]) return\
+            \ W[st].toUpperCase();\n    try { return String(hass.formatEntityState(entity)).toUpperCase();\
+            \ } catch (e) { return String(st).toUpperCase(); }\n  }\n  let u = entity?.attributes?.unit_of_measurement\
+            \ || '';\n  if (u === 'days' && de) u = 'Tage';\n  let txt; try { txt = new Intl.NumberFormat(lang,\
+            \ {maximumFractionDigits: Math.abs(v) >= 100 ? 0 : 1}).format(v); } catch (e) { txt = String(v);\
+            \ }\n  return txt + (u ? ' ' + u : '');\n]]]\n"
+          variables:
+            accent: '#f5c2e7'
+            accent_bg: rgba(245,194,231,0.10)
+        - type: grid
+          columns: 3
+          square: false
+          cards:
+          - type: custom:button-card
+            template: aurora_car_value
+            entity: sensor.car_xos_version
+            name: Software
+            icon: mdi:chip
+            variables:
+              accent: '#f5c2e7'
+              accent_bg: rgba(245,194,231,0.10)
+              car: car
+              fmt: version
+          - type: custom:button-card
+            template: aurora_car_value
+            entity: sensor.car_ota_status
+            name: Update
+            icon: mdi:update
+            variables:
+              accent: '#f5c2e7'
+              accent_bg: rgba(245,194,231,0.10)
+              car: car
+              fmt: word
+          - type: custom:button-card
+            template: aurora_car_value
+            entity: sensor.car_ota_last_checked
+            name: Checked
+            icon: mdi:clock-check-outline
+            variables:
+              accent: '#f5c2e7'
+              accent_bg: rgba(245,194,231,0.10)
+              car: car
+              fmt: time
+          - type: custom:button-card
+            template: aurora_car_value
+            entity: sensor.car_ota_update
+            name: Auto update
+            icon: mdi:autorenew
+            variables:
+              accent: '#f5c2e7'
+              accent_bg: rgba(245,194,231,0.10)
+              car: car
+              fmt: word
+              attr: auto_upgrade
+          - type: custom:button-card
+            template: aurora_car_value
+            entity: sensor.car_vehicle_identity
+            name: Model year
+            icon: mdi:calendar-star
+            variables:
+              accent: '#f5c2e7'
+              accent_bg: rgba(245,194,231,0.10)
+              car: car
+              fmt: text
+              attr: model_year
+          - type: custom:button-card
+            template: aurora_car_value
+            entity: sensor.car_vehicle_identity
+            name: Plant
+            icon: mdi:factory
+            variables:
+              accent: '#f5c2e7'
+              accent_bg: rgba(245,194,231,0.10)
+              car: car
+              fmt: short
+              attr: plant
+          - type: custom:button-card
+            template: aurora_car_value
+            entity: binary_sensor.car_credentials_valid
+            name: Login
+            icon: mdi:account-key
+            variables:
+              accent: '#f5c2e7'
+              accent_bg: rgba(245,194,231,0.10)
+              car: car
+              fmt: state
+              alert: 'off'
+          - type: custom:button-card
+            template: aurora_car_value
+            entity: sensor.car_polling_status
+            name: Polling
+            icon: mdi:sync-circle
+            variables:
+              accent: '#f5c2e7'
+              accent_bg: rgba(245,194,231,0.10)
+              car: car
+              fmt: word
+          - type: custom:button-card
+            template: aurora_car_value
+            entity: sensor.car_last_data_update
+            name: Last data
+            icon: mdi:clock-outline
+            variables:
+              accent: '#f5c2e7'
+              accent_bg: rgba(245,194,231,0.10)
+              car: car
+              fmt: time
+          - type: custom:button-card
+            template: aurora_car_value
+            entity: sensor.car_next_poll
+            name: Next poll
+            icon: mdi:timer-sand
+            variables:
+              accent: '#f5c2e7'
+              accent_bg: rgba(245,194,231,0.10)
+              car: car
+              fmt: time
+          - type: custom:button-card
+            template: aurora_car_value
+            entity: sensor.car_last_renewal
+            name: Renewed
+            icon: mdi:key-change
+            variables:
+              accent: '#f5c2e7'
+              accent_bg: rgba(245,194,231,0.10)
+              car: car
+              fmt: time
+          - type: custom:button-card
+            template: aurora_car_value
+            entity: sensor.car_remote_capabilities
+            name: Remote functions
+            icon: mdi:remote
+            variables:
+              accent: '#f5c2e7'
+              accent_bg: rgba(245,194,231,0.10)
+              car: car
+              fmt: count
+  - type: grid
+    column_span: 3
+    cards:
+    - type: heading
+      heading: Trends
+      heading_style: title
+      icon: mdi:chart-areaspline
+    - type: grid
+      grid_options:
+        columns: full
+      columns: 2
+      square: false
+      cards:
+      - type: custom:stack-in-card
+        mode: vertical
+        cards:
+        - type: custom:button-card
+          template: aurora_plot_header
+          entity: sensor.car_battery
+          name: Charge level · 7 d
+          label: Battery level in percent — rises while charging, falls while driving
+          state_display: "[[[\n  const v = parseFloat(entity?.state);\n  if (isNaN(v)) return '—';\n \
+            \ const lang = String((hass.locale && hass.locale.language) || hass.language || 'en');\n \
+            \ const u = entity?.attributes?.unit_of_measurement || '';\n  let txt; try { txt = new Intl.NumberFormat(lang,\
+            \ {maximumFractionDigits: Math.abs(v) >= 100 ? 0 : 1}).format(v); } catch (e) { txt = String(v);\
+            \ }\n  return txt + (u ? ' ' + u : '');\n]]]\n"
+          variables:
+            accent: '#a6e3a1'
+        - type: custom:mini-graph-card
+          entities:
+          - entity: sensor.car_battery
+            name: Charge
+            color: '#a6e3a1'
+          hours_to_show: 168
+          points_per_hour: 2
+          line_width: 1
+          animate: false
+          hour24: true
+          show:
+            name: false
+            icon: false
+            state: false
+            legend: false
+            fill: fade
+            labels: true
+            extrema: false
+          smoothing: false
+          height: 146
+          lower_bound: 0
+          upper_bound: 100
+      - type: custom:stack-in-card
+        mode: vertical
+        cards:
+        - type: custom:button-card
+          template: aurora_plot_header
+          entity: sensor.car_battery
+          name: Charge level · 30 d
+          label: 'One month: how deep the battery goes before it is charged again'
+          state_display: "[[[\n  const v = parseFloat(entity?.state);\n  if (isNaN(v)) return '—';\n \
+            \ const lang = String((hass.locale && hass.locale.language) || hass.language || 'en');\n \
+            \ const u = entity?.attributes?.unit_of_measurement || '';\n  let txt; try { txt = new Intl.NumberFormat(lang,\
+            \ {maximumFractionDigits: Math.abs(v) >= 100 ? 0 : 1}).format(v); } catch (e) { txt = String(v);\
+            \ }\n  return txt + (u ? ' ' + u : '');\n]]]\n"
+          variables:
+            accent: '#a6e3a1'
+        - type: custom:mini-graph-card
+          entities:
+          - entity: sensor.car_battery
+            name: Charge
+            color: '#a6e3a1'
+          hours_to_show: 720
+          points_per_hour: 0.5
+          line_width: 1
+          animate: false
+          hour24: true
+          show:
+            name: false
+            icon: false
+            state: false
+            legend: false
+            fill: fade
+            labels: true
+            extrema: false
+          smoothing: false
+          height: 146
+          lower_bound: 0
+          upper_bound: 100
+      - type: custom:stack-in-card
+        mode: vertical
+        cards:
+        - type: custom:button-card
+          template: aurora_plot_header
+          entity: sensor.car_range
+          name: Range · 7 d
+          label: Range the car itself expects at the current level
+          state_display: "[[[\n  const v = parseFloat(entity?.state);\n  if (isNaN(v)) return '—';\n \
+            \ const lang = String((hass.locale && hass.locale.language) || hass.language || 'en');\n \
+            \ const u = entity?.attributes?.unit_of_measurement || '';\n  let txt; try { txt = new Intl.NumberFormat(lang,\
+            \ {maximumFractionDigits: Math.abs(v) >= 100 ? 0 : 1}).format(v); } catch (e) { txt = String(v);\
+            \ }\n  return txt + (u ? ' ' + u : '');\n]]]\n"
+          variables:
+            accent: '#94e2d5'
+        - type: custom:mini-graph-card
+          entities:
+          - entity: sensor.car_range
+            name: Range
+            color: '#94e2d5'
+          hours_to_show: 168
+          points_per_hour: 2
+          line_width: 1
+          animate: false
+          hour24: true
+          show:
+            name: false
+            icon: false
+            state: false
+            legend: false
+            fill: fade
+            labels: true
+            extrema: false
+          smoothing: false
+          height: 146
+          lower_bound: 0
+      - type: custom:stack-in-card
+        mode: vertical
+        cards:
+        - type: custom:button-card
+          template: aurora_plot_header
+          entity: sensor.car_range
+          name: Range · 30 d
+          label: Range over a month — winter and summer show here
+          state_display: "[[[\n  const v = parseFloat(entity?.state);\n  if (isNaN(v)) return '—';\n \
+            \ const lang = String((hass.locale && hass.locale.language) || hass.language || 'en');\n \
+            \ const u = entity?.attributes?.unit_of_measurement || '';\n  let txt; try { txt = new Intl.NumberFormat(lang,\
+            \ {maximumFractionDigits: Math.abs(v) >= 100 ? 0 : 1}).format(v); } catch (e) { txt = String(v);\
+            \ }\n  return txt + (u ? ' ' + u : '');\n]]]\n"
+          variables:
+            accent: '#94e2d5'
+        - type: custom:mini-graph-card
+          entities:
+          - entity: sensor.car_range
+            name: Range
+            color: '#94e2d5'
+          hours_to_show: 720
+          points_per_hour: 0.5
+          line_width: 1
+          animate: false
+          hour24: true
+          show:
+            name: false
+            icon: false
+            state: false
+            legend: false
+            fill: fade
+            labels: true
+            extrema: false
+          smoothing: false
+          height: 146
+          lower_bound: 0
+      - type: custom:stack-in-card
+        mode: vertical
+        cards:
+        - type: custom:button-card
+          template: aurora_plot_header
+          entity: sensor.car_charge_power
+          name: Charging power · 7 d
+          label: Charging power in kW; each block is one charge
+          state_display: "[[[\n  const v = parseFloat(entity?.state);\n  if (isNaN(v)) return '—';\n \
+            \ const lang = String((hass.locale && hass.locale.language) || hass.language || 'en');\n \
+            \ const u = entity?.attributes?.unit_of_measurement || '';\n  let txt; try { txt = new Intl.NumberFormat(lang,\
+            \ {maximumFractionDigits: Math.abs(v) >= 100 ? 0 : 1}).format(v); } catch (e) { txt = String(v);\
+            \ }\n  return txt + (u ? ' ' + u : '');\n]]]\n"
+          variables:
+            accent: '#a6e3a1'
+        - type: custom:mini-graph-card
+          entities:
+          - entity: sensor.car_charge_power
+            name: Power
+            color: '#a6e3a1'
+          hours_to_show: 168
+          points_per_hour: 6
+          line_width: 1
+          animate: false
+          hour24: true
+          show:
+            name: false
+            icon: false
+            state: false
+            legend: false
+            fill: fade
+            labels: true
+            extrema: false
+          smoothing: false
+          height: 146
+          lower_bound: 0
+      - type: custom:stack-in-card
+        mode: vertical
+        cards:
+        - type: custom:button-card
+          template: aurora_plot_header
+          entity: sensor.car_cabin_temperature
+          name: Inside & outside · 7 d
+          label: Cabin temperature and the weather at the car
+          state_display: "[[[\n  const v = parseFloat(entity?.state);\n  if (isNaN(v)) return '—';\n \
+            \ const lang = String((hass.locale && hass.locale.language) || hass.language || 'en');\n \
+            \ const u = entity?.attributes?.unit_of_measurement || '';\n  let txt; try { txt = new Intl.NumberFormat(lang,\
+            \ {maximumFractionDigits: Math.abs(v) >= 100 ? 0 : 1}).format(v); } catch (e) { txt = String(v);\
+            \ }\n  return txt + (u ? ' ' + u : '');\n]]]\n"
+          variables:
+            accent: '#89dceb'
+        - type: custom:mini-graph-card
+          entities:
+          - entity: sensor.car_cabin_temperature
+            name: Inside
+            color: '#89dceb'
+          - entity: sensor.car_weather_at_vehicle
+            name: Outside
+            color: '#89b4fa'
+          hours_to_show: 168
+          points_per_hour: 2
+          line_width: 1
+          animate: false
+          hour24: true
+          show:
+            name: false
+            icon: false
+            state: false
+            legend: true
+            fill: fade
+            labels: true
+            extrema: false
+          smoothing: false
+          height: 146
+      - type: custom:stack-in-card
+        mode: vertical
+        cards:
+        - type: custom:button-card
+          template: aurora_plot_header
+          entity: sensor.car_tyre_pressure_front_left
+          name: Tyre pressure · 7 d
+          label: All four wheels in kPa — one line drifting away means a slow leak
+          state_display: "[[[\n  const v = parseFloat(entity?.state);\n  if (isNaN(v)) return '—';\n \
+            \ const lang = String((hass.locale && hass.locale.language) || hass.language || 'en');\n \
+            \ const u = entity?.attributes?.unit_of_measurement || '';\n  let txt; try { txt = new Intl.NumberFormat(lang,\
+            \ {maximumFractionDigits: Math.abs(v) >= 100 ? 0 : 1}).format(v); } catch (e) { txt = String(v);\
+            \ }\n  return txt + (u ? ' ' + u : '');\n]]]\n"
+          variables:
+            accent: '#cba6f7'
+        - type: custom:mini-graph-card
+          entities:
+          - entity: sensor.car_tyre_pressure_front_left
+            name: Front left
+            color: '#a6e3a1'
+          - entity: sensor.car_tyre_pressure_front_right
+            name: Front right
+            color: '#89dceb'
+          - entity: sensor.car_tyre_pressure_rear_left
+            name: Rear left
+            color: '#fab387'
+          - entity: sensor.car_tyre_pressure_rear_right
+            name: Rear right
+            color: '#cba6f7'
+          hours_to_show: 168
+          points_per_hour: 2
+          line_width: 1
+          animate: false
+          hour24: true
+          show:
+            name: false
+            icon: false
+            state: false
+            legend: true
+            fill: fade
+            labels: true
+            extrema: false
+          smoothing: false
+          height: 146
+      - type: custom:stack-in-card
+        mode: vertical
+        cards:
+        - type: custom:button-card
+          template: aurora_plot_header
+          entity: sensor.car_odometer
+          name: Odometer · 30 d
+          label: Odometer reading
+          state_display: "[[[\n  const v = parseFloat(entity?.state);\n  if (isNaN(v)) return '—';\n \
+            \ const lang = String((hass.locale && hass.locale.language) || hass.language || 'en');\n \
+            \ const u = entity?.attributes?.unit_of_measurement || '';\n  let txt; try { txt = new Intl.NumberFormat(lang,\
+            \ {maximumFractionDigits: Math.abs(v) >= 100 ? 0 : 1}).format(v); } catch (e) { txt = String(v);\
+            \ }\n  return txt + (u ? ' ' + u : '');\n]]]\n"
+          variables:
+            accent: '#f5c2e7'
+        - type: custom:mini-graph-card
+          entities:
+          - entity: sensor.car_odometer
+            name: Odometer
+            color: '#f5c2e7'
+          hours_to_show: 720
+          points_per_hour: 0.5
+          line_width: 1
+          animate: false
+          hour24: true
+          show:
+            name: false
+            icon: false
+            state: false
+            legend: false
+            fill: fade
+            labels: true
+            extrema: false
+          smoothing: false
+          height: 146
+      - type: custom:stack-in-card
+        mode: vertical
+        cards:
+        - type: custom:button-card
+          template: aurora_plot_header
+          entity: sensor.car_odometer
+          name: Distance per day · 30 d
+          label: Kilometres driven per day
+          state_display: "[[[\n  const v = parseFloat(entity?.state);\n  if (isNaN(v)) return '—';\n \
+            \ const lang = String((hass.locale && hass.locale.language) || hass.language || 'en');\n \
+            \ const u = entity?.attributes?.unit_of_measurement || '';\n  let txt; try { txt = new Intl.NumberFormat(lang,\
+            \ {maximumFractionDigits: Math.abs(v) >= 100 ? 0 : 1}).format(v); } catch (e) { txt = String(v);\
+            \ }\n  return txt + (u ? ' ' + u : '');\n]]]\n"
+          variables:
+            accent: '#89b4fa'
+        - type: custom:apexcharts-card
+          graph_span: 30d
+          span:
+            end: day
+          header:
+            show: true
+            show_states: true
+            colorize_states: true
+            standard_format: false
+          apex_config:
+            chart:
+              height: 168
+              toolbar:
+                show: false
+              background: transparent
+              animations:
+                enabled: false
+              parentHeightOffset: 0
+            dataLabels:
+              enabled: false
+            plotOptions:
+              bar:
+                columnWidth: 70%
+                borderRadius: 3
+            grid:
+              show: false
+              padding:
+                top: 6
+                left: 2
+                right: 2
+                bottom: 0
+            xaxis:
+              axisBorder:
+                show: false
+              axisTicks:
+                show: false
+              labels:
+                style:
+                  colors: '#a6adc8'
+                  fontSize: 9px
+                  fontFamily: ui-monospace, SF Mono, Menlo, monospace
+            yaxis:
+              show: false
+            legend:
+              show: false
+            tooltip:
+              enabled: true
+              theme: dark
+          series:
+          - entity: sensor.car_odometer
+            name: km / day
+            type: column
+            color: '#89b4fa'
+            statistics:
+              type: sum
+              period: hour
+            group_by:
+              func: diff
+              duration: 1d
+            float_precision: 1
+            show:
+              in_header: false
+              legend_value: false
+          - entity: sensor.car_odometer
+            name: 30 days total
+            statistics:
+              type: sum
+              period: hour
+            group_by:
+              func: diff
+              duration: 30d
+            float_precision: 0
+            unit: ' km'
+            show:
+              in_chart: false
+              in_header: true
+              legend_value: false
+            color: '#89b4fa'
+            stroke_width: 1
+          update_interval: 15min
+          show:
+            loading: false
+      - type: custom:stack-in-card
+        mode: vertical
+        cards:
+        - type: custom:button-card
+          template: aurora_plot_header
+          entity: sensor.charger_energy_today
+          name: Charged at home per day · 30 d
+          label: Energy the home charger delivered per day
+          state_display: "[[[\n  const v = parseFloat(entity?.state);\n  if (isNaN(v)) return '—';\n \
+            \ const lang = String((hass.locale && hass.locale.language) || hass.language || 'en');\n \
+            \ const u = entity?.attributes?.unit_of_measurement || '';\n  let txt; try { txt = new Intl.NumberFormat(lang,\
+            \ {maximumFractionDigits: Math.abs(v) >= 100 ? 0 : 1}).format(v); } catch (e) { txt = String(v);\
+            \ }\n  return txt + (u ? ' ' + u : '');\n]]]\n"
+          variables:
+            accent: '#a6e3a1'
+        - type: custom:apexcharts-card
+          graph_span: 30d
+          span:
+            end: day
+          header:
+            show: true
+            show_states: true
+            colorize_states: true
+            standard_format: false
+          apex_config:
+            chart:
+              height: 168
+              toolbar:
+                show: false
+              background: transparent
+              animations:
+                enabled: false
+              parentHeightOffset: 0
+            dataLabels:
+              enabled: false
+            plotOptions:
+              bar:
+                columnWidth: 70%
+                borderRadius: 3
+            grid:
+              show: false
+              padding:
+                top: 6
+                left: 2
+                right: 2
+                bottom: 0
+            xaxis:
+              axisBorder:
+                show: false
+              axisTicks:
+                show: false
+              labels:
+                style:
+                  colors: '#a6adc8'
+                  fontSize: 9px
+                  fontFamily: ui-monospace, SF Mono, Menlo, monospace
+            yaxis:
+              show: false
+            legend:
+              show: false
+            tooltip:
+              enabled: true
+              theme: dark
+          series:
+          - entity: sensor.charger_energy_today
+            name: kWh / day
+            type: column
+            color: '#a6e3a1'
+            statistics:
+              type: sum
+              period: hour
+            group_by:
+              func: diff
+              duration: 1d
+            float_precision: 1
+            show:
+              in_header: false
+              legend_value: false
+          - entity: sensor.charger_energy_today
+            name: 30 days total
+            statistics:
+              type: sum
+              period: hour
+            group_by:
+              func: diff
+              duration: 30d
+            float_precision: 0
+            unit: ' kWh'
+            show:
+              in_chart: false
+              in_header: true
+              legend_value: false
+            color: '#a6e3a1'
+            stroke_width: 1
+          update_interval: 15min
+          show:
+            loading: false
 - title: Network
   path: netz
   icon: mdi:lan

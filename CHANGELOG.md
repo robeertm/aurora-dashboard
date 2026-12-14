@@ -7,6 +7,13 @@
 
 ## Unreleased
 
+### Added
+
+- **Car view** (`car`): a read-only tab for an electric car. Hero card with a top-down picture of the car: the battery fills up when the tab opens, a cable with flowing dots while charging, tyre pressure per wheel (coloured outside `tyre_min`/`tyre_max`), open doors, boot, bonnet and windows highlighted, lock state, cabin temperature, status line (driving/charging/plugged in/parked and zone), charge line (power, finish time, target) and data freshness. Grouped tiles for battery and charging, charging sessions and consumption, climate and seats, doors/lock/security, driving and location (zone only, never coordinates), software and connection; 7- and 30-day trends for state of charge, range, charge power, temperatures, tyre pressures, kilometres driven per day and home charging per day.
+- `aurora_service`: service card with two rings (days and kilometres left of the interval), turns amber inside the car's own notice window and red when due.
+- `aurora_car_value`: tile on top of `aurora_metric` with formats for bar, hours and minutes, finish time, compass heading, weather words, consumption per 100 km and word maps, all in the number format of the interface language.
+- `tools/build_car_view.py`: generates the car view for any entity prefix, in English or German, optionally with a home charger energy sensor.
+
 ## 2.42.3
 
 ### Fixed
