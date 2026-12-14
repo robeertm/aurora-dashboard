@@ -7,6 +7,8 @@
 
 ## Unreleased
 
+## 2.44.0
+
 ### Changed
 
 - Sky scene: in daylight the meadow at the bottom of the screen gets a dark veil (heavier on snow). The scene is fixed to the screen, so the bottom quarter of every view sat over a nearly white winter meadow and the glass cards scrolling over it lost contrast.

@@ -1,5 +1,6 @@
 /*
  * Aurora Effects — tiny, dependency-free style helper for the Aurora dashboard.
+ * v2.44.0 — Sky scene
  * v2.43.0 — Car view (car)
  * v2.42.3 — aurorametric formats numbers in the number format of the interface language (German 19,1 °…
  * v2.42.2 — the update hint's link and close button reach 44 px on touch screens.
@@ -189,7 +190,7 @@
 (() => {
   // Eine Stelle fuer die Versionsnummer. Vorher stand sie im Kopf UND in der
   // Konsolenzeile, und die beiden waren um fuenf Fassungen auseinander.
-  const AE_VERSION = "2.43.0";
+  const AE_VERSION = "2.44.0";
 
   // Phones get the same look minus the two things a mobile GPU cannot afford:
   // a backdrop blur per card (each one is its own compositing layer plus a
