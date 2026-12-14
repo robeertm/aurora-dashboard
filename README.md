@@ -408,12 +408,22 @@ whose entity does not exist show a dash. The suffixes it reads:
 | Service | `next_maintenance` (state = days left; attributes `km_remaining`, `next_date`, `range_days`, `range_distance`) |
 | Software and connection | `xos_version`, `ota_status`, `ota_last_checked`, `ota_update`, `vehicle_identity`, `polling_status`, `next_poll`, `last_renewal`, `remote_capabilities` |
 
-**Trends.** The 7-day lines come from the recorder history; the 30-day charts
+**Trends.** The 7-day lines for charge level, range and temperatures come from
+the recorder history. Tyre pressure (shown in bar) and charging power use hourly
+long-term statistics instead, which can rescale a value. With `--charger-power`
+the charging chart shows the home charger's meter as an area and the car as a
+line, because a car does not always report while it charges. The 30-day charts
 (lowest/highest charge level and average range per day, kilometres driven,
 energy lost while parked, home charging) come from long-term statistics, because
 the short-term history is purged after 10 days by default. They need
-`state_class` on the sensors (`measurement` for charge level and range,
-`total_increasing` for odometer and parked consumption).
+`state_class` on the sensors (`measurement` for charge level, range, tyres and
+power, `total_increasing` for odometer and parked consumption).
+
+**Open but locked.** When a door, hatch or window reports open while the car
+reports locked, the picture card says so in its first line. If the open message
+is older than the lock, it is marked as probably stale (amber, the doors turn
+grey and stop blinking): some cars stop reporting before they lock, so the last
+door message can outlive the lock. Otherwise the line is red.
 
 **Location** is shown only as the zone name (*home*, *away* or a zone) — never
 coordinates.
@@ -442,11 +452,13 @@ prefix, language or home charger is one command:
 
 ```bash
 python3 tools/build_car_view.py --prefix my_car --lang en \
-  --charger-energy sensor.home_charger_energy_today > car-view.yaml
+  --charger-energy sensor.home_charger_energy_today \
+  --charger-power sensor.home_charger_power > car-view.yaml
 ```
 
 Paste the output under `views:`. `--charger-energy` adds a "home charging per
-day" chart and tile; leave it out if you have no such sensor. The pictures
+day" chart and tile, `--charger-power` (watts) adds the charger to the charging
+chart; leave them out if you have no such sensors. The pictures
 only animate `transform` and `opacity`, and a new reading changes CSS custom
 properties instead of rebuilding the card, so the battery fill does not
 restart every time the car reports.

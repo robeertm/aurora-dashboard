@@ -7,6 +7,16 @@
 
 ## Unreleased
 
+### Changed
+
+- Sky scene: in daylight the meadow at the bottom of the screen gets a dark veil (heavier on snow). The scene is fixed to the screen, so the bottom quarter of every view sat over a nearly white winter meadow and the glass cards scrolling over it lost contrast.
+- Car view: the 7-day tyre pressure chart is in bar like the tiles (hourly long-term statistics, rescaled), and the charging power chart never shows an axis from 0 to 0 (at least 0–11 kW). With `--charger-power` it shows the home charger's meter as an area under the car's own line, because the car does not always report while it charges.
+- Car view: a car away from home reads "parked · away" instead of a word that sounded like driving.
+
+### Added
+
+- Car view: when a door, hatch or window reports open while the car reports locked, the hero card says so in its first line. A message older than the lock is marked as probably stale (amber, doors grey and still); otherwise the line is red.
+
 ## 2.43.0
 
 ### Added

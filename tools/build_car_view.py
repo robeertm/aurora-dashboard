@@ -25,7 +25,7 @@ Usage::
 
     python3 tools/build_car_view.py --prefix car --lang en > car_view.yaml
     python3 tools/build_car_view.py --prefix my_car --lang de --title "My car" \
-        --charger-energy sensor.charger_energy_today --format json
+        --charger-energy sensor.charger_energy_today --charger-power sensor.charger_power --format json
 
 The output is one view (YAML or JSON). Paste it into ``views:`` of your
 dashboard, or send it with ``lovelace/config/save`` after reading the current
@@ -72,8 +72,10 @@ TXT = {
         "l_rng7": "Range the car itself expects at the current level",
         "l_rng30": "Average range per day — winter and summer show here",
         "l_pwr": "Charging power in kW; each block is one charge",
+        "l_pwr2": "Home charger (area) and car (line) in kW, hourly peak; each block is one charge",
+        "wallbox": "Home charger",
         "l_tmp": "Cabin temperature and the weather at the car",
-        "l_tyre": "All four wheels in kPa — one line drifting away means a slow leak",
+        "l_tyre": "All four wheels in bar — one line drifting away means a slow leak",
         "l_park": "Energy the parked car used per day (standby, guard, climate)", "l_km": "Kilometres driven per day",
         "l_kwh": "Energy the home charger delivered per day",
         "total30": "30 days total", "tyres": "Tyres",
@@ -113,8 +115,10 @@ TXT = {
         "l_rng7": "Reichweite, die das Auto beim aktuellen Stand selbst erwartet",
         "l_rng30": "Mittlere Reichweite je Tag — Winter und Sommer sieht man hier",
         "l_pwr": "Ladeleistung in kW; jeder Block ist ein Ladevorgang",
+        "l_pwr2": "Wallbox (Fläche) und Auto (Linie) in kW, Höchstwert je Stunde; jeder Block ist eine Ladung",
+        "wallbox": "Wallbox",
         "l_tmp": "Innenraum und Wetter am Standort des Autos",
-        "l_tyre": "Alle vier Räder in kPa — läuft eine Linie davon, verliert ein Reifen Luft",
+        "l_tyre": "Alle vier Räder in bar — läuft eine Linie davon, verliert ein Reifen Luft",
         "l_park": "Was das parkende Auto je Tag verbraucht hat (Standby, Wächter, Klima)", "l_km": "Gefahrene Kilometer je Tag",
         "l_kwh": "Energie, die die Wallbox zu Hause je Tag geliefert hat",
         "total30": "30 Tage gesamt", "tyres": "Reifen",
@@ -163,12 +167,13 @@ PLOT_STATE = (
 
 
 class Builder:
-    def __init__(self, prefix, lang, title, charger_energy):
+    def __init__(self, prefix, lang, title, charger_energy, charger_power=""):
         self.p = prefix
         self.t = TXT[lang]
         self.lang = lang
         self.title = title
         self.charger = charger_energy
+        self.charger_power = charger_power
 
     def e(self, domain, suffix):
         return "%s.%s_%s" % (domain, self.p, suffix)
@@ -393,6 +398,50 @@ class Builder:
             "update_interval": "15min", "show": {"loading": False}}
         return self.stack(head, chart)
 
+    def hourly(self, key, label, series, accent, unit, decimals, lower=None, upper=None, head_entity=None):
+        """7 days from hourly long-term statistics: light to load, and it can rescale a value
+        (kPa -> bar, W -> kW), which a mini-graph cannot. ``series``: (entity, name, color, stat, kind, scale)."""
+        head = {"type": "custom:button-card", "template": "aurora_plot_header", "entity": head_entity or series[0][0],
+                "name": self.t[key], "label": self.t[label], "state_display": PLOT_STATE,
+                "variables": {"accent": accent}}
+        mono = "ui-monospace, SF Mono, Menlo, monospace"
+        # card-level axis: it understands soft bounds ("~11" = at least 11, more if the data needs it)
+        yaxis = {"decimals": decimals,
+                 "apex_config": {"tickAmount": 2,
+                                 "labels": {"style": {"colors": "#a6adc8", "fontSize": "9px", "fontFamily": mono}}}}
+        if lower is not None:
+            yaxis["min"] = lower
+        if upper is not None:
+            yaxis["max"] = upper
+        out = []
+        for entity, name, color, stat, kind, scale in series:
+            ser = {"entity": entity, "name": name, "type": kind, "color": color, "stroke_width": 2 if kind == "line" else 1,
+                   "statistics": {"type": stat, "period": "hour", "align": "start"},
+                   "float_precision": decimals, "unit": " " + unit, "show": {"legend_value": False}}
+            if scale != 1:
+                ser["transform"] = "return x / %d;" % scale
+            if kind == "area":
+                ser["opacity"] = 0.35
+            out.append(ser)
+        chart = {
+            "type": "custom:apexcharts-card", "graph_span": "7d", "span": {"end": "hour"},
+            "header": {"show": False}, "yaxis": [yaxis],
+            "apex_config": {
+                "chart": {"height": 168, "toolbar": {"show": False}, "background": "transparent",
+                          "animations": {"enabled": False}, "parentHeightOffset": 0},
+                "dataLabels": {"enabled": False},
+                "stroke": {"curve": "stepline"}, "markers": {"size": 0},
+                "grid": {"show": True, "borderColor": "rgba(166,173,200,0.12)", "strokeDashArray": 3,
+                         "padding": {"top": 4, "left": 4, "right": 6, "bottom": 0}},
+                "xaxis": {"axisBorder": {"show": False}, "axisTicks": {"show": False},
+                          "labels": {"style": {"colors": "#a6adc8", "fontSize": "9px", "fontFamily": mono}}},
+                "legend": {"show": len(series) > 1, "fontSize": "11px", "labels": {"colors": "#a6adc8"},
+                           "markers": {"width": 8, "height": 8}},
+                "tooltip": {"enabled": True, "theme": "dark"}},
+            "series": out,
+            "update_interval": "15min", "show": {"loading": False}}
+        return self.stack(head, chart)
+
     def bars(self, key, label, entity, accent, unit, show_state=True):
         head = {"type": "custom:button-card", "template": "aurora_plot_header", "entity": entity,
                 "name": self.t[key], "label": self.t[label], "state_display": PLOT_STATE,
@@ -430,19 +479,29 @@ class Builder:
     def trends(self):
         b = self.e("sensor", "battery")
         r = self.e("sensor", "range")
-        tyres = [(self.e("sensor", "tyre_pressure_" + w), self.t[k], c) for w, k, c in (
+        tyres = [(self.e("sensor", "tyre_pressure_" + w), self.t[k], c, "mean", "line", 100) for w, k, c in (
             ("front_left", "tfl", GREEN), ("front_right", "tfr", SKY), ("rear_left", "trl", PEACH),
             ("rear_right", "trr", MAUVE))]
+        car_power = self.e("sensor", "charge_power")
+        if self.charger_power:
+            # the car does not always report while it charges; the home charger's meter does
+            power = self.hourly("p_pwr", "l_pwr2", [
+                (self.charger_power, self.t["wallbox"], GREEN, "max", "area", 1000),
+                (car_power, self.t["view"], TEAL, "max", "line", 1)], GREEN, "kW", 1, lower=0, upper="~11",
+                head_entity=car_power)
+        else:
+            # a fixed scale: a flat line at 0 then reads "no charge", not an axis from 0 to 0
+            power = self.plot("p_pwr", "l_pwr", [(car_power, self.t["power"], GREEN)], GREEN, 168, 6, lower=0, upper="~11")
         cards = [
             self.plot("p_soc7", "l_soc7", [(b, self.t["soc"], GREEN)], GREEN, 168, 2, lower=0, upper=100),
             self.daily("p_soc30", "l_soc30", b, [("min", self.t["lo"], PEACH), ("max", self.t["hi"], GREEN)], GREEN, "%", 0, 100),
             self.plot("p_rng7", "l_rng7", [(r, self.t["range"], TEAL)], TEAL, 168, 2, lower=0),
             self.daily("p_rng30", "l_rng30", r, [("mean", self.t["avg"], TEAL)], TEAL, "km", 0, None),
-            self.plot("p_pwr", "l_pwr", [(self.e("sensor", "charge_power"), self.t["power"], GREEN)], GREEN, 168, 6, lower=0),
+            power,
             self.plot("p_tmp", "l_tmp", [(self.e("sensor", "cabin_temperature"), self.t["cabin"], SKY),
                                          (self.e("sensor", "weather_at_vehicle"), self.t["outside"], BLUE)],
                       SKY, 168, 2, legend=True),
-            self.plot("p_tyre", "l_tyre", tyres, MAUVE, 168, 2, legend=True),
+            self.hourly("p_tyre", "l_tyre", tyres, MAUVE, "bar", 2),
             self.bars("p_km", "l_km", self.e("sensor", "odometer"), BLUE, "km", show_state=False),
             self.bars("p_park", "l_park", self.e("sensor", "parked_consumption"), PEACH, "kWh"),
         ]
@@ -488,9 +547,10 @@ def main(argv=None):
     ap.add_argument("--title", default="", help="name on the hero card (default: the vehicle identity sensor)")
     ap.add_argument("--path", default="", help="view path (default: car / auto)")
     ap.add_argument("--charger-energy", default="", help="optional: energy-today sensor of a home charger")
+    ap.add_argument("--charger-power", default="", help="optional: power sensor (W) of a home charger")
     ap.add_argument("--format", default="yaml", choices=("yaml", "json"))
     a = ap.parse_args(argv)
-    b = Builder(a.prefix, a.lang, a.title, a.charger_energy)
+    b = Builder(a.prefix, a.lang, a.title, a.charger_energy, a.charger_power)
     v = b.view(a.path or ("auto" if a.lang == "de" else "car"))
     if a.format == "json":
         json.dump(v, sys.stdout, ensure_ascii=False, indent=1)

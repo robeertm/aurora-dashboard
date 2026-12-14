@@ -30,7 +30,7 @@ def run(code, **args):
     return json.loads(out.stdout)
 
 
-def car_states(**over):
+def car_states(changed=None, **over):
     s = {
         "sensor.car_battery": "62", "sensor.car_range": "255", "sensor.car_charge_power": "0",
         "sensor.car_charge_time_remaining": "0", "sensor.car_max_charge": "100",
@@ -43,7 +43,10 @@ def car_states(**over):
         "device_tracker.car_location": "home",
     }
     s.update(over)
-    return {k: {"entity_id": k, "state": v, "attributes": {}} for k, v in s.items()}
+    out = {k: {"entity_id": k, "state": v, "attributes": {}} for k, v in s.items()}
+    for k, t in (changed or {}).items():
+        out[k]["last_changed"] = t
+    return out
 
 
 DE = {"locale": {"language": "de"}, "language": "de"}
@@ -94,8 +97,8 @@ class CarValue(unittest.TestCase):
 class CarPicture(unittest.TestCase):
     code = body(TPL["aurora_car"]["variables"]["s"])
 
-    def s(self, hass=DE, **over):
-        return run(self.code, states=car_states(**over), hass=hass,
+    def s(self, hass=DE, changed=None, **over):
+        return run(self.code, states=car_states(changed, **over), hass=hass,
                    variables={"car": "car", "tyre_min": 230, "tyre_max": 320}, entity=None)
 
     def test_parked_at_home(self):
@@ -111,6 +114,32 @@ class CarPicture(unittest.TestCase):
         self.assertEqual(r["flow"], "running")
         self.assertEqual(json.loads(r["t_status"]), "Lädt · 10,8 kW")
         self.assertEqual(r["plugged"], 1)
+
+    def test_away_is_not_on_the_road(self):
+        # "parked" and "on the road" contradict each other; away from home is what is meant
+        self.assertEqual(json.loads(self.s(**{"device_tracker.car_location": "not_home"})["t_status"]),
+                         "Parkt · auswärts")
+
+    def test_open_message_older_than_the_lock_is_marked_stale(self):
+        r = self.s(changed={"binary_sensor.car_driver_door": "2026-12-14T05:35:48+00:00",
+                            "binary_sensor.car_windows": "2026-12-14T05:35:48+00:00",
+                            "binary_sensor.car_lock": "2026-12-14T05:41:57+00:00"},
+                   **{"binary_sensor.car_driver_door": "on", "binary_sensor.car_windows": "on"})
+        hint = json.loads(r["t_hint"])
+        self.assertTrue(hint.startswith("Fahrertür · Fenster offen gemeldet um "), hint)
+        self.assertIn("verriegelt – vermutlich veraltet", hint)
+        self.assertEqual((r["hint"], r["blink"], r["dcol"], r["htone"]), ("flex", "paused", "#7f849c", "#f9e2af"))
+
+    def test_open_after_locking_is_a_red_warning(self):
+        r = self.s(changed={"binary_sensor.car_driver_door": "2026-12-14T06:00:00+00:00",
+                            "binary_sensor.car_lock": "2026-12-14T05:41:57+00:00"},
+                   **{"binary_sensor.car_driver_door": "on"})
+        self.assertEqual(json.loads(r["t_hint"]), "Verriegelt, aber offen: Fahrertür")
+        self.assertEqual((r["blink"], r["htone"]), ("running", "#f38ba8"))
+
+    def test_no_hint_when_closed_or_unlocked(self):
+        self.assertEqual(self.s()["hint"], "none")
+        self.assertEqual(self.s(**{"binary_sensor.car_driver_door": "on", "binary_sensor.car_lock": "on"})["hint"], "none")
 
     def test_open_driver_door_and_unlocked(self):
         r = self.s(**{"binary_sensor.car_driver_door": "on", "binary_sensor.car_lock": "on"})
@@ -174,7 +203,8 @@ class ReadOnly(unittest.TestCase):
                     self.assertIn("statistics", s)
 
     def test_trend_grid_has_no_hole(self):
-        for charger in ([], ["--charger-energy", "sensor.x"]):
+        for charger in ([], ["--charger-energy", "sensor.x"], ["--charger-power", "sensor.p"],
+                        ["--charger-energy", "sensor.x", "--charger-power", "sensor.p"]):
             out = subprocess.run([sys.executable, str(ROOT / "tools" / "build_car_view.py"), "--format", "json"] + charger,
                                  capture_output=True, text=True, check=True).stdout
             grid = json.loads(out)["sections"][1]["cards"][1]
@@ -182,9 +212,31 @@ class ReadOnly(unittest.TestCase):
 
     def test_example_view_is_the_generator_output(self):
         out = subprocess.run([sys.executable, str(ROOT / "tools" / "build_car_view.py"), "--lang", "en",
-                              "--charger-energy", "sensor.charger_energy_today", "--format", "json"],
+                              "--charger-energy", "sensor.charger_energy_today",
+                              "--charger-power", "sensor.charger_power", "--format", "json"],
                              capture_output=True, text=True, check=True).stdout
         self.assertEqual(json.loads(out), car_view())
+
+    def test_tyre_trend_is_in_bar(self):
+        for node in walk(car_view()):
+            for ser in node.get("series", []) if node.get("type") == "custom:apexcharts-card" else []:
+                if "tyre_pressure" in ser["entity"]:
+                    self.assertEqual((ser["transform"], ser["unit"]), ("return x / 100;", " bar"))
+        for node in walk(car_view()):
+            if node.get("type") == "custom:mini-graph-card":
+                self.assertFalse(any("tyre_pressure" in e["entity"] for e in node["entities"]))
+
+    def test_charging_power_never_has_an_axis_from_zero_to_zero(self):
+        charts = [n for n in walk(car_view()) if n.get("type") == "custom:apexcharts-card"
+                  and any(s["entity"] == "sensor.charger_power" for s in n["series"])]
+        self.assertEqual(len(charts), 1)
+        self.assertEqual((charts[0]["yaxis"][0]["min"], charts[0]["yaxis"][0]["max"]), (0, "~11"))
+        self.assertEqual([s["entity"] for s in charts[0]["series"]], ["sensor.charger_power", "sensor.car_charge_power"])
+        out = subprocess.run([sys.executable, str(ROOT / "tools" / "build_car_view.py"), "--format", "json"],
+                             capture_output=True, text=True, check=True).stdout
+        minis = [n for n in walk(json.loads(out)) if n.get("type") == "custom:mini-graph-card"
+                 and n["entities"][0]["entity"] == "sensor.car_charge_power"]
+        self.assertEqual((minis[0]["lower_bound"], minis[0]["upper_bound"]), (0, "~11"))
 
     def test_no_card_can_command_the_car(self):
         actions = {"none", "more-info"}
