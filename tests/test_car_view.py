@@ -57,13 +57,37 @@ EN = {"language": "en"}
 class CarValue(unittest.TestCase):
     code = body(TPL["aurora_car_value"]["state_display"])
 
-    def show(self, state, hass=DE, ha_unit="", attrs=None, **variables):
+    def show(self, state, hass=DE, ha_unit="", attrs=None, entity_id="sensor.car_value", **variables):
         a = {"unit_of_measurement": ha_unit}
         a.update(attrs or {})
         v = {"fmt": "", "attr": "", "unit": "", "dec": "", "car": "car", "alert": ""}
         v.update(variables)
-        return run(self.code, entity={"state": state, "attributes": a}, hass=hass, variables=v,
-                   states=car_states())
+        return run(self.code, entity={"entity_id": entity_id, "state": state, "attributes": a}, hass=hass,
+                   variables=v, states=car_states())
+
+    def test_open_and_closed_are_short_words(self):
+        # Home Assistant's own words ("Geschlossen", "Ausgesteckt") do not fit a tile
+        door = dict(entity_id="binary_sensor.car_driver_door", attrs={"device_class": "door"}, fmt="state")
+        self.assertEqual(self.show("off", **door), "Zu")
+        self.assertEqual(self.show("on", **door), "Offen")
+        self.assertEqual(self.show("off", hass=EN, **door), "Closed")
+        plug = dict(entity_id="binary_sensor.car_plugged_in", attrs={"device_class": "plug"}, fmt="state")
+        self.assertEqual(self.show("off", **plug), "Gezogen")
+        self.assertEqual(self.show("on", hass=EN, **plug), "Plugged")
+
+    def test_version_can_break_at_its_dots(self):
+        v = self.show("XOS 5.12.0.8905", fmt="version")
+        self.assertEqual(v.replace("\u200b", ""), "5.12.0.8905")
+        self.assertEqual(v.count("\u200b"), 3)
+
+    def test_a_long_value_wraps_instead_of_being_cut(self):
+        styles = TPL["aurora_car_value"]["styles"]
+        for part in ("state", "name"):
+            st = {k: v for d in styles[part] for k, v in d.items()}
+            self.assertEqual(st.get("white-space"), "normal", part)
+            self.assertEqual(st.get("text-overflow"), "clip", part)
+            self.assertEqual(st.get("overflow-wrap"), "anywhere", part)
+        self.assertIn({"container-type": "inline-size"}, styles["card"])
 
     def test_tyre_pressure_in_bar_in_both_languages(self):
         self.assertEqual(self.show("270", fmt="bar"), "2,70 bar")
@@ -234,9 +258,27 @@ class ReadOnly(unittest.TestCase):
         self.assertEqual([s["entity"] for s in charts[0]["series"]], ["sensor.charger_power", "sensor.car_charge_power"])
         out = subprocess.run([sys.executable, str(ROOT / "tools" / "build_car_view.py"), "--format", "json"],
                              capture_output=True, text=True, check=True).stdout
-        minis = [n for n in walk(json.loads(out)) if n.get("type") == "custom:mini-graph-card"
-                 and n["entities"][0]["entity"] == "sensor.car_charge_power"]
-        self.assertEqual((minis[0]["lower_bound"], minis[0]["upper_bound"]), (0, "~11"))
+        alone = [n for n in walk(json.loads(out)) if n.get("type") == "custom:apexcharts-card"
+                 and [s["entity"] for s in n["series"]] == ["sensor.car_charge_power"]]
+        self.assertEqual((alone[0]["yaxis"][0]["min"], alone[0]["yaxis"][0]["max"]), (0, "~11"))
+
+    def test_a_failed_chart_fetch_is_retried_within_minutes(self):
+        for node in walk(car_view()):
+            if node.get("type") == "custom:apexcharts-card":
+                self.assertEqual(node["update_interval"], "5min")
+
+    def test_seven_day_lines_come_from_hourly_statistics(self):
+        # a mini-graph fetches every raw state change and kept spinning on a slow client;
+        # hourly statistics are one small request per chart
+        for args in ([], ["--charger-power", "sensor.p"]):
+            out = subprocess.run([sys.executable, str(ROOT / "tools" / "build_car_view.py"), "--format", "json"] + args,
+                                 capture_output=True, text=True, check=True).stdout
+            nodes = list(walk(json.loads(out)))
+            self.assertFalse([n for n in nodes if n.get("type") == "custom:mini-graph-card"])
+            week = [n for n in nodes if n.get("type") == "custom:apexcharts-card" and n["graph_span"] == "7d"]
+            self.assertEqual(len(week), 5)
+            for n in week:
+                self.assertTrue(all(s["statistics"]["period"] == "hour" for s in n["series"]))
 
     def test_no_card_can_command_the_car(self):
         actions = {"none", "more-info"}

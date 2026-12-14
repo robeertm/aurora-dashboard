@@ -1022,13 +1022,25 @@ button_card_templates:
       dec: ''
       car: car
       alert: ''
-    state_display: "[[[\n  const lang = String((hass.locale && hass.locale.language) || hass.language || 'en');\n  const de = lang.toLowerCase().startsWith('de');\n  const nf = (x, d) => { let n = parseFloat(Number(x).toFixed(d)); if (n === 0) n = 0;\n    try { return new Intl.NumberFormat(lang, {maximumFractionDigits: d}).format(n); } catch (e) { return String(n); } };\n  const hm = (d) => d.toLocaleTimeString(lang, {hour: '2-digit', minute: '2-digit'});\n  const W = de\n    ? {Disconnected: 'Getrennt', Idle: 'Bereit', Charging: 'Lädt', Closed: 'Zu', Open: 'Offen', Connected: 'Verbunden',\n       'Up to date': 'Aktuell', Standby: 'Standby', Dynamic: 'Dynamisch', Active: 'Aktiv', Parked: 'Geparkt',\n       Silent: 'Still', Escalated: 'Nachgefragt', Reconnecting: 'Verbindet', enabled: 'An', disabled: 'Aus',\n       home: 'Zu Hause', not_home: 'Auswärts', true: 'Ja', false: 'Nein'}\n    : {Disconnected: 'Unplugged', enabled: 'On', disabled: 'Off', home: 'Home', not_home: 'Away', true: 'Yes', false: 'No'};\n  /* weather words of the car's own weather service, short enough for a tile */\n  const SKY = de\n    ? {sunny: 'Sonnig', clear: 'Klar', 'partly cloudy': 'Wolkig', cloudy: 'Bewölkt', overcast: 'Bedeckt', fog: 'Nebel',\n       haze: 'Dunst', mist: 'Dunst', drizzle: 'Niesel', shower: 'Schauer', showers: 'Schauer', thunderstorm: 'Gewitter',\n       rain: 'Regen', snow: 'Schnee', sleet: 'Schneeregen', hail: 'Hagel', windy: 'Windig', dust: 'Staub', sand: 'Sand'}\n    : {};\n  const sky = (t) => {\n    const s = String(t).toLowerCase().trim();\n    const m = s.match(/^(light|moderate|heavy|very heavy|extreme)\\s+(.*)$/);\n    const base = m ? m[2] : s;\n    const w = SKY[base] || SKY[base.replace(/s$/, '')];\n    if (!de) return m && m[1] !== 'moderate' ? t : (m ? base.charAt(0).toUpperCase() + base.slice(1) : t);\n    if (!w) return t;\n    if (!m || m[1] === 'moderate') return w;\n    return (m[1] === 'light' ? 'Etwas ' : 'Viel ') + w;\n  };\n  const f = variables.fmt || '';\n  let st = variables.attr ? entity?.attributes?.[variables.attr] : entity?.state;\n  if (st === null || st === undefined || st === '' || st === 'unknown' || st === 'unavailable' || st === 'none') return '—';\n  const x = parseFloat(st);\n  if (f === 'run') return st === 'on' ? (de ? 'Läuft' : 'Running') : st === 'off' ? (de ? 'Aus' : 'Off') : String(st);\n  if (f === 'bar') { if (isNaN(x)) return '—'; try { return new Intl.NumberFormat(lang, {minimumFractionDigits: 2, maximumFractionDigits: 2}).format(x / 100) + ' bar'; } catch (e) { return (x / 100).toFixed(2) + ' bar'; } }\n  if (f === 'level') return isNaN(x) ? '—' : x === 0 ? (de ? 'Aus' : 'Off') : (de ? 'Stufe ' : 'Level ') + nf(x, 0);\n  if (f === 'onoff') return isNaN(x) ? '—' : x === 0 ? (de ? 'Aus' : 'Off') : (de ? 'An' : 'On');\n  if (f === 'min') { if (isNaN(x)) return '—'; const h = Math.floor(x / 60), m = Math.round(x % 60);\n    return h ? h + ' h ' + String(m).padStart(2, '0') + ' min' : m + ' min'; }\n  if (f === 'sec') { if (isNaN(x)) return '—'; return x < 60 ? nf(x, 0) + ' s' : nf(x / 60, 0) + ' min'; }\n  if (f === 'eta') { if (isNaN(x) || x <= 0) return '—'; return hm(new Date(Date.now() + x * 60000)); }\n  if (f === 'time' || f === 'date') { const d = new Date(String(st).replace(' ', 'T')); if (isNaN(d)) return String(st);\n    if (f === 'date') return d.toLocaleDateString(lang, {day: '2-digit', month: '2-digit', year: 'numeric'});\n    return new Date().toDateString() === d.toDateString() ? hm(d)\n      : d.toLocaleDateString(lang, {day: '2-digit', month: '2-digit'}) + ' ' + hm(d); }\n  if (f === 'compass') { if (isNaN(x)) return '—';\n    const R = de ? ['N', 'NNO', 'NO', 'ONO', 'O', 'OSO', 'SO', 'SSO', 'S', 'SSW', 'SW', 'WSW', 'W', 'WNW', 'NW', 'NNW']\n                 : ['N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE', 'S', 'SSW', 'SW', 'WSW', 'W', 'WNW', 'NW', 'NNW'];\n    return R[Math.round((((x % 360) + 360) % 360) / 22.5) % 16] + ' · ' + nf(x, 0) + '°'; }\n  if (f === 'version') return String(st).replace(/^[^0-9]*/, '') || String(st);\n  if (f === 'short') return String(st).replace(/\\s*\\(.*\\)\\s*$/, '');\n  if (f === 'text') return String(st);\n  if (f === 'sky') return sky(st);\n  if (f === 'count') { const m = String(st).match(/-?\\d+/); return m ? nf(parseFloat(m[0]), 0) : String(st); }\n  if (f === 'perkm') {\n    /* what the car's own range implies: usable energy at this charge level over the range */\n    const P = variables.car || 'car';\n    const s = states['sensor.' + P + '_battery'], pc = states['sensor.' + P + '_parked_consumption'];\n    const soc = s ? parseFloat(s.state) : NaN;\n    const cap = pc && pc.attributes ? parseFloat(pc.attributes.usable_battery_kwh) : NaN;\n    if (isNaN(x) || x <= 0 || isNaN(soc) || isNaN(cap)) return '—';\n    return nf(cap * soc / 100 / x * 100, 1) + ' kWh'; }\n  if (f === 'word' || isNaN(x)) {\n    if (W[st] !== undefined) return W[st];\n    if (f === 'word' || variables.attr) return String(st);\n    try { return hass.formatEntityState(entity); } catch (e) { return String(st); } }\n  const a = Math.abs(x);\n  const dec = variables.dec !== '' && variables.dec !== undefined ? Number(variables.dec) : (a >= 100 ? 0 : a >= 10 ? 1 : 2);\n  let u = variables.unit !== '' && variables.unit !== undefined ? variables.unit : (variables.attr ? '' : entity?.attributes?.unit_of_measurement);\n  if (u === 'days' && de) u = 'Tage';\n  return nf(x, dec) + (u ? ' ' + u : '');\n]]]\n"
+    state_display: "[[[\n  const lang = String((hass.locale && hass.locale.language) || hass.language || 'en');\n  const de = lang.toLowerCase().startsWith('de');\n  const nf = (x, d) => { let n = parseFloat(Number(x).toFixed(d)); if (n === 0) n = 0;\n    try { return new Intl.NumberFormat(lang, {maximumFractionDigits: d}).format(n); } catch (e) { return String(n); } };\n  const hm = (d) => d.toLocaleTimeString(lang, {hour: '2-digit', minute: '2-digit'});\n  const W = de\n    ? {Disconnected: 'Getrennt', Idle: 'Bereit', Charging: 'Lädt', Closed: 'Zu', Open: 'Offen', Connected: 'Verbunden',\n       'Up to date': 'Aktuell', Standby: 'Standby', Dynamic: 'Dynamisch', Active: 'Aktiv', Parked: 'Geparkt',\n       Silent: 'Still', Escalated: 'Nachgefragt', Reconnecting: 'Verbindet', enabled: 'An', disabled: 'Aus',\n       home: 'Zu Hause', not_home: 'Auswärts', true: 'Ja', false: 'Nein'}\n    : {Disconnected: 'Unplugged', enabled: 'On', disabled: 'Off', home: 'Home', not_home: 'Away', true: 'Yes', false: 'No'};\n  /* weather words of the car's own weather service, short enough for a tile */\n  const SKY = de\n    ? {sunny: 'Sonnig', clear: 'Klar', 'partly cloudy': 'Wolkig', cloudy: 'Bewölkt', overcast: 'Bedeckt', fog: 'Nebel',\n       haze: 'Dunst', mist: 'Dunst', drizzle: 'Niesel', shower: 'Schauer', showers: 'Schauer', thunderstorm: 'Gewitter',\n       rain: 'Regen', snow: 'Schnee', sleet: 'Schneeregen', hail: 'Hagel', windy: 'Windig', dust: 'Staub', sand: 'Sand'}\n    : {};\n  const sky = (t) => {\n    const s = String(t).toLowerCase().trim();\n    const m = s.match(/^(light|moderate|heavy|very heavy|extreme)\\s+(.*)$/);\n    const base = m ? m[2] : s;\n    const w = SKY[base] || SKY[base.replace(/s$/, '')];\n    if (!de) return m && m[1] !== 'moderate' ? t : (m ? base.charAt(0).toUpperCase() + base.slice(1) : t);\n    if (!w) return t;\n    if (!m || m[1] === 'moderate') return w;\n    return (m[1] === 'light' ? 'Etwas ' : 'Viel ') + w;\n  };\n  const f = variables.fmt || '';\n  let st = variables.attr ? entity?.attributes?.[variables.attr] : entity?.state;\n  if (st === null || st === undefined || st === '' || st === 'unknown' || st === 'unavailable' || st === 'none') return '—';\n  const x = parseFloat(st);\n  if (f === 'run') return st === 'on' ? (de ? 'Läuft' : 'Running') : st === 'off' ? (de ? 'Aus' : 'Off') : String(st);\n  if (f === 'bar') { if (isNaN(x)) return '—'; try { return new Intl.NumberFormat(lang, {minimumFractionDigits: 2, maximumFractionDigits: 2}).format(x / 100) + ' bar'; } catch (e) { return (x / 100).toFixed(2) + ' bar'; } }\n  if (f === 'level') return isNaN(x) ? '—' : x === 0 ? (de ? 'Aus' : 'Off') : (de ? 'Stufe ' : 'Level ') + nf(x, 0);\n  if (f === 'onoff') return isNaN(x) ? '—' : x === 0 ? (de ? 'Aus' : 'Off') : (de ? 'An' : 'On');\n  if (f === 'min') { if (isNaN(x)) return '—'; const h = Math.floor(x / 60), m = Math.round(x % 60);\n    return h ? h + ' h ' + String(m).padStart(2, '0') + ' min' : m + ' min'; }\n  if (f === 'sec') { if (isNaN(x)) return '—'; return x < 60 ? nf(x, 0) + ' s' : nf(x / 60, 0) + ' min'; }\n  if (f === 'eta') { if (isNaN(x) || x <= 0) return '—'; return hm(new Date(Date.now() + x * 60000)); }\n  if (f === 'time' || f === 'date') { const d = new Date(String(st).replace(' ', 'T')); if (isNaN(d)) return String(st);\n    if (f === 'date') return d.toLocaleDateString(lang, {day: '2-digit', month: '2-digit', year: 'numeric'});\n    return new Date().toDateString() === d.toDateString() ? hm(d)\n      : d.toLocaleDateString(lang, {day: '2-digit', month: '2-digit'}) + ' ' + hm(d); }\n  if (f === 'compass') { if (isNaN(x)) return '—';\n    const R = de ? ['N', 'NNO', 'NO', 'ONO', 'O', 'OSO', 'SO', 'SSO', 'S', 'SSW', 'SW', 'WSW', 'W', 'WNW', 'NW', 'NNW']\n                 : ['N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE', 'S', 'SSW', 'SW', 'WSW', 'W', 'WNW', 'NW', 'NNW'];\n    return R[Math.round((((x % 360) + 360) % 360) / 22.5) % 16] + ' · ' + nf(x, 0) + '°'; }\n  if (f === 'version') return (String(st).replace(/^[^0-9]*/, '') || String(st)).replace(/\\./g, '.\\u200b');\n  if (f === 'short') return String(st).replace(/\\s*\\(.*\\)\\s*$/, '');\n  if (f === 'text') return String(st);\n  if (f === 'sky') return sky(st);\n  if (f === 'count') { const m = String(st).match(/-?\\d+/); return m ? nf(parseFloat(m[0]), 0) : String(st); }\n  if (f === 'perkm') {\n    /* what the car's own range implies: usable energy at this charge level over the range */\n    const P = variables.car || 'car';\n    const s = states['sensor.' + P + '_battery'], pc = states['sensor.' + P + '_parked_consumption'];\n    const soc = s ? parseFloat(s.state) : NaN;\n    const cap = pc && pc.attributes ? parseFloat(pc.attributes.usable_battery_kwh) : NaN;\n    if (isNaN(x) || x <= 0 || isNaN(soc) || isNaN(cap)) return '—';\n    return nf(cap * soc / 100 / x * 100, 1) + ' kWh'; }\n  if (f === 'word' || isNaN(x)) {\n    if (W[st] !== undefined) return W[st];\n    if (f === 'word' || variables.attr) return String(st);\n    /* binary sensors: the short word, a tile has room for about ten letters */\n    if ((st === 'on' || st === 'off') && String(entity?.entity_id).startsWith('binary_sensor.')) {\n      const B = de\n        ? {door: ['Offen', 'Zu'], window: ['Offen', 'Zu'], opening: ['Offen', 'Zu'], garage_door: ['Offen', 'Zu'],\n           plug: ['Steckt', 'Gezogen'], battery_charging: ['Lädt', 'Aus'], running: ['Läuft', 'Aus']}\n        : {door: ['Open', 'Closed'], window: ['Open', 'Closed'], opening: ['Open', 'Closed'], garage_door: ['Open', 'Closed'],\n           plug: ['Plugged', 'Unplugged'], battery_charging: ['Charging', 'Off'], running: ['Running', 'Off']};\n      const b = B[entity?.attributes?.device_class];\n      if (b) return b[st === 'on' ? 0 : 1]; }\n    try { return hass.formatEntityState(entity); } catch (e) { return String(st); } }\n  const a = Math.abs(x);\n  const dec = variables.dec !== '' && variables.dec !== undefined ? Number(variables.dec) : (a >= 100 ? 0 : a >= 10 ? 1 : 2);\n  let u = variables.unit !== '' && variables.unit !== undefined ? variables.unit : (variables.attr ? '' : entity?.attributes?.unit_of_measurement);\n  if (u === 'days' && de) u = 'Tage';\n  return nf(x, dec) + (u ? ' ' + u : '');\n]]]\n"
     styles:
       icon:
       - color: '[[[ return (variables.alert && entity?.state === variables.alert) ? ''#fab387'' : variables.accent; ]]]'
       - animation: '[[[ return (variables.alert && entity?.state === variables.alert) ? ''aurora-pulse 1.6s ease-in-out infinite'' : ''none''; ]]]'
       state:
       - color: '[[[ return (variables.alert && entity?.state === variables.alert) ? ''#fab387'' : ''inherit''; ]]]'
+      - font-size: min(clamp(13px, 1.15vw, 18px), max(11px, calc((100cqi - 72px) / 6.6)))
+      - white-space: normal
+      - overflow-wrap: anywhere
+      - text-overflow: clip
+      name:
+      - font-size: min(10.5px, max(9px, calc((100cqi - 72px) / 11)))
+      - white-space: normal
+      - overflow-wrap: anywhere
+      - hyphens: auto
+      - text-overflow: clip
+      card:
+      - container-type: inline-size
   aurora_service:
     template: aurora_base
     show_icon: false
@@ -5034,28 +5046,85 @@ views:
             \ } catch (e) { txt = String(v); }\n  return txt + (u ? ' ' + u : '');\n]]]\n"
           variables:
             accent: '#a6e3a1'
-        - type: custom:mini-graph-card
-          entities:
+        - type: custom:apexcharts-card
+          graph_span: 7d
+          span:
+            end: hour
+          header:
+            show: false
+          yaxis:
+          - decimals: 0
+            apex_config:
+              tickAmount: 2
+              labels:
+                style:
+                  colors: '#a6adc8'
+                  fontSize: 9px
+                  fontFamily: ui-monospace, SF Mono, Menlo, monospace
+            min: 0
+            max: 100
+          apex_config:
+            chart:
+              height: 168
+              toolbar:
+                show: false
+              background: transparent
+              animations:
+                enabled: false
+              parentHeightOffset: 0
+            dataLabels:
+              enabled: false
+            stroke:
+              curve: straight
+            markers:
+              size: 0
+            grid:
+              show: true
+              borderColor: rgba(166,173,200,0.12)
+              strokeDashArray: 3
+              padding:
+                top: 4
+                left: 4
+                right: 6
+                bottom: 0
+            xaxis:
+              axisBorder:
+                show: false
+              axisTicks:
+                show: false
+              labels:
+                style:
+                  colors: '#a6adc8'
+                  fontSize: 9px
+                  fontFamily: ui-monospace, SF Mono, Menlo, monospace
+            legend:
+              show: false
+              fontSize: 11px
+              labels:
+                colors: '#a6adc8'
+              markers:
+                width: 8
+                height: 8
+            tooltip:
+              enabled: true
+              theme: dark
+          series:
           - entity: sensor.car_battery
             name: Charge
+            type: line
             color: '#a6e3a1'
-          hours_to_show: 168
-          points_per_hour: 2
-          line_width: 1
-          animate: false
-          hour24: true
+            stroke_width: 2
+            statistics:
+              type: mean
+              period: hour
+              align: start
+            float_precision: 0
+            unit: ' %'
+            show:
+              legend_value: false
+          update_interval: 5min
           show:
-            name: false
-            icon: false
-            state: false
-            legend: false
-            fill: fade
-            labels: true
-            extrema: false
-          smoothing: false
-          height: 146
-          lower_bound: 0
-          upper_bound: 100
+            loading: false
       - type: custom:stack-in-card
         mode: vertical
         cards:
@@ -5163,7 +5232,7 @@ views:
             unit: ' %'
             show:
               legend_value: false
-          update_interval: 15min
+          update_interval: 5min
           show:
             loading: false
       - type: custom:stack-in-card
@@ -5183,27 +5252,84 @@ views:
             \ } catch (e) { txt = String(v); }\n  return txt + (u ? ' ' + u : '');\n]]]\n"
           variables:
             accent: '#94e2d5'
-        - type: custom:mini-graph-card
-          entities:
+        - type: custom:apexcharts-card
+          graph_span: 7d
+          span:
+            end: hour
+          header:
+            show: false
+          yaxis:
+          - decimals: 0
+            apex_config:
+              tickAmount: 2
+              labels:
+                style:
+                  colors: '#a6adc8'
+                  fontSize: 9px
+                  fontFamily: ui-monospace, SF Mono, Menlo, monospace
+            min: 0
+          apex_config:
+            chart:
+              height: 168
+              toolbar:
+                show: false
+              background: transparent
+              animations:
+                enabled: false
+              parentHeightOffset: 0
+            dataLabels:
+              enabled: false
+            stroke:
+              curve: straight
+            markers:
+              size: 0
+            grid:
+              show: true
+              borderColor: rgba(166,173,200,0.12)
+              strokeDashArray: 3
+              padding:
+                top: 4
+                left: 4
+                right: 6
+                bottom: 0
+            xaxis:
+              axisBorder:
+                show: false
+              axisTicks:
+                show: false
+              labels:
+                style:
+                  colors: '#a6adc8'
+                  fontSize: 9px
+                  fontFamily: ui-monospace, SF Mono, Menlo, monospace
+            legend:
+              show: false
+              fontSize: 11px
+              labels:
+                colors: '#a6adc8'
+              markers:
+                width: 8
+                height: 8
+            tooltip:
+              enabled: true
+              theme: dark
+          series:
           - entity: sensor.car_range
             name: Range
+            type: line
             color: '#94e2d5'
-          hours_to_show: 168
-          points_per_hour: 2
-          line_width: 1
-          animate: false
-          hour24: true
+            stroke_width: 2
+            statistics:
+              type: mean
+              period: hour
+              align: start
+            float_precision: 0
+            unit: ' km'
+            show:
+              legend_value: false
+          update_interval: 5min
           show:
-            name: false
-            icon: false
-            state: false
-            legend: false
-            fill: fade
-            labels: true
-            extrema: false
-          smoothing: false
-          height: 146
-          lower_bound: 0
+            loading: false
       - type: custom:stack-in-card
         mode: vertical
         cards:
@@ -5297,7 +5423,7 @@ views:
             unit: ' km'
             show:
               legend_value: false
-          update_interval: 15min
+          update_interval: 5min
           show:
             loading: false
       - type: custom:stack-in-card
@@ -5408,7 +5534,7 @@ views:
             unit: ' kW'
             show:
               legend_value: false
-          update_interval: 15min
+          update_interval: 5min
           show:
             loading: false
       - type: custom:stack-in-card
@@ -5428,29 +5554,96 @@ views:
             \ } catch (e) { txt = String(v); }\n  return txt + (u ? ' ' + u : '');\n]]]\n"
           variables:
             accent: '#89dceb'
-        - type: custom:mini-graph-card
-          entities:
+        - type: custom:apexcharts-card
+          graph_span: 7d
+          span:
+            end: hour
+          header:
+            show: false
+          yaxis:
+          - decimals: 0
+            apex_config:
+              tickAmount: 2
+              labels:
+                style:
+                  colors: '#a6adc8'
+                  fontSize: 9px
+                  fontFamily: ui-monospace, SF Mono, Menlo, monospace
+          apex_config:
+            chart:
+              height: 168
+              toolbar:
+                show: false
+              background: transparent
+              animations:
+                enabled: false
+              parentHeightOffset: 0
+            dataLabels:
+              enabled: false
+            stroke:
+              curve: straight
+            markers:
+              size: 0
+            grid:
+              show: true
+              borderColor: rgba(166,173,200,0.12)
+              strokeDashArray: 3
+              padding:
+                top: 4
+                left: 4
+                right: 6
+                bottom: 0
+            xaxis:
+              axisBorder:
+                show: false
+              axisTicks:
+                show: false
+              labels:
+                style:
+                  colors: '#a6adc8'
+                  fontSize: 9px
+                  fontFamily: ui-monospace, SF Mono, Menlo, monospace
+            legend:
+              show: true
+              fontSize: 11px
+              labels:
+                colors: '#a6adc8'
+              markers:
+                width: 8
+                height: 8
+            tooltip:
+              enabled: true
+              theme: dark
+          series:
           - entity: sensor.car_cabin_temperature
             name: Inside
+            type: line
             color: '#89dceb'
+            stroke_width: 2
+            statistics:
+              type: mean
+              period: hour
+              align: start
+            float_precision: 0
+            unit: ' °C'
+            show:
+              legend_value: false
           - entity: sensor.car_weather_at_vehicle
             name: Outside
+            type: line
             color: '#89b4fa'
-          hours_to_show: 168
-          points_per_hour: 2
-          line_width: 1
-          animate: false
-          hour24: true
+            stroke_width: 2
+            statistics:
+              type: mean
+              period: hour
+              align: start
+            float_precision: 0
+            unit: ' °C'
+            show:
+              legend_value: false
+          update_interval: 5min
           show:
-            name: false
-            icon: false
-            state: false
-            legend: true
-            fill: fade
-            labels: true
-            extrema: false
-          smoothing: false
-          height: 146
+            loading: false
       - type: custom:stack-in-card
         mode: vertical
         cards:
@@ -5585,7 +5778,7 @@ views:
             show:
               legend_value: false
             transform: return x / 100;
-          update_interval: 15min
+          update_interval: 5min
           show:
             loading: false
       - type: custom:stack-in-card
@@ -5685,7 +5878,7 @@ views:
               legend_value: false
             color: '#89b4fa'
             stroke_width: 1
-          update_interval: 15min
+          update_interval: 5min
           show:
             loading: false
       - type: custom:stack-in-card
@@ -5784,7 +5977,7 @@ views:
               legend_value: false
             color: '#fab387'
             stroke_width: 1
-          update_interval: 15min
+          update_interval: 5min
           show:
             loading: false
       - type: custom:stack-in-card
@@ -5883,7 +6076,7 @@ views:
               legend_value: false
             color: '#a6e3a1'
             stroke_width: 1
-          update_interval: 15min
+          update_interval: 5min
           show:
             loading: false
 - title: Network

@@ -408,16 +408,17 @@ whose entity does not exist show a dash. The suffixes it reads:
 | Service | `next_maintenance` (state = days left; attributes `km_remaining`, `next_date`, `range_days`, `range_distance`) |
 | Software and connection | `xos_version`, `ota_status`, `ota_last_checked`, `ota_update`, `vehicle_identity`, `polling_status`, `next_poll`, `last_renewal`, `remote_capabilities` |
 
-**Trends.** The 7-day lines for charge level, range and temperatures come from
-the recorder history. Tyre pressure (shown in bar) and charging power use hourly
-long-term statistics instead, which can rescale a value. With `--charger-power`
+**Trends.** All 7-day lines (charge level, range, temperatures, tyre pressure in
+bar, charging power) come from hourly long-term statistics: one request per
+chart and 168 points per line however often the car reports, so they draw in
+well under a second even on a busy server. With `--charger-power`
 the charging chart shows the home charger's meter as an area and the car as a
 line, because a car does not always report while it charges. The 30-day charts
 (lowest/highest charge level and average range per day, kilometres driven,
 energy lost while parked, home charging) come from long-term statistics, because
 the short-term history is purged after 10 days by default. They need
-`state_class` on the sensors (`measurement` for charge level, range, tyres and
-power, `total_increasing` for odometer and parked consumption).
+`state_class` on the sensors (`measurement` for charge level, range,
+temperatures, tyres and power, `total_increasing` for odometer and parked consumption).
 
 **Open but locked.** When a door, hatch or window reports open while the car
 reports locked, the picture card says so in its first line. If the open message

@@ -12,9 +12,12 @@
 - Sky scene: in daylight the meadow at the bottom of the screen gets a dark veil (heavier on snow). The scene is fixed to the screen, so the bottom quarter of every view sat over a nearly white winter meadow and the glass cards scrolling over it lost contrast.
 - Car view: the 7-day tyre pressure chart is in bar like the tiles (hourly long-term statistics, rescaled), and the charging power chart never shows an axis from 0 to 0 (at least 0–11 kW). With `--charger-power` it shows the home charger's meter as an area under the car's own line, because the car does not always report while it charges.
 - Car view: a car away from home reads "parked · away" instead of a word that sounded like driving.
+- Car view: all 7-day lines (charge level, range, temperatures, tyres, charging power) come from hourly long-term statistics instead of mini-graph-card: one small request per chart instead of every raw state change, so the view no longer loads mini-graph-card at all. Charts retry a failed fetch after 5 minutes instead of 15, so a connection that drops while the page loads no longer leaves them empty for a quarter of an hour.
+- Car view tiles: open/closed, plugged and running sensors use short words ("Closed", "Unplugged"), version numbers can break at their dots, and a value or name that is still too long wraps or shrinks with the tile instead of being cut off with an ellipsis.
 
 ### Fixed
 
+- Grid columns no longer depend on load order. The helper read a grid's column count from the computed style and its minimum card width from the cards already drawn; on a slow connection the same view came out in three different layouts on a phone (groups side by side with icon-only tiles, one tile per row, or two). Both now come from the grid's own config, and every grid registers itself on its first render instead of waiting for a sweep to find it.
 - With the system setting "reduce motion" on, every mini-graph on every view stayed an empty frame: the helper switched all animations off, and mini-graph-card fades its line and fill in with an animation. Animations are now cut to their last frame instead, so nothing moves and everything is drawn.
 
 ### Added

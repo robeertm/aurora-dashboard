@@ -71,7 +71,7 @@ TXT = {
         "l_soc30": "Lowest and highest level per day — how deep it goes before charging", "lo": "Lowest", "hi": "Highest", "avg": "Average",
         "l_rng7": "Range the car itself expects at the current level",
         "l_rng30": "Average range per day — winter and summer show here",
-        "l_pwr": "Charging power in kW; each block is one charge",
+        "l_pwr": "Charging power in kW, peak per hour",
         "l_pwr2": "Home charger (area) and car (line), peak per hour",
         "wallbox": "Home charger",
         "l_tmp": "Cabin temperature and the weather at the car",
@@ -114,7 +114,7 @@ TXT = {
         "l_soc30": "Tiefster und höchster Stand je Tag — wie tief der Akku vor dem Laden sinkt", "lo": "Tiefster", "hi": "Höchster", "avg": "Mittel",
         "l_rng7": "Reichweite, die das Auto beim aktuellen Stand selbst erwartet",
         "l_rng30": "Mittlere Reichweite je Tag — Winter und Sommer sieht man hier",
-        "l_pwr": "Ladeleistung in kW; jeder Block ist ein Ladevorgang",
+        "l_pwr": "Ladeleistung in kW, Höchstwert je Stunde",
         "l_pwr2": "Wallbox (Fläche) und Auto (Linie), Höchstwert je Stunde",
         "wallbox": "Wallbox",
         "l_tmp": "Innenraum und Wetter am Standort des Autos",
@@ -165,6 +165,12 @@ PLOT_STATE = (
     "  return txt + (u ? ' ' + u : '');\n"
     "]]]\n")
 
+
+# apexcharts-card fetches once and then only every update_interval. When that first
+# fetch fails (the connection drops while the page loads: a phone switching networks,
+# a busy server), the chart stayed empty until the next interval. Statistics are a
+# small request, so retry within minutes rather than after a quarter of an hour.
+RETRY = "5min"
 
 class Builder:
     def __init__(self, prefix, lang, title, charger_energy, charger_power=""):
@@ -345,23 +351,6 @@ class Builder:
             ]))
 
     # ------------------------------------------------------------------ trends
-    def plot(self, key, label, entities, accent, hours, pph, legend=False, lower=None, upper=None):
-        head = {"type": "custom:button-card", "template": "aurora_plot_header", "entity": entities[0][0],
-                "name": self.t[key], "label": self.t[label], "state_display": PLOT_STATE,
-                "variables": {"accent": accent}}
-        graph = {"type": "custom:mini-graph-card",
-                 "entities": [{"entity": e, "name": n, "color": c} for e, n, c in entities],
-                 "hours_to_show": hours, "points_per_hour": pph, "line_width": 1, "animate": False,
-                 "hour24": True,
-                 "show": {"name": False, "icon": False, "state": False, "legend": legend, "fill": "fade",
-                          "labels": True, "extrema": False},
-                 "smoothing": False, "height": 146}
-        if lower is not None:
-            graph["lower_bound"] = lower
-        if upper is not None:
-            graph["upper_bound"] = upper
-        return self.stack(head, graph)
-
     def daily(self, key, label, entity, series, accent, unit, lower, upper):
         """30 days from long-term statistics (one point per day): history is purged after ~10 days."""
         head = {"type": "custom:button-card", "template": "aurora_plot_header", "entity": entity,
@@ -395,12 +384,13 @@ class Builder:
                  "statistics": {"type": stat, "period": "day", "align": "start"},
                  "float_precision": 0, "unit": " " + unit, "show": {"legend_value": False}}
                 for stat, name, color in series],
-            "update_interval": "15min", "show": {"loading": False}}
+            "update_interval": RETRY, "show": {"loading": False}}
         return self.stack(head, chart)
 
-    def hourly(self, key, label, series, accent, unit, decimals, lower=None, upper=None, head_entity=None):
-        """7 days from hourly long-term statistics: light to load, and it can rescale a value
-        (kPa -> bar, W -> kW), which a mini-graph cannot. ``series``: (entity, name, color, stat, kind, scale)."""
+    def hourly(self, key, label, series, accent, unit, decimals, lower=None, upper=None, head_entity=None,
+               curve="stepline", legend=None):
+        """7 days from hourly long-term statistics: 168 points per line however often the car reports,
+        one request per chart, and it can rescale a value (kPa -> bar, W -> kW). ``series``: (entity, name, color, stat, kind, scale)."""
         head = {"type": "custom:button-card", "template": "aurora_plot_header", "entity": head_entity or series[0][0],
                 "name": self.t[key], "label": self.t[label], "state_display": PLOT_STATE,
                 "variables": {"accent": accent}}
@@ -430,16 +420,16 @@ class Builder:
                 "chart": {"height": 168, "toolbar": {"show": False}, "background": "transparent",
                           "animations": {"enabled": False}, "parentHeightOffset": 0},
                 "dataLabels": {"enabled": False},
-                "stroke": {"curve": "stepline"}, "markers": {"size": 0},
+                "stroke": {"curve": curve}, "markers": {"size": 0},
                 "grid": {"show": True, "borderColor": "rgba(166,173,200,0.12)", "strokeDashArray": 3,
                          "padding": {"top": 4, "left": 4, "right": 6, "bottom": 0}},
                 "xaxis": {"axisBorder": {"show": False}, "axisTicks": {"show": False},
                           "labels": {"style": {"colors": "#a6adc8", "fontSize": "9px", "fontFamily": mono}}},
-                "legend": {"show": len(series) > 1, "fontSize": "11px", "labels": {"colors": "#a6adc8"},
-                           "markers": {"width": 8, "height": 8}},
+                "legend": {"show": len(series) > 1 if legend is None else legend, "fontSize": "11px",
+                           "labels": {"colors": "#a6adc8"}, "markers": {"width": 8, "height": 8}},
                 "tooltip": {"enabled": True, "theme": "dark"}},
             "series": out,
-            "update_interval": "15min", "show": {"loading": False}}
+            "update_interval": RETRY, "show": {"loading": False}}
         return self.stack(head, chart)
 
     def bars(self, key, label, entity, accent, unit, show_state=True):
@@ -473,7 +463,7 @@ class Builder:
                  "float_precision": 0, "unit": " " + unit,
                  "show": {"in_chart": False, "in_header": True, "legend_value": False},
                  "color": accent, "stroke_width": 1}],
-            "update_interval": "15min", "show": {"loading": False}}
+            "update_interval": RETRY, "show": {"loading": False}}
         return self.stack(head, chart)
 
     def trends(self):
@@ -491,16 +481,19 @@ class Builder:
                 head_entity=car_power)
         else:
             # a fixed scale: a flat line at 0 then reads "no charge", not an axis from 0 to 0
-            power = self.plot("p_pwr", "l_pwr", [(car_power, self.t["power"], GREEN)], GREEN, 168, 6, lower=0, upper="~11")
+            power = self.hourly("p_pwr", "l_pwr", [(car_power, self.t["power"], GREEN, "max", "line", 1)], GREEN, "kW", 1,
+                                lower=0, upper="~11")
         cards = [
-            self.plot("p_soc7", "l_soc7", [(b, self.t["soc"], GREEN)], GREEN, 168, 2, lower=0, upper=100),
+            self.hourly("p_soc7", "l_soc7", [(b, self.t["soc"], GREEN, "mean", "line", 1)], GREEN, "%", 0,
+                        lower=0, upper=100, curve="straight"),
             self.daily("p_soc30", "l_soc30", b, [("min", self.t["lo"], PEACH), ("max", self.t["hi"], GREEN)], GREEN, "%", 0, 100),
-            self.plot("p_rng7", "l_rng7", [(r, self.t["range"], TEAL)], TEAL, 168, 2, lower=0),
+            self.hourly("p_rng7", "l_rng7", [(r, self.t["range"], TEAL, "mean", "line", 1)], TEAL, "km", 0,
+                        lower=0, curve="straight"),
             self.daily("p_rng30", "l_rng30", r, [("mean", self.t["avg"], TEAL)], TEAL, "km", 0, None),
             power,
-            self.plot("p_tmp", "l_tmp", [(self.e("sensor", "cabin_temperature"), self.t["cabin"], SKY),
-                                         (self.e("sensor", "weather_at_vehicle"), self.t["outside"], BLUE)],
-                      SKY, 168, 2, legend=True),
+            self.hourly("p_tmp", "l_tmp", [(self.e("sensor", "cabin_temperature"), self.t["cabin"], SKY, "mean", "line", 1),
+                                           (self.e("sensor", "weather_at_vehicle"), self.t["outside"], BLUE, "mean", "line", 1)],
+                        SKY, "°C", 0, curve="straight"),
             self.hourly("p_tyre", "l_tyre", tyres, MAUVE, "bar", 2),
             self.bars("p_km", "l_km", self.e("sensor", "odometer"), BLUE, "km", show_state=False),
             self.bars("p_park", "l_park", self.e("sensor", "parked_consumption"), PEACH, "kWh"),

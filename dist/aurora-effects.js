@@ -908,6 +908,37 @@
     return false;
   };
 
+  // A grid's column count and minimum card width come from its CONFIG, not from
+  // what happens to be on screen when the helper first sees it. Both used to be
+  // read from the live page: the column count from the computed style (which
+  // the phone rule below had already turned into "as many as fit" — a tile grid
+  // first seen inside a half-width group read 1 and kept 1 for good), the
+  // minimum width from the cards already rendered (a group card still loading
+  // counted as narrow, so groups stood side by side on a phone). On a slow
+  // connection the same page came out in three different layouts. The config
+  // is there the moment the grid exists, so the result no longer depends on
+  // load order or timing.
+  const WIDE_TYPES = ["custom:clock-weather-card", "custom:stack-in-card", "custom:apexcharts-card", "vertical-stack"];
+  const konfigSpalten = (el) => {
+    const v = parseInt(el.style.getPropertyValue("--grid-card-column-count"), 10);
+    if (v > 0) return v;
+    const c = el._config && parseInt(el._config.columns, 10);
+    return c > 0 ? c : 0;
+  };
+  const konfigBreit = (el) => {
+    const cards = el._config && el._config.cards;
+    return Array.isArray(cards) && cards.some((c) => c && WIDE_TYPES.includes(c.type));
+  };
+  const gridAnmelden = (el, root) => {
+    if (baseCols.has(root)) return;
+    const cols = konfigSpalten(el) || (preRead.has(root)
+      ? preRead.get(root)
+      : getComputedStyle(root).gridTemplateColumns.split(" ").length);
+    baseCols.set(root, { cols, min: (konfigBreit(el) || deepHas(root, 4)) ? 300 : 132 });
+    if (ro) ro.observe(root);
+    else applyCols(root, root.getBoundingClientRect().width);
+  };
+
   // Is this card element rendered inside a stack-in-card (composed tree)?
   const insideStack = (el) => {
     let n = el;
@@ -995,14 +1026,7 @@
       const root = sr.querySelector("#root");
       if (root && root.children.length) {
         if (!baseCols.has(root)) {
-          baseCols.set(root, {
-            cols: preRead.has(root)
-              ? preRead.get(root)
-              : getComputedStyle(root).gridTemplateColumns.split(" ").length,
-            min: deepHas(root, 4) ? 300 : 132,
-          });
-          if (ro) ro.observe(root);
-          else applyCols(root, root.getBoundingClientRect().width);
+          gridAnmelden(el, root);
         } else {
           // Eine breite Karte (Uhr, Diagramm, stack-in-card) kann NACH dem
           // Registrieren dazukommen — custom cards werden spaeter geladen. Dann
@@ -1184,9 +1208,35 @@
     }
     if (gesetzt) K.auroraGrundregel = true;
   };
+  // Every grid registers itself the moment it has rendered, instead of waiting
+  // until a sweep happens to find it. Cards inside a stack-in-card live in a
+  // shadow root the build-phase observer cannot see, so before this they were
+  // only picked up by the 4-second tick — on a slow phone long enough to show
+  // the desktop grid. The ResizeObserver then reports the width before the
+  // first paint, so the first frame already has the right columns. Only the
+  // first update registers; later updates cost one map lookup.
+  const gridHakenEinbauen = () => {
+    const K = customElements.get("hui-grid-card");
+    if (!K || K.prototype.auroraHaken) return;
+    const vorher = K.prototype.updated;
+    K.prototype.updated = function (geaendert) {
+      if (vorher) vorher.call(this, geaendert);
+      try {
+        const root = this.shadowRoot && this.shadowRoot.querySelector("#root");
+        if (root && root.children.length && !baseCols.has(root)) gridAnmelden(this, root);
+      } catch (e) {
+        /* never break the frontend over eye candy */
+      }
+    };
+    K.prototype.auroraHaken = true;
+  };
+  const gridVorbereiten = () => {
+    grundregelEinbauen();
+    gridHakenEinbauen();
+  };
   try {
-    if (customElements.get("hui-grid-card")) grundregelEinbauen();
-    else customElements.whenDefined("hui-grid-card").then(grundregelEinbauen, () => {});
+    if (customElements.get("hui-grid-card")) gridVorbereiten();
+    else customElements.whenDefined("hui-grid-card").then(gridVorbereiten, () => {});
   } catch (e) {
     /* never break the frontend over eye candy */
   }
