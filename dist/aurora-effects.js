@@ -959,6 +959,25 @@
     }
   };
 
+  // mini-graph-card sets `updating` while it waits for its history and shows a
+  // spinner; only when the answer arrives does it draw and schedule the next
+  // update. If the answer never comes (a request lost while the connection was
+  // re-established, or a slow client behind a long queue) the flag stays set,
+  // the spinner stays, and the card never asks again. After 25 s of "updating"
+  // the helper resets the flag once per round and lets the card ask again.
+  const haengerSeit = new WeakMap();
+  const haengerLoesen = (el) => {
+    try {
+      if (!el.updating) { haengerSeit.delete(el); return; }
+      const seit = haengerSeit.get(el);
+      if (!seit) { haengerSeit.set(el, Date.now()); return; }
+      if (Date.now() - seit < 25000) return;
+      haengerSeit.set(el, Date.now());
+      el.updating = false;
+      if (typeof el.updateData === "function") el.updateData();
+    } catch (e) { /* a spinner that stays is no worse than before */ }
+  };
+
   const handle = (el) => {
     const sr = el.shadowRoot;
     if (!sr) return;
@@ -969,6 +988,7 @@
       }
       addAxis(el, sr);
       addScan(el, sr);
+      haengerLoesen(el);
     }
     // Kachel im Raster: fuellt die Zelle, damit Nachbarn gleich hohe Rahmen haben
     if (el.tagName === "STACK-IN-CARD" && !fillDone.has(el)) {
