@@ -458,6 +458,120 @@ button_card_templates:
       - letter-spacing: .02em
       - margin-top: 2px
     extra_styles: "#container { position: relative; }\n#container::before {\n  content: \"\";\n  position: absolute;\n  inset: -10px -6px;\n  border-radius: var(--ha-card-border-radius, 18px);\n  background: var(--aur-farbe, #6c7086);\n  border: 1px solid var(--aur-kante, transparent);\n  opacity: var(--aur-lo, .12);\n  z-index: -1;\n  pointer-events: none;\n  animation: var(--aurora-person-anim, none);\n}\n@keyframes aurora-person-puls {\n  0%, 100% { opacity: var(--aur-lo, .12); }\n  50%      { opacity: var(--aur-hi, .46); }\n}\n/* \"Reduce motion\": no pulse in any setting. Colour and glow strength still\n   say how long the person has been home or away. */\n@media (prefers-reduced-motion: reduce) {\n  #container::before { animation: none !important; }\n}\n\n@media (max-width: 620px) {\n  ha-card { min-height: 98px !important; padding: 8px 4px !important; }\n  #container::before { inset: -8px -4px !important; }\n  #name   { font-size: 15px !important; margin-top: 3px !important; }\n  #state  { font-size: 11px !important; letter-spacing: .06em !important; }\n  #label  { font-size: 9px !important; }\n}\n"
+  aurora_persons:
+    template: aurora_base
+    show_icon: false
+    show_name: false
+    show_state: false
+    show_label: false
+    update_timer: 30s
+    tap_action:
+      action: fire-dom-event
+      aurora_sheet: persons
+    custom_fields:
+      body: |
+        [[[
+          // One card for everybody: one tile per person inside, same colour
+          // and pulse rules as the single person tiles (aurora_person).
+          const S = states;
+          const lang = (document.documentElement.getAttribute('lang') || navigator.language || '').toLowerCase();
+          const T = lang.indexOf('de') === 0
+            ? { home: 'Zuhause', away: 'Unterwegs', unk: 'Unbekannt', now: 'gerade eben',
+                min: 'seit {n} Min.', h: 'seit {n} Std.', d1: 'seit 1 Tag', dn: 'seit {n} Tagen', none: 'Keine Personen' }
+            : { home: 'Home', away: 'Away', unk: 'Unknown', now: 'just now',
+                min: 'for {n} min', h: 'for {n} h', d1: 'for 1 day', dn: 'for {n} days', none: 'No people' };
+          const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+          const ids = Object.keys(S).filter((k) => k.indexOf('person.') === 0).sort();
+          if (!ids.length) return '<div class="pp-none">' + T.none + '</div>';
+          const GREEN = ['#c7f5c2', '#a6e3a1', '#87c48c', '#6a9c78'];
+          const RED = ['#ffa3a3', '#f38ba8', '#c9788c', '#8f6070'];
+          const LO = [0.18, 0.15, 0.13, 0.11], HI = [0.62, 0.54, 0.46, 0.38];
+          // Pulse setting: input_select.person_pulse, read by position
+          // (Always / On change / Off); missing helper = Always.
+          const h = S['input_select.person_pulse'];
+          const o = h && h.attributes && h.attributes.options;
+          const pi = Array.isArray(o) ? o.indexOf(h.state) : -1;
+          const tiles = ids.map((id) => {
+            const e = S[id];
+            const st = e.state;
+            const bek = st === 'home' || st === 'not_home';
+            const age = bek ? Math.max(0, (Date.now() - new Date(e.last_changed).getTime()) / 1000) : 0;
+            const min = age / 60;
+            const k = min < 15 ? 0 : min < 120 ? 1 : min < 480 ? 2 : 3;
+            const c = !bek ? '#6c7086' : (st === 'home' ? GREEN : RED)[k];
+            let anim = 'none';
+            if (bek && pi !== 2) {
+              anim = pi === 1
+                ? (age < 5 ? 'aurora-persons-puls 2.5s ease-in-out -' + age.toFixed(2) + 's 2' : 'none')
+                : 'aurora-persons-puls 3s ease-in-out infinite';
+            }
+            let dauer = '';
+            if (bek) {
+              if (min < 2) dauer = T.now;
+              else if (min < 60) dauer = T.min.replace('{n}', Math.round(min));
+              else if (min < 1440) { const hh = min / 60; dauer = T.h.replace('{n}', hh < 10 ? hh.toFixed(1) : Math.round(hh)); }
+              else { const d = Math.floor(min / 1440); dauer = d === 1 ? T.d1 : T.dn.replace('{n}', d); }
+            }
+            const zustand = st === 'home' ? T.home : st === 'not_home' ? T.away
+              : (st === 'unknown' || st === 'unavailable') ? T.unk : st;
+            const icon = st === 'home' ? 'mdi:home-account' : st === 'not_home' ? 'mdi:walk' : 'mdi:help-circle-outline';
+            const name = (e.attributes && e.attributes.friendly_name) || id;
+            return '<div class="pp" style="--c:' + c + ';--lo:' + (bek ? LO[k] : 0.12) + ';--hi:' + (bek ? HI[k] : 0.12) +
+              ';--anim:' + anim + '"><ha-icon icon="' + icon + '"></ha-icon>' +
+              '<div class="pn">' + esc(name) + '</div><div class="ps">' + esc(zustand) + '</div>' +
+              '<div class="pl">' + esc(dauer) + '</div></div>';
+          });
+          const n = tiles.length;
+          // Columns: never a lone half row. Wide: up to 6 in one row, else two
+          // rows. Narrow (phone): 3 across, 4 as 2x2, else the divisor that
+          // fills rows. A short last row stretches its tiles over the full
+          // width (grid of lcm columns, spans per tile).
+          const gcd = (x, y) => (y ? gcd(y, x % y) : x);
+          const layout = (c) => {
+            const m = n % c;
+            if (!m) return { L: c, reg: 1, last: 1, from: n };
+            const L = c * m / gcd(c, m);
+            return { L, reg: L / c, last: L / m, from: n - m };
+          };
+          const cw = n <= 6 ? n : Math.ceil(n / 2);
+          const cn = n <= 3 ? n : n === 4 ? 2 : (n % 3 === 0 ? 3 : (n % 2 === 0 ? 2 : 3));
+          const W = layout(cw), N = layout(cn);
+          const out = tiles.map((t, i) => t.replace('<div class="pp" style="',
+            '<div class="pp" style="--sw:' + (i >= W.from ? W.last : W.reg) + ';--sn:' + (i >= N.from ? N.last : N.reg) + ';'));
+          return '<div class="pps" style="--lw:' + W.L + ';--ln:' + N.L + '">' + out.join('') + '</div>';
+        ]]]
+    styles:
+      card:
+      - padding: 10px
+      grid:
+      - grid-template-areas: '"body"'
+    extra_styles: |
+      .pps { display: grid; grid-template-columns: repeat(var(--lw, 3), minmax(0, 1fr)); gap: 10px; }
+      .pp { grid-column: span var(--sw, 1); }
+      .pp { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
+            min-height: 108px; padding: 8px 4px; box-sizing: border-box; text-align: center; border-radius: 14px;
+            border: 1px solid color-mix(in srgb, var(--c) 40%, transparent); overflow: hidden; }
+      .pp::before { content: ""; position: absolute; inset: 0; background: var(--c); opacity: var(--lo, .12);
+                    z-index: 0; pointer-events: none; animation: var(--anim, none); }
+      .pp > * { position: relative; z-index: 1; max-width: 100%; }
+      .pp ha-icon { --mdc-icon-size: 26px; color: var(--c); }
+      .pn { font-size: 16px; font-weight: 700; color: #cdd6f4; line-height: 1.15; margin-top: 4px; overflow-wrap: anywhere; }
+      .ps { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; margin-top: 3px; color: var(--c); }
+      .pl { font-size: 10px; color: #9399b2; letter-spacing: .02em; margin-top: 2px; min-height: 12px; }
+      .pp-none { padding: 12px; text-align: center; color: #9399b2; font-size: 12px; }
+      @keyframes aurora-persons-puls {
+        0%, 100% { opacity: var(--lo, .12); }
+        50%      { opacity: var(--hi, .46); }
+      }
+      @media (prefers-reduced-motion: reduce) { .pp::before { animation: none !important; } }
+      @media (max-width: 620px) {
+        .pps { grid-template-columns: repeat(var(--ln, 3), minmax(0, 1fr)); gap: 8px; }
+        .pp { grid-column: span var(--sn, 1); }
+        .pp { min-height: 92px; padding: 6px 2px; }
+        .pn { font-size: 14px; }
+        .ps { font-size: 10.5px; letter-spacing: .05em; }
+        .pl { font-size: 9px; }
+      }
   aurora_window:
     template: aurora_base
     show_icon: true
@@ -1299,18 +1413,8 @@ views:
               - color: '#94e2d5'
     - type: vertical-stack
       cards:
-      - type: custom:auto-entities
-        card:
-          type: grid
-          columns: 3
-          square: false
-        card_param: cards
-        filter:
-          include:
-          - domain: person
-            options:
-              type: custom:button-card
-              template: aurora_person
+      - type: custom:button-card
+        template: aurora_persons
       - type: custom:auto-entities
         show_empty: false
         card:
