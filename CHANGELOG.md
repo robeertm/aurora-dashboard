@@ -7,6 +7,8 @@
 
 ## Unreleased
 
+## 2.45.0
+
 ### Added
 
 - Overview: all people in ONE card (`aurora_persons`) instead of one tile per person, which saves a whole row on a phone and tablet. Each person keeps name, state, duration, the colour by how long since the last change, and the pulse setting (`input_select.person_pulse`). Tiles fill whole rows (three across on a phone, four as 2x2), and tapping opens the existing people sheet. Text in German and English. `aurora_person` stays available for custom views.
