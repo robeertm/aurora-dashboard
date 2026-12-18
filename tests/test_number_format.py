@@ -45,5 +45,47 @@ class NumberFormat(unittest.TestCase):
         self.assertEqual(self.run_js("-0.001", "x", {"language": "de"}), "0 x")
 
 
+@unittest.skipUnless(shutil.which("node"), "node not available")
+class ToFixedTemplates(unittest.TestCase):
+    """Card-level state_display templates that use toFixed print the language's separator."""
+
+    def test_every_to_fixed_text_follows_the_language(self):
+        import re
+        import sys
+        sys.path.insert(0, str(ROOT / "tools"))
+        import localize_numbers as L
+        doc = yaml.safe_load((ROOT / "dashboard" / "aurora.yaml").read_text())
+        found = []
+
+        def find(o):
+            if isinstance(o, dict):
+                for k, v in o.items():
+                    if k in ("state_display", "label", "name", "state") and isinstance(v, str) and "toFixed" in v:
+                        found.append(v)
+                    find(v)
+            elif isinstance(o, list):
+                for v in o:
+                    find(v)
+        find(doc)
+        self.assertTrue(found)
+        for v in found:
+            self.assertEqual(L.fix(v), v, "template prints a dot: " + v[:80])
+
+    def run_js(self, expr, language):
+        js = "const hass={locale:{language:%s}};console.log(JSON.stringify(%s));" % (json.dumps(language), expr)
+        out = subprocess.run(["node", "-e", js], capture_output=True, text=True, check=True)
+        return json.loads(out.stdout)
+
+    def test_separator_in_german_and_english(self):
+        import sys
+        sys.path.insert(0, str(ROOT / "tools"))
+        import localize_numbers as L
+        expr = L.fix("(19.14).toFixed(1) + ' °C'")
+        self.assertEqual(self.run_js(expr, "de"), "19,1 °C")
+        self.assertEqual(self.run_js(expr, "en"), "19.1 °C")
+        parsed = L.fix("(() => { const v = 2.50; return (false ? 1 : parseFloat(v.toFixed(1))) + 'x'; })()")
+        self.assertEqual(self.run_js(parsed, "de"), "2,5x")
+
+
 if __name__ == "__main__":
     unittest.main()
