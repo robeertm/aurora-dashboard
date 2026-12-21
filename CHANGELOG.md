@@ -7,6 +7,8 @@
 
 ## Unreleased
 
+## 2.45.1
+
 ### Fixed
 - A mini-graph-card whose history request never gets an answer (a request lost while the connection is re-established, a slow client) showed its loading circle for good and never asked again: the card keeps an `updating` flag that only a reply clears. The helper now resets a card that has been waiting for 25 seconds and lets it ask again.
 - Cards that build their number with `toFixed` printed a dot in every language ("16.5 °C" next to "9,4 °C" on the heating view). Their templates now use the decimal separator of the interface language; `tools/localize_numbers.py` applies the change to a dashboard file or a live config and can be run again at any time.
