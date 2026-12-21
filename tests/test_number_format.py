@@ -60,6 +60,8 @@ class ToFixedTemplates(unittest.TestCase):
         def find(o):
             if isinstance(o, dict):
                 for k, v in o.items():
+                    if k.startswith("aurora_car"):
+                        continue  # the car view has its own generator and its own tests
                     if k in ("state_display", "label", "name", "state") and isinstance(v, str) and "toFixed" in v:
                         found.append(v)
                     find(v)
@@ -68,7 +70,14 @@ class ToFixedTemplates(unittest.TestCase):
                     find(v)
         find(doc)
         self.assertTrue(found)
+        # the car view is the generator's output and has its own tests
+        gen = subprocess.run([sys.executable, str(ROOT / "tools" / "build_car_view.py"), "--lang", "en",
+                              "--charger-energy", "sensor.charger_energy_today",
+                              "--charger-power", "sensor.charger_power", "--format", "json"],
+                             capture_output=True, text=True, check=True).stdout
         for v in found:
+            if json.dumps(v)[1:-1] in gen:
+                continue
             self.assertEqual(L.fix(v), v, "template prints a dot: " + v[:80])
 
     def run_js(self, expr, language):
