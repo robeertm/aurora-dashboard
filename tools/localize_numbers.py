@@ -24,6 +24,8 @@ PARSE_FLOAT_ONLY = re.compile(r"parseFloat\(([A-Za-z_]\w*)\.toFixed\((\w+)\)\)")
 
 
 def fix(text):
+    if "Intl.NumberFormat" in text:
+        return text  # already formats by language; its toFixed calls are fallbacks or parsed numbers
     out, pos = [], 0
     for m in CALL.finditer(text):
         before = text[max(0, m.start() - 60):m.start()]
@@ -60,6 +62,17 @@ def fix(text):
     return "".join(res)
 
 
+def fix_yaml(text):
+    """Line by line (one scalar per line), leaving the generated car view (`- title: Car`
+    up to the next view) alone: tools/build_car_view.py owns it."""
+    out, in_car = [], False
+    for line in text.splitlines(True):
+        if line.startswith("- "):
+            in_car = line.startswith("- title: Car")
+        out.append(line if in_car else fix(line))
+    return "".join(out)
+
+
 def walk(o):
     if isinstance(o, dict):
         return {k: (fix(v) if isinstance(v, str) and "toFixed" in v and k in ("state_display", "label", "name", "state") else walk(v)) for k, v in o.items()}
@@ -71,7 +84,7 @@ def walk(o):
 if __name__ == "__main__":
     if len(sys.argv) == 3 and sys.argv[1] == "text":
         t = open(sys.argv[2]).read()
-        open(sys.argv[2], "w").write(fix(t))
+        open(sys.argv[2], "w").write(fix_yaml(t))
     elif len(sys.argv) == 4 and sys.argv[1] == "lovelace":
         cfg = json.load(open(sys.argv[2]))
         json.dump(walk(cfg), open(sys.argv[3], "w"), ensure_ascii=False)
