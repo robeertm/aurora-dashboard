@@ -1,5 +1,6 @@
 /*
  * Aurora Effects — tiny, dependency-free style helper for the Aurora dashboard.
+ * v2.45.2 — Phones and tablets
  * v2.45.1 — A mini-graph-card whose history request never gets an answer (a request lost while the con…
  * v2.45.0 — Overview
  * v2.44.0 — Sky scene
@@ -192,7 +193,7 @@
 (() => {
   // Eine Stelle fuer die Versionsnummer. Vorher stand sie im Kopf UND in der
   // Konsolenzeile, und die beiden waren um fuenf Fassungen auseinander.
-  const AE_VERSION = "2.45.1";
+  const AE_VERSION = "2.45.2";
 
   // Phones get the same look minus the two things a mobile GPU cannot afford:
   // a backdrop blur per card (each one is its own compositing layer plus a
