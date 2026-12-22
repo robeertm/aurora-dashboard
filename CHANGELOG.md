@@ -7,6 +7,9 @@
 
 ## Unreleased
 
+### Fixed
+- Phones and tablets: the frontend's toolbar buttons (40 px) now reach 44 px, and toggle switches and thermostat arrows (about 25x30 px) get a 44 px tap area. One shared stylesheet, adopted only on touch screens by the few elements that own these controls, not per card. The overview's tile block ending flush with the weather card was already settled by matching the weather card versions (2.36 era) and is unchanged.
+
 ## 2.45.1
 
 ### Fixed

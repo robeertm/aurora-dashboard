@@ -783,7 +783,37 @@
       cursor: default;
     }
   `;
+  // Touch screens only (coarse pointer): the toolbar buttons of the frontend
+  // (40 px) and the toggle switches / thermostat arrows (about 25x30 px) get a
+  // 44 px target. One shared sheet adopted by the few frontend elements that
+  // own these controls, never a rule per card. Switches and arrows keep their
+  // look and layout: an invisible pseudo-element enlarges only the tap area.
+  const GROB = !!(window.matchMedia && matchMedia("(pointer: coarse)").matches);
+  const TOUCH = `
+    ha-icon-button, ha-menu-button, ha-button-menu, ha-assist-chip {
+      --mdc-icon-button-size: 44px;
+      --ha-icon-button-size: 44px;
+    }
+    ha-switch, ha-icon-button-prev, ha-icon-button-next, ha-control-button,
+    .toggle, .buttons ha-icon-button {
+      position: relative;
+    }
+    ha-switch::after, ha-icon-button-prev::after, ha-icon-button-next::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      min-width: 44px;
+      min-height: 44px;
+      width: 100%;
+      height: 100%;
+      transform: translate(-50%, -50%);
+    }
+  `;
+  const TOUCH_TAGS = ["HUI-ROOT", "HA-ENTITY-TOGGLE", "HA-STATE-CONTROL-CLIMATE-TEMPERATURE",
+    "HA-CARD-CONF", "HUI-THERMOSTAT-CARD", "HUI-ENTITIES-CARD", "HUI-ENTITY-CARD", "HA-SWITCH"];
   const SHEETS = {
+    touch: mkSheet(TOUCH),
     base: mkSheet(KEYFRAMES + IDLE + SKY_LAYER + FOCUS + DISABLED_CONTROLS + (WEBKIT ? SKY_WEBKIT : "")),
     glass: mkSheet(WEBKIT ? GLASS_WEBKIT : FIREFOX ? GLASS_FIREFOX : GLASS),
     glassInner: mkSheet(GLASS_INNER),
@@ -983,6 +1013,7 @@
   const handle = (el) => {
     const sr = el.shadowRoot;
     if (!sr) return;
+    if (GROB && TOUCH_TAGS.includes(el.tagName)) adopt(sr, SHEETS.touch);
     if (el.tagName === "MINI-GRAPH-CARD") {
       if (!miniDone.has(sr)) {
         miniDone.add(sr);
