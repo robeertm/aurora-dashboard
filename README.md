@@ -654,6 +654,15 @@ of idle time on a real installation (1450 entities), not guessed.
   browser on the same machine; wall-clock numbers move with the load of the
   machine, the layer count and the order of reads and writes do not (they are
   what `tests/test_perf_budget.py` pins).
+- **A view must not jump while it builds.** A card is an empty box until its
+  custom element has loaded, so everything below it moves when it appears. The
+  helper remembers the final height of every card (per card configuration, view
+  and width class, in the browser's local storage) and reserves it on the card
+  before it has drawn; after a quiet moment the reservation is dropped and the
+  real height is read back. A browser sees the effect from its second visit of a
+  view. Off: theme variable `aurora-reserve-heights: 0`. Measure with
+  `tools/perf/cls.py` (layout shift per view), pinned by
+  `tests/test_card_heights_browser.py`.
 - Animations on cards scrolled out of view are paused automatically
   (IntersectionObserver in the effects helper).
 - Counter chips and button animations run entirely in the browser.

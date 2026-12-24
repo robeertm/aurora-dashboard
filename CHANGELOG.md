@@ -7,6 +7,10 @@
 
 ## Unreleased
 
+### Added
+- No more jumping while a view builds. Cards are empty boxes until their custom element has loaded and drawn, so everything below them moved down in waves (layout shift 0.4-0.7 on the overview). The helper now remembers how tall each card ended up (per card configuration, view and width class, in the browser's local storage) and reserves exactly that height on the card's `hui-card` the next time it is created, before a line of it has been drawn. After the card has drawn and been quiet for a moment the reservation is dropped and the real height is read back in one batch, so a card that changed size corrects the memory instead of leaving a gap. Nothing is reserved for hidden (conditional) cards, a reservation never outlives 8 s, and it is one shared hook on the card class (no per-card styles, no observers on the page). The first visit of a browser has nothing to reserve and still builds as before. Switch off with the theme variable `aurora-reserve-heights: 0`.
+- `tools/perf/cls.py` measures the layout shift of the views against a running Home Assistant (real Layout Instability API in Chromium, a per-frame estimate in WebKit; `--warm` for a returning visitor).
+
 ## 2.45.3
 
 ### Fixed
