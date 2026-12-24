@@ -160,7 +160,7 @@ PLOT_STATE = (
     "  if (isNaN(v)) return '—';\n"
     "  const lang = String((hass.locale && hass.locale.language) || hass.language || 'en');\n"
     "  const u = entity?.attributes?.unit_of_measurement || '';\n"
-    "  if (u === 'kPa') { try { return new Intl.NumberFormat(lang, {minimumFractionDigits: 2, maximumFractionDigits: 2}).format(v / 100) + ' bar'; } catch (e) { return (v / 100).toFixed(2) + ' bar'; } }\n"
+    "  if (u === 'kPa') { try { return new Intl.NumberFormat(lang, {minimumFractionDigits: 2, maximumFractionDigits: 2}).format(v / 100) + ' bar'; } catch (e) { return String(Math.round(v) / 100) + ' bar'; } }\n"
     "  let txt; try { txt = new Intl.NumberFormat(lang, {maximumFractionDigits: Math.abs(v) >= 100 ? 0 : 1}).format(v); } catch (e) { txt = String(v); }\n"
     "  return txt + (u ? ' ' + u : '');\n"
     "]]]\n")

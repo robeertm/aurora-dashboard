@@ -7,6 +7,9 @@
 
 ## Unreleased
 
+### Fixed
+- The generated car view follows the interface language's number format like every other card: the generator's fallback no longer prints a dot, and `tools/localize_numbers.py` and its test no longer make an exception for the car view.
+
 ## 2.45.2
 
 ### Fixed

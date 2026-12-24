@@ -63,14 +63,10 @@ def fix(text):
 
 
 def fix_yaml(text):
-    """Line by line (one scalar per line), leaving the generated car view (`- title: Car`
-    up to the next view) alone: tools/build_car_view.py owns it."""
-    out, in_car = [], False
-    for line in text.splitlines(True):
-        if line.startswith("- "):
-            in_car = line.startswith("- title: Car")
-        out.append(line if in_car else fix(line))
-    return "".join(out)
+    """Line by line (one scalar per line). The generated car view needs no exception: its
+    generator (tools/build_car_view.py) formats with Intl.NumberFormat itself, so `fix`
+    leaves its lines alone."""
+    return "".join(fix(line) for line in text.splitlines(True))
 
 
 def walk(o):

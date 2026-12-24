@@ -502,14 +502,14 @@ button_card_templates:
             let anim = 'none';
             if (bek && pi !== 2) {
               anim = pi === 1
-                ? (age < 5 ? 'aurora-persons-puls 2.5s ease-in-out -' + age.toFixed(2) + 's 2' : 'none')
+                ? (age < 5 ? 'aurora-persons-puls 2.5s ease-in-out -' + age.toFixed(2).replace(/[.]/, (1.1).toLocaleString(hass.locale?.language||hass.language).charAt(1)) + 's 2' : 'none')
                 : 'aurora-persons-puls 3s ease-in-out infinite';
             }
             let dauer = '';
             if (bek) {
               if (min < 2) dauer = T.now;
               else if (min < 60) dauer = T.min.replace('{n}', Math.round(min));
-              else if (min < 1440) { const hh = min / 60; dauer = T.h.replace('{n}', hh < 10 ? hh.toFixed(1) : Math.round(hh)); }
+              else if (min < 1440) { const hh = min / 60; dauer = T.h.replace('{n}', hh < 10 ? hh.toFixed(1).replace(/[.]/, (1.1).toLocaleString(hass.locale?.language||hass.language).charAt(1)) : Math.round(hh)); }
               else { const d = Math.floor(min / 1440); dauer = d === 1 ? T.d1 : T.dn.replace('{n}', d); }
             }
             const zustand = st === 'home' ? T.home : st === 'not_home' ? T.away
@@ -1136,7 +1136,7 @@ button_card_templates:
       dec: ''
       car: car
       alert: ''
-    state_display: "[[[\n  const lang = String((hass.locale && hass.locale.language) || hass.language || 'en');\n  const de = lang.toLowerCase().startsWith('de');\n  const nf = (x, d) => { let n = parseFloat(Number(x).toFixed(d)); if (n === 0) n = 0;\n    try { return new Intl.NumberFormat(lang, {maximumFractionDigits: d}).format(n); } catch (e) { return String(n); } };\n  const hm = (d) => d.toLocaleTimeString(lang, {hour: '2-digit', minute: '2-digit'});\n  const W = de\n    ? {Disconnected: 'Getrennt', Idle: 'Bereit', Charging: 'Lädt', Closed: 'Zu', Open: 'Offen', Connected: 'Verbunden',\n       'Up to date': 'Aktuell', Standby: 'Standby', Dynamic: 'Dynamisch', Active: 'Aktiv', Parked: 'Geparkt',\n       Silent: 'Still', Escalated: 'Nachgefragt', Reconnecting: 'Verbindet', enabled: 'An', disabled: 'Aus',\n       home: 'Zu Hause', not_home: 'Auswärts', true: 'Ja', false: 'Nein'}\n    : {Disconnected: 'Unplugged', enabled: 'On', disabled: 'Off', home: 'Home', not_home: 'Away', true: 'Yes', false: 'No'};\n  /* weather words of the car's own weather service, short enough for a tile */\n  const SKY = de\n    ? {sunny: 'Sonnig', clear: 'Klar', 'partly cloudy': 'Wolkig', cloudy: 'Bewölkt', overcast: 'Bedeckt', fog: 'Nebel',\n       haze: 'Dunst', mist: 'Dunst', drizzle: 'Niesel', shower: 'Schauer', showers: 'Schauer', thunderstorm: 'Gewitter',\n       rain: 'Regen', snow: 'Schnee', sleet: 'Schneeregen', hail: 'Hagel', windy: 'Windig', dust: 'Staub', sand: 'Sand'}\n    : {};\n  const sky = (t) => {\n    const s = String(t).toLowerCase().trim();\n    const m = s.match(/^(light|moderate|heavy|very heavy|extreme)\\s+(.*)$/);\n    const base = m ? m[2] : s;\n    const w = SKY[base] || SKY[base.replace(/s$/, '')];\n    if (!de) return m && m[1] !== 'moderate' ? t : (m ? base.charAt(0).toUpperCase() + base.slice(1) : t);\n    if (!w) return t;\n    if (!m || m[1] === 'moderate') return w;\n    return (m[1] === 'light' ? 'Etwas ' : 'Viel ') + w;\n  };\n  const f = variables.fmt || '';\n  let st = variables.attr ? entity?.attributes?.[variables.attr] : entity?.state;\n  if (st === null || st === undefined || st === '' || st === 'unknown' || st === 'unavailable' || st === 'none') return '—';\n  const x = parseFloat(st);\n  if (f === 'run') return st === 'on' ? (de ? 'Läuft' : 'Running') : st === 'off' ? (de ? 'Aus' : 'Off') : String(st);\n  if (f === 'bar') { if (isNaN(x)) return '—'; try { return new Intl.NumberFormat(lang, {minimumFractionDigits: 2, maximumFractionDigits: 2}).format(x / 100) + ' bar'; } catch (e) { return (x / 100).toFixed(2) + ' bar'; } }\n  if (f === 'level') return isNaN(x) ? '—' : x === 0 ? (de ? 'Aus' : 'Off') : (de ? 'Stufe ' : 'Level ') + nf(x, 0);\n  if (f === 'onoff') return isNaN(x) ? '—' : x === 0 ? (de ? 'Aus' : 'Off') : (de ? 'An' : 'On');\n  if (f === 'min') { if (isNaN(x)) return '—'; const h = Math.floor(x / 60), m = Math.round(x % 60);\n    return h ? h + ' h ' + String(m).padStart(2, '0') + ' min' : m + ' min'; }\n  if (f === 'sec') { if (isNaN(x)) return '—'; return x < 60 ? nf(x, 0) + ' s' : nf(x / 60, 0) + ' min'; }\n  if (f === 'eta') { if (isNaN(x) || x <= 0) return '—'; return hm(new Date(Date.now() + x * 60000)); }\n  if (f === 'time' || f === 'date') { const d = new Date(String(st).replace(' ', 'T')); if (isNaN(d)) return String(st);\n    if (f === 'date') return d.toLocaleDateString(lang, {day: '2-digit', month: '2-digit', year: 'numeric'});\n    return new Date().toDateString() === d.toDateString() ? hm(d)\n      : d.toLocaleDateString(lang, {day: '2-digit', month: '2-digit'}) + ' ' + hm(d); }\n  if (f === 'compass') { if (isNaN(x)) return '—';\n    const R = de ? ['N', 'NNO', 'NO', 'ONO', 'O', 'OSO', 'SO', 'SSO', 'S', 'SSW', 'SW', 'WSW', 'W', 'WNW', 'NW', 'NNW']\n                 : ['N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE', 'S', 'SSW', 'SW', 'WSW', 'W', 'WNW', 'NW', 'NNW'];\n    return R[Math.round((((x % 360) + 360) % 360) / 22.5) % 16] + ' · ' + nf(x, 0) + '°'; }\n  if (f === 'version') return (String(st).replace(/^[^0-9]*/, '') || String(st)).replace(/\\./g, '.\\u200b');\n  if (f === 'short') return String(st).replace(/\\s*\\(.*\\)\\s*$/, '');\n  if (f === 'text') return String(st);\n  if (f === 'sky') return sky(st);\n  if (f === 'count') { const m = String(st).match(/-?\\d+/); return m ? nf(parseFloat(m[0]), 0) : String(st); }\n  if (f === 'perkm') {\n    /* what the car's own range implies: usable energy at this charge level over the range */\n    const P = variables.car || 'car';\n    const s = states['sensor.' + P + '_battery'], pc = states['sensor.' + P + '_parked_consumption'];\n    const soc = s ? parseFloat(s.state) : NaN;\n    const cap = pc && pc.attributes ? parseFloat(pc.attributes.usable_battery_kwh) : NaN;\n    if (isNaN(x) || x <= 0 || isNaN(soc) || isNaN(cap)) return '—';\n    return nf(cap * soc / 100 / x * 100, 1) + ' kWh'; }\n  if (f === 'word' || isNaN(x)) {\n    if (W[st] !== undefined) return W[st];\n    if (f === 'word' || variables.attr) return String(st);\n    /* binary sensors: the short word, a tile has room for about ten letters */\n    if ((st === 'on' || st === 'off') && String(entity?.entity_id).startsWith('binary_sensor.')) {\n      const B = de\n        ? {door: ['Offen', 'Zu'], window: ['Offen', 'Zu'], opening: ['Offen', 'Zu'], garage_door: ['Offen', 'Zu'],\n           plug: ['Steckt', 'Gezogen'], battery_charging: ['Lädt', 'Aus'], running: ['Läuft', 'Aus']}\n        : {door: ['Open', 'Closed'], window: ['Open', 'Closed'], opening: ['Open', 'Closed'], garage_door: ['Open', 'Closed'],\n           plug: ['Plugged', 'Unplugged'], battery_charging: ['Charging', 'Off'], running: ['Running', 'Off']};\n      const b = B[entity?.attributes?.device_class];\n      if (b) return b[st === 'on' ? 0 : 1]; }\n    try { return hass.formatEntityState(entity); } catch (e) { return String(st); } }\n  const a = Math.abs(x);\n  const dec = variables.dec !== '' && variables.dec !== undefined ? Number(variables.dec) : (a >= 100 ? 0 : a >= 10 ? 1 : 2);\n  let u = variables.unit !== '' && variables.unit !== undefined ? variables.unit : (variables.attr ? '' : entity?.attributes?.unit_of_measurement);\n  if (u === 'days' && de) u = 'Tage';\n  return nf(x, dec) + (u ? ' ' + u : '');\n]]]\n"
+    state_display: "[[[\n  const lang = String((hass.locale && hass.locale.language) || hass.language || 'en');\n  const de = lang.toLowerCase().startsWith('de');\n  const nf = (x, d) => { let n = parseFloat(Number(x).toFixed(d)); if (n === 0) n = 0;\n    try { return new Intl.NumberFormat(lang, {maximumFractionDigits: d}).format(n); } catch (e) { return String(n); } };\n  const hm = (d) => d.toLocaleTimeString(lang, {hour: '2-digit', minute: '2-digit'});\n  const W = de\n    ? {Disconnected: 'Getrennt', Idle: 'Bereit', Charging: 'Lädt', Closed: 'Zu', Open: 'Offen', Connected: 'Verbunden',\n       'Up to date': 'Aktuell', Standby: 'Standby', Dynamic: 'Dynamisch', Active: 'Aktiv', Parked: 'Geparkt',\n       Silent: 'Still', Escalated: 'Nachgefragt', Reconnecting: 'Verbindet', enabled: 'An', disabled: 'Aus',\n       home: 'Zu Hause', not_home: 'Auswärts', true: 'Ja', false: 'Nein'}\n    : {Disconnected: 'Unplugged', enabled: 'On', disabled: 'Off', home: 'Home', not_home: 'Away', true: 'Yes', false: 'No'};\n  /* weather words of the car's own weather service, short enough for a tile */\n  const SKY = de\n    ? {sunny: 'Sonnig', clear: 'Klar', 'partly cloudy': 'Wolkig', cloudy: 'Bewölkt', overcast: 'Bedeckt', fog: 'Nebel',\n       haze: 'Dunst', mist: 'Dunst', drizzle: 'Niesel', shower: 'Schauer', showers: 'Schauer', thunderstorm: 'Gewitter',\n       rain: 'Regen', snow: 'Schnee', sleet: 'Schneeregen', hail: 'Hagel', windy: 'Windig', dust: 'Staub', sand: 'Sand'}\n    : {};\n  const sky = (t) => {\n    const s = String(t).toLowerCase().trim();\n    const m = s.match(/^(light|moderate|heavy|very heavy|extreme)\\s+(.*)$/);\n    const base = m ? m[2] : s;\n    const w = SKY[base] || SKY[base.replace(/s$/, '')];\n    if (!de) return m && m[1] !== 'moderate' ? t : (m ? base.charAt(0).toUpperCase() + base.slice(1) : t);\n    if (!w) return t;\n    if (!m || m[1] === 'moderate') return w;\n    return (m[1] === 'light' ? 'Etwas ' : 'Viel ') + w;\n  };\n  const f = variables.fmt || '';\n  let st = variables.attr ? entity?.attributes?.[variables.attr] : entity?.state;\n  if (st === null || st === undefined || st === '' || st === 'unknown' || st === 'unavailable' || st === 'none') return '—';\n  const x = parseFloat(st);\n  if (f === 'run') return st === 'on' ? (de ? 'Läuft' : 'Running') : st === 'off' ? (de ? 'Aus' : 'Off') : String(st);\n  if (f === 'bar') { if (isNaN(x)) return '—'; try { return new Intl.NumberFormat(lang, {minimumFractionDigits: 2, maximumFractionDigits: 2}).format(x / 100) + ' bar'; } catch (e) { return String(Math.round(x) / 100) + ' bar'; } }\n  if (f === 'level') return isNaN(x) ? '—' : x === 0 ? (de ? 'Aus' : 'Off') : (de ? 'Stufe ' : 'Level ') + nf(x, 0);\n  if (f === 'onoff') return isNaN(x) ? '—' : x === 0 ? (de ? 'Aus' : 'Off') : (de ? 'An' : 'On');\n  if (f === 'min') { if (isNaN(x)) return '—'; const h = Math.floor(x / 60), m = Math.round(x % 60);\n    return h ? h + ' h ' + String(m).padStart(2, '0') + ' min' : m + ' min'; }\n  if (f === 'sec') { if (isNaN(x)) return '—'; return x < 60 ? nf(x, 0) + ' s' : nf(x / 60, 0) + ' min'; }\n  if (f === 'eta') { if (isNaN(x) || x <= 0) return '—'; return hm(new Date(Date.now() + x * 60000)); }\n  if (f === 'time' || f === 'date') { const d = new Date(String(st).replace(' ', 'T')); if (isNaN(d)) return String(st);\n    if (f === 'date') return d.toLocaleDateString(lang, {day: '2-digit', month: '2-digit', year: 'numeric'});\n    return new Date().toDateString() === d.toDateString() ? hm(d)\n      : d.toLocaleDateString(lang, {day: '2-digit', month: '2-digit'}) + ' ' + hm(d); }\n  if (f === 'compass') { if (isNaN(x)) return '—';\n    const R = de ? ['N', 'NNO', 'NO', 'ONO', 'O', 'OSO', 'SO', 'SSO', 'S', 'SSW', 'SW', 'WSW', 'W', 'WNW', 'NW', 'NNW']\n                 : ['N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE', 'S', 'SSW', 'SW', 'WSW', 'W', 'WNW', 'NW', 'NNW'];\n    return R[Math.round((((x % 360) + 360) % 360) / 22.5) % 16] + ' · ' + nf(x, 0) + '°'; }\n  if (f === 'version') return (String(st).replace(/^[^0-9]*/, '') || String(st)).replace(/\\./g, '.\\u200b');\n  if (f === 'short') return String(st).replace(/\\s*\\(.*\\)\\s*$/, '');\n  if (f === 'text') return String(st);\n  if (f === 'sky') return sky(st);\n  if (f === 'count') { const m = String(st).match(/-?\\d+/); return m ? nf(parseFloat(m[0]), 0) : String(st); }\n  if (f === 'perkm') {\n    /* what the car's own range implies: usable energy at this charge level over the range */\n    const P = variables.car || 'car';\n    const s = states['sensor.' + P + '_battery'], pc = states['sensor.' + P + '_parked_consumption'];\n    const soc = s ? parseFloat(s.state) : NaN;\n    const cap = pc && pc.attributes ? parseFloat(pc.attributes.usable_battery_kwh) : NaN;\n    if (isNaN(x) || x <= 0 || isNaN(soc) || isNaN(cap)) return '—';\n    return nf(cap * soc / 100 / x * 100, 1) + ' kWh'; }\n  if (f === 'word' || isNaN(x)) {\n    if (W[st] !== undefined) return W[st];\n    if (f === 'word' || variables.attr) return String(st);\n    /* binary sensors: the short word, a tile has room for about ten letters */\n    if ((st === 'on' || st === 'off') && String(entity?.entity_id).startsWith('binary_sensor.')) {\n      const B = de\n        ? {door: ['Offen', 'Zu'], window: ['Offen', 'Zu'], opening: ['Offen', 'Zu'], garage_door: ['Offen', 'Zu'],\n           plug: ['Steckt', 'Gezogen'], battery_charging: ['Lädt', 'Aus'], running: ['Läuft', 'Aus']}\n        : {door: ['Open', 'Closed'], window: ['Open', 'Closed'], opening: ['Open', 'Closed'], garage_door: ['Open', 'Closed'],\n           plug: ['Plugged', 'Unplugged'], battery_charging: ['Charging', 'Off'], running: ['Running', 'Off']};\n      const b = B[entity?.attributes?.device_class];\n      if (b) return b[st === 'on' ? 0 : 1]; }\n    try { return hass.formatEntityState(entity); } catch (e) { return String(st); } }\n  const a = Math.abs(x);\n  const dec = variables.dec !== '' && variables.dec !== undefined ? Number(variables.dec) : (a >= 100 ? 0 : a >= 10 ? 1 : 2);\n  let u = variables.unit !== '' && variables.unit !== undefined ? variables.unit : (variables.attr ? '' : entity?.attributes?.unit_of_measurement);\n  if (u === 'days' && de) u = 'Tage';\n  return nf(x, dec) + (u ? ' ' + u : '');\n]]]\n"
     styles:
       icon:
       - color: '[[[ return (variables.alert && entity?.state === variables.alert) ? ''#fab387'' : variables.accent; ]]]'
@@ -5145,7 +5145,7 @@ views:
             \ const lang = String((hass.locale && hass.locale.language) || hass.language || 'en');\n \
             \ const u = entity?.attributes?.unit_of_measurement || '';\n  if (u === 'kPa') { try { return\
             \ new Intl.NumberFormat(lang, {minimumFractionDigits: 2, maximumFractionDigits: 2}).format(v\
-            \ / 100) + ' bar'; } catch (e) { return (v / 100).toFixed(2) + ' bar'; } }\n  let txt; try\
+            \ / 100) + ' bar'; } catch (e) { return String(Math.round(v) / 100) + ' bar'; } }\n  let txt; try\
             \ { txt = new Intl.NumberFormat(lang, {maximumFractionDigits: Math.abs(v) >= 100 ? 0 : 1}).format(v);\
             \ } catch (e) { txt = String(v); }\n  return txt + (u ? ' ' + u : '');\n]]]\n"
           variables:
@@ -5241,7 +5241,7 @@ views:
             \ const lang = String((hass.locale && hass.locale.language) || hass.language || 'en');\n \
             \ const u = entity?.attributes?.unit_of_measurement || '';\n  if (u === 'kPa') { try { return\
             \ new Intl.NumberFormat(lang, {minimumFractionDigits: 2, maximumFractionDigits: 2}).format(v\
-            \ / 100) + ' bar'; } catch (e) { return (v / 100).toFixed(2) + ' bar'; } }\n  let txt; try\
+            \ / 100) + ' bar'; } catch (e) { return String(Math.round(v) / 100) + ' bar'; } }\n  let txt; try\
             \ { txt = new Intl.NumberFormat(lang, {maximumFractionDigits: Math.abs(v) >= 100 ? 0 : 1}).format(v);\
             \ } catch (e) { txt = String(v); }\n  return txt + (u ? ' ' + u : '');\n]]]\n"
           variables:
@@ -5351,7 +5351,7 @@ views:
             \ const lang = String((hass.locale && hass.locale.language) || hass.language || 'en');\n \
             \ const u = entity?.attributes?.unit_of_measurement || '';\n  if (u === 'kPa') { try { return\
             \ new Intl.NumberFormat(lang, {minimumFractionDigits: 2, maximumFractionDigits: 2}).format(v\
-            \ / 100) + ' bar'; } catch (e) { return (v / 100).toFixed(2) + ' bar'; } }\n  let txt; try\
+            \ / 100) + ' bar'; } catch (e) { return String(Math.round(v) / 100) + ' bar'; } }\n  let txt; try\
             \ { txt = new Intl.NumberFormat(lang, {maximumFractionDigits: Math.abs(v) >= 100 ? 0 : 1}).format(v);\
             \ } catch (e) { txt = String(v); }\n  return txt + (u ? ' ' + u : '');\n]]]\n"
           variables:
@@ -5446,7 +5446,7 @@ views:
             \ const lang = String((hass.locale && hass.locale.language) || hass.language || 'en');\n \
             \ const u = entity?.attributes?.unit_of_measurement || '';\n  if (u === 'kPa') { try { return\
             \ new Intl.NumberFormat(lang, {minimumFractionDigits: 2, maximumFractionDigits: 2}).format(v\
-            \ / 100) + ' bar'; } catch (e) { return (v / 100).toFixed(2) + ' bar'; } }\n  let txt; try\
+            \ / 100) + ' bar'; } catch (e) { return String(Math.round(v) / 100) + ' bar'; } }\n  let txt; try\
             \ { txt = new Intl.NumberFormat(lang, {maximumFractionDigits: Math.abs(v) >= 100 ? 0 : 1}).format(v);\
             \ } catch (e) { txt = String(v); }\n  return txt + (u ? ' ' + u : '');\n]]]\n"
           variables:
@@ -5542,7 +5542,7 @@ views:
             \ const lang = String((hass.locale && hass.locale.language) || hass.language || 'en');\n \
             \ const u = entity?.attributes?.unit_of_measurement || '';\n  if (u === 'kPa') { try { return\
             \ new Intl.NumberFormat(lang, {minimumFractionDigits: 2, maximumFractionDigits: 2}).format(v\
-            \ / 100) + ' bar'; } catch (e) { return (v / 100).toFixed(2) + ' bar'; } }\n  let txt; try\
+            \ / 100) + ' bar'; } catch (e) { return String(Math.round(v) / 100) + ' bar'; } }\n  let txt; try\
             \ { txt = new Intl.NumberFormat(lang, {maximumFractionDigits: Math.abs(v) >= 100 ? 0 : 1}).format(v);\
             \ } catch (e) { txt = String(v); }\n  return txt + (u ? ' ' + u : '');\n]]]\n"
           variables:
@@ -5653,7 +5653,7 @@ views:
             \ const lang = String((hass.locale && hass.locale.language) || hass.language || 'en');\n \
             \ const u = entity?.attributes?.unit_of_measurement || '';\n  if (u === 'kPa') { try { return\
             \ new Intl.NumberFormat(lang, {minimumFractionDigits: 2, maximumFractionDigits: 2}).format(v\
-            \ / 100) + ' bar'; } catch (e) { return (v / 100).toFixed(2) + ' bar'; } }\n  let txt; try\
+            \ / 100) + ' bar'; } catch (e) { return String(Math.round(v) / 100) + ' bar'; } }\n  let txt; try\
             \ { txt = new Intl.NumberFormat(lang, {maximumFractionDigits: Math.abs(v) >= 100 ? 0 : 1}).format(v);\
             \ } catch (e) { txt = String(v); }\n  return txt + (u ? ' ' + u : '');\n]]]\n"
           variables:
@@ -5760,7 +5760,7 @@ views:
             \ const lang = String((hass.locale && hass.locale.language) || hass.language || 'en');\n \
             \ const u = entity?.attributes?.unit_of_measurement || '';\n  if (u === 'kPa') { try { return\
             \ new Intl.NumberFormat(lang, {minimumFractionDigits: 2, maximumFractionDigits: 2}).format(v\
-            \ / 100) + ' bar'; } catch (e) { return (v / 100).toFixed(2) + ' bar'; } }\n  let txt; try\
+            \ / 100) + ' bar'; } catch (e) { return String(Math.round(v) / 100) + ' bar'; } }\n  let txt; try\
             \ { txt = new Intl.NumberFormat(lang, {maximumFractionDigits: Math.abs(v) >= 100 ? 0 : 1}).format(v);\
             \ } catch (e) { txt = String(v); }\n  return txt + (u ? ' ' + u : '');\n]]]\n"
           variables:
@@ -5897,7 +5897,7 @@ views:
             \ const lang = String((hass.locale && hass.locale.language) || hass.language || 'en');\n \
             \ const u = entity?.attributes?.unit_of_measurement || '';\n  if (u === 'kPa') { try { return\
             \ new Intl.NumberFormat(lang, {minimumFractionDigits: 2, maximumFractionDigits: 2}).format(v\
-            \ / 100) + ' bar'; } catch (e) { return (v / 100).toFixed(2) + ' bar'; } }\n  let txt; try\
+            \ / 100) + ' bar'; } catch (e) { return String(Math.round(v) / 100) + ' bar'; } }\n  let txt; try\
             \ { txt = new Intl.NumberFormat(lang, {maximumFractionDigits: Math.abs(v) >= 100 ? 0 : 1}).format(v);\
             \ } catch (e) { txt = String(v); }\n  return txt + (u ? ' ' + u : '');\n]]]\n"
           variables:
@@ -5997,7 +5997,7 @@ views:
             \ const lang = String((hass.locale && hass.locale.language) || hass.language || 'en');\n \
             \ const u = entity?.attributes?.unit_of_measurement || '';\n  if (u === 'kPa') { try { return\
             \ new Intl.NumberFormat(lang, {minimumFractionDigits: 2, maximumFractionDigits: 2}).format(v\
-            \ / 100) + ' bar'; } catch (e) { return (v / 100).toFixed(2) + ' bar'; } }\n  let txt; try\
+            \ / 100) + ' bar'; } catch (e) { return String(Math.round(v) / 100) + ' bar'; } }\n  let txt; try\
             \ { txt = new Intl.NumberFormat(lang, {maximumFractionDigits: Math.abs(v) >= 100 ? 0 : 1}).format(v);\
             \ } catch (e) { txt = String(v); }\n  return txt + (u ? ' ' + u : '');\n]]]\n"
           variables:
@@ -6096,7 +6096,7 @@ views:
             \ const lang = String((hass.locale && hass.locale.language) || hass.language || 'en');\n \
             \ const u = entity?.attributes?.unit_of_measurement || '';\n  if (u === 'kPa') { try { return\
             \ new Intl.NumberFormat(lang, {minimumFractionDigits: 2, maximumFractionDigits: 2}).format(v\
-            \ / 100) + ' bar'; } catch (e) { return (v / 100).toFixed(2) + ' bar'; } }\n  let txt; try\
+            \ / 100) + ' bar'; } catch (e) { return String(Math.round(v) / 100) + ' bar'; } }\n  let txt; try\
             \ { txt = new Intl.NumberFormat(lang, {maximumFractionDigits: Math.abs(v) >= 100 ? 0 : 1}).format(v);\
             \ } catch (e) { txt = String(v); }\n  return txt + (u ? ' ' + u : '');\n]]]\n"
           variables:
