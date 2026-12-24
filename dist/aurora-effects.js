@@ -1296,6 +1296,159 @@
     /* never break the frontend over eye candy */
   }
 
+  // ── Reserved card heights (no jumping while the view builds) ─────────
+  // A card is an empty box until its custom element is loaded and has drawn
+  // itself, so everything below it moves down when it finally appears (layout
+  // shift 0.4-0.7 on the overview, in waves 4-5 s after the page opened). The
+  // helper therefore REMEMBERS how tall each card ended up (per card
+  // configuration, view and phone/tablet/desktop width class) and, the next
+  // time that card is created, gives its `hui-card` that height at once as a
+  // min-height - before a single line of the card has been drawn. Once the card
+  // has drawn and been quiet for a moment the reservation is dropped and the
+  // real height is read back (one batched read for all cards), so a card that
+  // changed its size corrects the memory instead of leaving a gap. Nothing is
+  // reserved for a hidden (conditional) card, and a reservation never outlives
+  // 8 s. One shared hook on the `hui-card` class, nothing per card, no CSS in
+  // any shadow root. Switch off: theme variable `aurora-reserve-heights: 0`.
+  const HOEHEN_KEY = "aurora-card-heights";
+  const HOEHEN_MAX = 600;
+  const HOEHEN_RUHE = 350;       // ms without a size change = the card has drawn
+  const HOEHEN_SPAETESTENS = 8000;
+  let hoehen = null;
+  const hoehenLaden = () => {
+    if (hoehen) return hoehen;
+    hoehen = {};
+    try {
+      const roh = JSON.parse(localStorage.getItem(HOEHEN_KEY) || "null");
+      if (roh && roh.v === 1 && roh.m && typeof roh.m === "object") hoehen = roh.m;
+    } catch (e) { /* no memory yet */ }
+    return hoehen;
+  };
+  let hoehenSpeichern = 0;
+  const hoehenSchreiben = () => {
+    clearTimeout(hoehenSpeichern);
+    hoehenSpeichern = 0;
+    try {
+      const m = hoehenLaden();
+      const keys = Object.keys(m);
+      if (keys.length > HOEHEN_MAX) {
+        // oldest first (insertion order): keep the newest entries
+        for (const k of keys.slice(0, keys.length - HOEHEN_MAX)) delete m[k];
+      }
+      localStorage.setItem(HOEHEN_KEY, JSON.stringify({ v: 1, m }));
+    } catch (e) { /* storage full or blocked: then no memory */ }
+  };
+  const hoehenSichern = () => {
+    if (!hoehenSpeichern) hoehenSpeichern = setTimeout(hoehenSchreiben, 600);
+  };
+  addEventListener("pagehide", () => { if (hoehenSpeichern) hoehenSchreiben(); });
+  const hoehenAus = () => {
+    try {
+      const s = getComputedStyle(document.documentElement).getPropertyValue("--aurora-reserve-heights");
+      return s.trim() === "0";
+    } catch (e) { return false; }
+  };
+  // FNV-1a over the card's configuration: identical cards share one entry.
+  const kartenSchluessel = (karte) => {
+    const c = karte.config || karte._config;
+    if (!c || typeof c !== "object") return null;
+    let s;
+    try { s = JSON.stringify(c); } catch (e) { return null; }
+    if (!s) return null;
+    let h = 2166136261;
+    for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+    const ansicht = (location.pathname.split("/")[2] || "").slice(0, 24);
+    const klasse = innerWidth < 600 ? "s" : innerWidth < 1000 ? "m" : "l";
+    // The width matters (a tile is taller when narrow): a 30 px bucket
+    return ansicht + ":" + klasse + Math.round(innerWidth / 30) + ":" + (h >>> 0).toString(36);
+  };
+  const hoehenWarteschlange = new Set();
+  let hoehenFrame = 0;
+  const hoehenAbschliessen = () => {
+    hoehenFrame = 0;
+    const karten = [...hoehenWarteschlange];
+    hoehenWarteschlange.clear();
+    // one pass: drop every reservation, then read every real height once
+    for (const k of karten) k.style.minHeight = "";
+    const gelesen = karten.map((k) => [k, k.isConnected ? k.getBoundingClientRect().height : 0]);
+    const m = hoehenLaden();
+    let geaendert = false;
+    for (const [k, h] of gelesen) {
+      const key = k.dataset.auroraHoehe;
+      if (!key) continue;
+      delete k.dataset.auroraHoehe;
+      if (k.hidden) { if (key in m) { delete m[key]; geaendert = true; } continue; }
+      if (h < 8) continue;
+      const neu = Math.round(h);
+      if (m[key] !== neu) { delete m[key]; m[key] = neu; geaendert = true; }
+    }
+    if (geaendert) hoehenSichern();
+  };
+  const hoehenFertig = (karte) => {
+    hoehenWarteschlange.add(karte);
+    if (!hoehenFrame) hoehenFrame = requestAnimationFrame(hoehenAbschliessen);
+  };
+  const hoehenAnmelden = (karte) => {
+    let z = karte.auroraHoehe;
+    if (!z) {
+      const key = kartenSchluessel(karte);
+      if (!key) return;               // config not set yet: the next call retries
+      z = karte.auroraHoehe = { ruhe: 0, ro: null, aus: false, spaet: 0, poll: 0 };
+      karte.dataset.auroraHoehe = key;
+      const gemerkt = hoehenLaden()[key];
+      if (gemerkt > 0 && !karte.hidden) karte.style.minHeight = gemerkt + "px";
+      z.fertig = () => {
+        if (z.aus) return;
+        z.aus = true;
+        clearTimeout(z.ruhe);
+        clearTimeout(z.spaet);
+        clearInterval(z.poll);
+        if (z.ro) z.ro.disconnect();
+        hoehenFertig(karte);
+      };
+      z.spaet = setTimeout(z.fertig, HOEHEN_SPAETESTENS);
+    }
+    // Quiet = the card's own element drew itself and stopped changing size.
+    // It does not exist yet while the custom card is still loading, so it is
+    // picked up as soon as it is there (a later update, or the short poll: not
+    // every way of adding the element makes the card update).
+    const beobachten = () => {
+      if (z.aus || z.ro || !karte.firstElementChild || typeof ResizeObserver !== "function") return;
+      clearInterval(z.poll);
+      z.ro = new ResizeObserver((eintraege) => {
+        // an element that is still empty says nothing
+        if (eintraege[eintraege.length - 1].contentRect.height > 0) {
+          clearTimeout(z.ruhe);
+          z.ruhe = setTimeout(z.fertig, HOEHEN_RUHE);
+        }
+      });
+      z.ro.observe(karte.firstElementChild);
+    };
+    beobachten();
+    if (!z.ro && !z.aus && !z.poll) z.poll = setInterval(beobachten, 200);
+  };
+  const kartenHakenEinbauen = () => {
+    const K = customElements.get("hui-card");
+    if (!K || K.prototype.auroraHoehenHaken || hoehenAus()) return;
+    // `willUpdate` runs in the microtask after the card is attached, before its
+    // first paint (a lifecycle callback like connectedCallback cannot be patched
+    // after the element is defined, Lit's update methods are looked up by name).
+    for (const name of ["willUpdate", "updated"]) {
+      const vorher = K.prototype[name];
+      K.prototype[name] = function () {
+        if (vorher) vorher.apply(this, arguments);
+        try { hoehenAnmelden(this); } catch (e) { /* never break the frontend over eye candy */ }
+      };
+    }
+    K.prototype.auroraHoehenHaken = true;
+  };
+  try {
+    if (customElements.get("hui-card")) kartenHakenEinbauen();
+    else customElements.whenDefined("hui-card").then(kartenHakenEinbauen, () => {});
+  } catch (e) {
+    /* never break the frontend over eye candy */
+  }
+
   // ── Detail sheet ────────────────────────────────────────────────────
   // Any card may mark an element with data-aurora-detail='{"t":…}'. One
   // delegated listener opens a sheet that is appended to <body>, NOT into
