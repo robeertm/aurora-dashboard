@@ -1,0 +1,8972 @@
+{
+"states": [
+{
+"attributes": {
+"friendly_name": "Automation 1",
+"max": 12
+},
+"entity_id": "automation.automation_1",
+"state": "on"
+},
+{
+"attributes": {
+"friendly_name": "Automation 2",
+"max": 10
+},
+"entity_id": "automation.automation_2",
+"state": "on"
+},
+{
+"attributes": {
+"friendly_name": "Automation 3",
+"max": 10
+},
+"entity_id": "automation.automation_3",
+"state": "on"
+},
+{
+"attributes": {
+"friendly_name": "Automation 4",
+"max": 10
+},
+"entity_id": "automation.automation_4",
+"state": "on"
+},
+{
+"attributes": {
+"friendly_name": "Automation 5",
+"max": 20
+},
+"entity_id": "automation.automation_5",
+"state": "on"
+},
+{
+"attributes": {
+"friendly_name": "Automation 6"
+},
+"entity_id": "automation.automation_6",
+"state": "on"
+},
+{
+"attributes": {
+"friendly_name": "Automation 7"
+},
+"entity_id": "automation.automation_7",
+"state": "on"
+},
+{
+"attributes": {
+"friendly_name": "Automation 8"
+},
+"entity_id": "automation.automation_8",
+"state": "on"
+},
+{
+"attributes": {
+"friendly_name": "Automation 9"
+},
+"entity_id": "automation.automation_9",
+"state": "on"
+},
+{
+"attributes": {
+"friendly_name": "Automation 10"
+},
+"entity_id": "automation.automation_10",
+"state": "on"
+},
+{
+"attributes": {
+"friendly_name": "Automation 11"
+},
+"entity_id": "automation.automation_11",
+"state": "on"
+},
+{
+"attributes": {
+"friendly_name": "Automation 12"
+},
+"entity_id": "automation.automation_12",
+"state": "on"
+},
+{
+"attributes": {
+"friendly_name": "Automation 13",
+"max": 3
+},
+"entity_id": "automation.automation_13",
+"state": "on"
+},
+{
+"attributes": {
+"friendly_name": "Automation 14"
+},
+"entity_id": "automation.automation_14",
+"state": "on"
+},
+{
+"attributes": {
+"friendly_name": "Automation 15",
+"max": 5
+},
+"entity_id": "automation.automation_15",
+"state": "on"
+},
+{
+"attributes": {
+"friendly_name": "Automation 16"
+},
+"entity_id": "automation.automation_16",
+"state": "on"
+},
+{
+"attributes": {
+"friendly_name": "Automation 17",
+"max": 5
+},
+"entity_id": "automation.automation_17",
+"state": "on"
+},
+{
+"attributes": {
+"friendly_name": "Automation 18"
+},
+"entity_id": "automation.automation_18",
+"state": "on"
+},
+{
+"attributes": {
+"friendly_name": "Automation 19",
+"max": 10
+},
+"entity_id": "automation.automation_19",
+"state": "on"
+},
+{
+"attributes": {
+"friendly_name": "Automation 20"
+},
+"entity_id": "automation.automation_20",
+"state": "on"
+},
+{
+"attributes": {
+"friendly_name": "Automation 21"
+},
+"entity_id": "automation.automation_21",
+"state": "on"
+},
+{
+"attributes": {
+"friendly_name": "Automation 22"
+},
+"entity_id": "automation.automation_22",
+"state": "on"
+},
+{
+"attributes": {
+"friendly_name": "Automation 23"
+},
+"entity_id": "automation.automation_23",
+"state": "on"
+},
+{
+"attributes": {
+"friendly_name": "Automation 24"
+},
+"entity_id": "automation.automation_24",
+"state": "on"
+},
+{
+"attributes": {
+"friendly_name": "Automation 25"
+},
+"entity_id": "automation.automation_25",
+"state": "on"
+},
+{
+"attributes": {
+"friendly_name": "Automation 26"
+},
+"entity_id": "automation.automation_26",
+"state": "on"
+},
+{
+"attributes": {
+"friendly_name": "Automation 27"
+},
+"entity_id": "automation.automation_27",
+"state": "on"
+},
+{
+"attributes": {
+"friendly_name": "Automation 28"
+},
+"entity_id": "automation.automation_28",
+"state": "on"
+},
+{
+"attributes": {
+"friendly_name": "Automation 29",
+"max": 10
+},
+"entity_id": "automation.automation_29",
+"state": "on"
+},
+{
+"attributes": {
+"friendly_name": "Automation 30",
+"max": 10
+},
+"entity_id": "automation.automation_30",
+"state": "on"
+},
+{
+"attributes": {
+"friendly_name": "Automation 31"
+},
+"entity_id": "automation.automation_31",
+"state": "on"
+},
+{
+"attributes": {
+"friendly_name": "Automation 32",
+"max": 5
+},
+"entity_id": "automation.automation_32",
+"state": "on"
+},
+{
+"attributes": {
+"friendly_name": "Automation 33",
+"max": 14
+},
+"entity_id": "automation.automation_33",
+"state": "on"
+},
+{
+"attributes": {
+"friendly_name": "Automation 34",
+"max": 15
+},
+"entity_id": "automation.automation_34",
+"state": "on"
+},
+{
+"attributes": {
+"friendly_name": "Automation 35",
+"max": 14
+},
+"entity_id": "automation.automation_35",
+"state": "on"
+},
+{
+"attributes": {
+"friendly_name": "Automation 36"
+},
+"entity_id": "automation.automation_36",
+"state": "on"
+},
+{
+"attributes": {
+"friendly_name": "Automation 37"
+},
+"entity_id": "automation.automation_37",
+"state": "on"
+},
+{
+"attributes": {
+"friendly_name": "Automation 38"
+},
+"entity_id": "automation.automation_38",
+"state": "off"
+},
+{
+"attributes": {
+"friendly_name": "Automation 39"
+},
+"entity_id": "automation.automation_39",
+"state": "on"
+},
+{
+"attributes": {
+"friendly_name": "Automation 40"
+},
+"entity_id": "automation.automation_40",
+"state": "on"
+},
+{
+"attributes": {
+"device_class": "connectivity",
+"friendly_name": "Connectivity 1"
+},
+"entity_id": "binary_sensor.connectivity_1",
+"state": "on"
+},
+{
+"attributes": {
+"device_class": "connectivity",
+"friendly_name": "Connectivity 2"
+},
+"entity_id": "binary_sensor.connectivity_2",
+"state": "on"
+},
+{
+"attributes": {
+"device_class": "connectivity",
+"friendly_name": "Connectivity 3"
+},
+"entity_id": "binary_sensor.connectivity_3",
+"state": "off"
+},
+{
+"attributes": {
+"friendly_name": "Binary Sensor 1"
+},
+"entity_id": "binary_sensor.binary_sensor_1",
+"state": "off"
+},
+{
+"attributes": {
+"friendly_name": "Binary Sensor 2",
+"icon": "mdi:desk"
+},
+"entity_id": "binary_sensor.binary_sensor_2",
+"state": "off"
+},
+{
+"attributes": {
+"friendly_name": "Binary Sensor 3",
+"icon": "mdi:monitor"
+},
+"entity_id": "binary_sensor.binary_sensor_3",
+"state": "off"
+},
+{
+"attributes": {
+"friendly_name": "Binary Sensor 4",
+"icon": "mdi:monitor-dashboard"
+},
+"entity_id": "binary_sensor.binary_sensor_4",
+"state": "on"
+},
+{
+"attributes": {
+"device_class": "battery",
+"friendly_name": "Battery 1"
+},
+"entity_id": "binary_sensor.battery_1",
+"state": "off"
+},
+{
+"attributes": {
+"friendly_name": "Binary Sensor 5",
+"icon": "mdi:shield-check"
+},
+"entity_id": "binary_sensor.binary_sensor_5",
+"state": "on"
+},
+{
+"attributes": {
+"device_class": "connectivity",
+"friendly_name": "Connectivity 4"
+},
+"entity_id": "binary_sensor.connectivity_4",
+"state": "on"
+},
+{
+"attributes": {
+"device_class": "problem",
+"friendly_name": "Problem 1",
+"icon": "mdi:swap-horizontal"
+},
+"entity_id": "binary_sensor.problem_1",
+"state": "off"
+},
+{
+"attributes": {
+"friendly_name": "Binary Sensor 6",
+"icon": "mdi:weather-sunny-alert"
+},
+"entity_id": "binary_sensor.binary_sensor_6",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "battery",
+"friendly_name": "Battery 2"
+},
+"entity_id": "binary_sensor.battery_2",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "battery",
+"friendly_name": "Battery 3"
+},
+"entity_id": "binary_sensor.battery_3",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "problem",
+"friendly_name": "Problem 2",
+"icon": "mdi:lan-disconnect"
+},
+"entity_id": "binary_sensor.problem_2",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "running",
+"friendly_name": "Running 1"
+},
+"entity_id": "binary_sensor.running_1",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "running",
+"friendly_name": "Running 2"
+},
+"entity_id": "binary_sensor.running_2",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "running",
+"friendly_name": "Running 3"
+},
+"entity_id": "binary_sensor.running_3",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "running",
+"friendly_name": "Running 4"
+},
+"entity_id": "binary_sensor.running_4",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "running",
+"friendly_name": "Running 5"
+},
+"entity_id": "binary_sensor.running_5",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "running",
+"friendly_name": "Running 6"
+},
+"entity_id": "binary_sensor.running_6",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "running",
+"friendly_name": "Running 7"
+},
+"entity_id": "binary_sensor.running_7",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "running",
+"friendly_name": "Running 8"
+},
+"entity_id": "binary_sensor.running_8",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "running",
+"friendly_name": "Running 9"
+},
+"entity_id": "binary_sensor.running_9",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "running",
+"friendly_name": "Running 10"
+},
+"entity_id": "binary_sensor.running_10",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "running",
+"friendly_name": "Running 11"
+},
+"entity_id": "binary_sensor.running_11",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "running",
+"friendly_name": "Running 12"
+},
+"entity_id": "binary_sensor.running_12",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "running",
+"friendly_name": "Running 13"
+},
+"entity_id": "binary_sensor.running_13",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "running",
+"friendly_name": "Running 14"
+},
+"entity_id": "binary_sensor.running_14",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "running",
+"friendly_name": "Running 15"
+},
+"entity_id": "binary_sensor.running_15",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "running",
+"friendly_name": "Running 16"
+},
+"entity_id": "binary_sensor.running_16",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "running",
+"friendly_name": "Running 17"
+},
+"entity_id": "binary_sensor.running_17",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "running",
+"friendly_name": "Running 18"
+},
+"entity_id": "binary_sensor.running_18",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "running",
+"friendly_name": "Running 19"
+},
+"entity_id": "binary_sensor.running_19",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "running",
+"friendly_name": "Running 20"
+},
+"entity_id": "binary_sensor.running_20",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "window",
+"friendly_name": "Window 1"
+},
+"entity_id": "binary_sensor.window_1",
+"state": "off"
+},
+{
+"attributes": {
+"friendly_name": "Binary Sensor 7"
+},
+"entity_id": "binary_sensor.binary_sensor_7",
+"state": "off"
+},
+{
+"attributes": {
+"friendly_name": "Binary Sensor 8"
+},
+"entity_id": "binary_sensor.binary_sensor_8",
+"state": "off"
+},
+{
+"attributes": {
+"friendly_name": "Binary Sensor 9"
+},
+"entity_id": "binary_sensor.binary_sensor_9",
+"state": "off"
+},
+{
+"attributes": {
+"friendly_name": "Binary Sensor 10"
+},
+"entity_id": "binary_sensor.binary_sensor_10",
+"state": "off"
+},
+{
+"attributes": {
+"friendly_name": "Binary Sensor 11"
+},
+"entity_id": "binary_sensor.binary_sensor_11",
+"state": "off"
+},
+{
+"attributes": {
+"friendly_name": "Binary Sensor 12"
+},
+"entity_id": "binary_sensor.binary_sensor_12",
+"state": "off"
+},
+{
+"attributes": {
+"friendly_name": "Binary Sensor 13"
+},
+"entity_id": "binary_sensor.binary_sensor_13",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "window",
+"friendly_name": "Window 2"
+},
+"entity_id": "binary_sensor.window_2",
+"state": "on"
+},
+{
+"attributes": {
+"device_class": "window",
+"friendly_name": "Window 3"
+},
+"entity_id": "binary_sensor.window_3",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "window",
+"friendly_name": "Window 4"
+},
+"entity_id": "binary_sensor.window_4",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "window",
+"friendly_name": "Window 5"
+},
+"entity_id": "binary_sensor.window_5",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "window",
+"friendly_name": "Window 6"
+},
+"entity_id": "binary_sensor.window_6",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "window",
+"friendly_name": "Window 7"
+},
+"entity_id": "binary_sensor.window_7",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "problem",
+"friendly_name": "Problem 3",
+"icon": "mdi:radiator-off"
+},
+"entity_id": "binary_sensor.problem_3",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "heat",
+"friendly_name": "Heat 1",
+"icon": "mdi:radiator"
+},
+"entity_id": "binary_sensor.heat_1",
+"state": "off"
+},
+{
+"attributes": {
+"friendly_name": "Binary Sensor 14",
+"icon": "mdi:wall"
+},
+"entity_id": "binary_sensor.binary_sensor_14",
+"state": "on"
+},
+{
+"attributes": {
+"device_class": "problem",
+"friendly_name": "Problem 4"
+},
+"entity_id": "binary_sensor.problem_4",
+"state": "on"
+},
+{
+"attributes": {
+"friendly_name": "Binary Sensor 15",
+"icon": "mdi:tablet"
+},
+"entity_id": "binary_sensor.binary_sensor_15",
+"state": "off"
+},
+{
+"attributes": {
+"friendly_name": "Binary Sensor 16",
+"icon": "mdi:sleep-off"
+},
+"entity_id": "binary_sensor.binary_sensor_16",
+"state": "off"
+},
+{
+"attributes": {
+"friendly_name": "Binary Sensor 17"
+},
+"entity_id": "binary_sensor.binary_sensor_17",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "battery",
+"friendly_name": "Battery 4"
+},
+"entity_id": "binary_sensor.battery_4",
+"state": "off"
+},
+{
+"attributes": {
+"friendly_name": "Binary Sensor 18",
+"icon": "mdi:motion-sensor"
+},
+"entity_id": "binary_sensor.binary_sensor_18",
+"state": "on"
+},
+{
+"attributes": {
+"friendly_name": "Binary Sensor 19",
+"icon": "mdi:wifi"
+},
+"entity_id": "binary_sensor.binary_sensor_19",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "battery",
+"friendly_name": "Battery 5"
+},
+"entity_id": "binary_sensor.battery_5",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "battery",
+"friendly_name": "Battery 6"
+},
+"entity_id": "binary_sensor.battery_6",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "connectivity",
+"friendly_name": "Connectivity 5"
+},
+"entity_id": "binary_sensor.connectivity_5",
+"state": "on"
+},
+{
+"attributes": {
+"device_class": "connectivity",
+"friendly_name": "Connectivity 6"
+},
+"entity_id": "binary_sensor.connectivity_6",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "connectivity",
+"friendly_name": "Connectivity 7"
+},
+"entity_id": "binary_sensor.connectivity_7",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "occupancy",
+"friendly_name": "Occupancy 1"
+},
+"entity_id": "binary_sensor.occupancy_1",
+"state": "off"
+},
+{
+"attributes": {
+"friendly_name": "Binary Sensor 20",
+"icon": "mdi:dots-square"
+},
+"entity_id": "binary_sensor.binary_sensor_20",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "safety",
+"friendly_name": "Safety 1"
+},
+"entity_id": "binary_sensor.safety_1",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "safety",
+"friendly_name": "Safety 2"
+},
+"entity_id": "binary_sensor.safety_2",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "safety",
+"friendly_name": "Safety 3"
+},
+"entity_id": "binary_sensor.safety_3",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "safety",
+"friendly_name": "Safety 4"
+},
+"entity_id": "binary_sensor.safety_4",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "safety",
+"friendly_name": "Safety 5"
+},
+"entity_id": "binary_sensor.safety_5",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "safety",
+"friendly_name": "Safety 6"
+},
+"entity_id": "binary_sensor.safety_6",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "safety",
+"friendly_name": "Safety 7"
+},
+"entity_id": "binary_sensor.safety_7",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "safety",
+"friendly_name": "Safety 8"
+},
+"entity_id": "binary_sensor.safety_8",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "safety",
+"friendly_name": "Safety 9"
+},
+"entity_id": "binary_sensor.safety_9",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "safety",
+"friendly_name": "Safety 10"
+},
+"entity_id": "binary_sensor.safety_10",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "safety",
+"friendly_name": "Safety 11"
+},
+"entity_id": "binary_sensor.safety_11",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "safety",
+"friendly_name": "Safety 12"
+},
+"entity_id": "binary_sensor.safety_12",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "safety",
+"friendly_name": "Safety 13"
+},
+"entity_id": "binary_sensor.safety_13",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "safety",
+"friendly_name": "Safety 14"
+},
+"entity_id": "binary_sensor.safety_14",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "safety",
+"friendly_name": "Safety 15"
+},
+"entity_id": "binary_sensor.safety_15",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "safety",
+"friendly_name": "Safety 16"
+},
+"entity_id": "binary_sensor.safety_16",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "safety",
+"friendly_name": "Safety 17"
+},
+"entity_id": "binary_sensor.safety_17",
+"state": "on"
+},
+{
+"attributes": {
+"device_class": "presence",
+"friendly_name": "Presence 1",
+"icon": "mdi:account-school"
+},
+"entity_id": "binary_sensor.presence_1",
+"state": "on"
+},
+{
+"attributes": {
+"device_class": "presence",
+"friendly_name": "Presence 2"
+},
+"entity_id": "binary_sensor.presence_2",
+"state": "on"
+},
+{
+"attributes": {
+"device_class": "battery",
+"friendly_name": "Battery 7"
+},
+"entity_id": "binary_sensor.battery_7",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "presence",
+"friendly_name": "Presence 3",
+"icon": "mdi:home-account"
+},
+"entity_id": "binary_sensor.presence_3",
+"state": "on"
+},
+{
+"attributes": {
+"device_class": "battery",
+"friendly_name": "Battery 8"
+},
+"entity_id": "binary_sensor.battery_8",
+"state": "off"
+},
+{
+"attributes": {
+"friendly_name": "Binary Sensor 21",
+"icon": "mdi:airplane-marker"
+},
+"entity_id": "binary_sensor.binary_sensor_21",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "presence",
+"friendly_name": "Presence 4",
+"icon": "mdi:account"
+},
+"entity_id": "binary_sensor.presence_4",
+"state": "on"
+},
+{
+"attributes": {
+"device_class": "presence",
+"friendly_name": "Presence 5",
+"icon": "mdi:home-account"
+},
+"entity_id": "binary_sensor.presence_5",
+"state": "on"
+},
+{
+"attributes": {
+"device_class": "problem",
+"friendly_name": "Problem 5",
+"icon": "mdi:backup-restore"
+},
+"entity_id": "binary_sensor.problem_5",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "problem",
+"friendly_name": "Problem 6",
+"icon": "mdi:backup-restore"
+},
+"entity_id": "binary_sensor.problem_6",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "problem",
+"friendly_name": "Problem 7",
+"icon": "mdi:speedometer-slow"
+},
+"entity_id": "binary_sensor.problem_7",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "running",
+"friendly_name": "Running 21",
+"icon": "mdi:fan"
+},
+"entity_id": "binary_sensor.running_21",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "problem",
+"friendly_name": "Problem 8",
+"icon": "mdi:alert-circle"
+},
+"entity_id": "binary_sensor.problem_8",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "problem",
+"friendly_name": "Problem 9",
+"icon": "mdi:alert-decagram"
+},
+"entity_id": "binary_sensor.problem_9",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "problem",
+"friendly_name": "Problem 10",
+"icon": "mdi:battery-alert"
+},
+"entity_id": "binary_sensor.problem_10",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "problem",
+"friendly_name": "Problem 11",
+"icon": "mdi:thermometer-high"
+},
+"entity_id": "binary_sensor.problem_11",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "problem",
+"friendly_name": "Problem 12",
+"icon": "mdi:fire"
+},
+"entity_id": "binary_sensor.problem_12",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "problem",
+"friendly_name": "Problem 13",
+"icon": "mdi:fire"
+},
+"entity_id": "binary_sensor.problem_13",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "problem",
+"friendly_name": "Problem 14",
+"icon": "mdi:flash-alert"
+},
+"entity_id": "binary_sensor.problem_14",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "problem",
+"friendly_name": "Problem 15",
+"icon": "mdi:flash-alert"
+},
+"entity_id": "binary_sensor.problem_15",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "problem",
+"friendly_name": "Problem 16"
+},
+"entity_id": "binary_sensor.problem_16",
+"state": "off"
+},
+{
+"attributes": {
+"friendly_name": "Binary Sensor 22",
+"icon": "mdi:account-child"
+},
+"entity_id": "binary_sensor.binary_sensor_22",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "battery",
+"friendly_name": "Battery 9"
+},
+"entity_id": "binary_sensor.battery_9",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "battery",
+"friendly_name": "Battery 10"
+},
+"entity_id": "binary_sensor.battery_10",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "presence",
+"friendly_name": "Presence 6",
+"icon": "mdi:account"
+},
+"entity_id": "binary_sensor.presence_6",
+"state": "on"
+},
+{
+"attributes": {
+"device_class": "presence",
+"friendly_name": "Presence 7",
+"icon": "mdi:home-account"
+},
+"entity_id": "binary_sensor.presence_7",
+"state": "on"
+},
+{
+"attributes": {
+"device_class": "connectivity",
+"friendly_name": "Connectivity 8"
+},
+"entity_id": "binary_sensor.connectivity_8",
+"state": "on"
+},
+{
+"attributes": {
+"device_class": "running",
+"friendly_name": "Running 22"
+},
+"entity_id": "binary_sensor.running_22",
+"state": "on"
+},
+{
+"attributes": {
+"device_class": "problem",
+"friendly_name": "Problem 17"
+},
+"entity_id": "binary_sensor.problem_17",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "problem",
+"friendly_name": "Problem 18"
+},
+"entity_id": "binary_sensor.problem_18",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "problem",
+"friendly_name": "Problem 19",
+"icon": "mdi:key-remove"
+},
+"entity_id": "binary_sensor.problem_19",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "problem",
+"friendly_name": "Problem 20",
+"icon": "mdi:radiator-off"
+},
+"entity_id": "binary_sensor.problem_20",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "problem",
+"friendly_name": "Problem 21",
+"icon": "mdi:radiator-off"
+},
+"entity_id": "binary_sensor.problem_21",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "problem",
+"friendly_name": "Problem 22",
+"icon": "mdi:radiator-off"
+},
+"entity_id": "binary_sensor.problem_22",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "problem",
+"friendly_name": "Problem 23",
+"icon": "mdi:radiator-off"
+},
+"entity_id": "binary_sensor.problem_23",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "problem",
+"friendly_name": "Problem 24",
+"icon": "mdi:radiator-off"
+},
+"entity_id": "binary_sensor.problem_24",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "problem",
+"friendly_name": "Problem 25",
+"icon": "mdi:radiator-off"
+},
+"entity_id": "binary_sensor.problem_25",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "problem",
+"friendly_name": "Problem 26",
+"icon": "mdi:radiator-off"
+},
+"entity_id": "binary_sensor.problem_26",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "problem",
+"friendly_name": "Problem 27"
+},
+"entity_id": "binary_sensor.problem_27",
+"state": "off"
+},
+{
+"attributes": {
+"friendly_name": "Binary Sensor 23"
+},
+"entity_id": "binary_sensor.binary_sensor_23",
+"state": "on"
+},
+{
+"attributes": {
+"friendly_name": "Binary Sensor 24"
+},
+"entity_id": "binary_sensor.binary_sensor_24",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "problem",
+"friendly_name": "Problem 28"
+},
+"entity_id": "binary_sensor.problem_28",
+"state": "off"
+},
+{
+"attributes": {
+"friendly_name": "Binary Sensor 25"
+},
+"entity_id": "binary_sensor.binary_sensor_25",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "door",
+"friendly_name": "Door 1"
+},
+"entity_id": "binary_sensor.door_1",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "problem",
+"friendly_name": "Problem 29"
+},
+"entity_id": "binary_sensor.problem_29",
+"state": "off"
+},
+{
+"attributes": {
+"friendly_name": "Binary Sensor 26"
+},
+"entity_id": "binary_sensor.binary_sensor_26",
+"state": "on"
+},
+{
+"attributes": {
+"friendly_name": "Binary Sensor 27"
+},
+"entity_id": "binary_sensor.binary_sensor_27",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "problem",
+"friendly_name": "Problem 30"
+},
+"entity_id": "binary_sensor.problem_30",
+"state": "off"
+},
+{
+"attributes": {
+"friendly_name": "Binary Sensor 28"
+},
+"entity_id": "binary_sensor.binary_sensor_28",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "door",
+"friendly_name": "Door 2"
+},
+"entity_id": "binary_sensor.door_2",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "battery",
+"friendly_name": "Battery 11"
+},
+"entity_id": "binary_sensor.battery_11",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "battery",
+"friendly_name": "Battery 12"
+},
+"entity_id": "binary_sensor.battery_12",
+"state": "off"
+},
+{
+"attributes": {
+"friendly_name": "Binary Sensor 29",
+"icon": "mdi:account-child"
+},
+"entity_id": "binary_sensor.binary_sensor_29",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "running",
+"friendly_name": "Running 23",
+"icon": "mdi:heat-wave"
+},
+"entity_id": "binary_sensor.running_23",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "door",
+"friendly_name": "Door 3",
+"icon": "mdi:car"
+},
+"entity_id": "binary_sensor.door_3",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "battery_charging",
+"friendly_name": "Battery Charging 1"
+},
+"entity_id": "binary_sensor.battery_charging_1",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "running",
+"friendly_name": "Running 24",
+"icon": "mdi:air-conditioner"
+},
+"entity_id": "binary_sensor.running_24",
+"state": "off"
+},
+{
+"attributes": {
+"friendly_name": "Binary Sensor 30",
+"icon": "mdi:air-conditioner"
+},
+"entity_id": "binary_sensor.binary_sensor_30",
+"state": "on"
+},
+{
+"attributes": {
+"friendly_name": "Binary Sensor 31",
+"icon": "mdi:key-check"
+},
+"entity_id": "binary_sensor.binary_sensor_31",
+"state": "on"
+},
+{
+"attributes": {
+"friendly_name": "Binary Sensor 32",
+"icon": "mdi:car-defrost-front"
+},
+"entity_id": "binary_sensor.binary_sensor_32",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "door",
+"friendly_name": "Door 4"
+},
+"entity_id": "binary_sensor.door_4",
+"state": "on"
+},
+{
+"attributes": {
+"device_class": "door",
+"friendly_name": "Door 5"
+},
+"entity_id": "binary_sensor.door_5",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "lock",
+"friendly_name": "Lock 1"
+},
+"entity_id": "binary_sensor.lock_1",
+"state": "off"
+},
+{
+"attributes": {
+"friendly_name": "Binary Sensor 33",
+"icon": "mdi:car-side"
+},
+"entity_id": "binary_sensor.binary_sensor_33",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "connectivity",
+"friendly_name": "Connectivity 9",
+"icon": "mdi:lan-connect"
+},
+"entity_id": "binary_sensor.connectivity_9",
+"state": "on"
+},
+{
+"attributes": {
+"device_class": "door",
+"friendly_name": "Door 6"
+},
+"entity_id": "binary_sensor.door_6",
+"state": "on"
+},
+{
+"attributes": {
+"device_class": "plug",
+"friendly_name": "Plug 1"
+},
+"entity_id": "binary_sensor.plug_1",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "door",
+"friendly_name": "Door 7"
+},
+"entity_id": "binary_sensor.door_7",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "door",
+"friendly_name": "Door 8"
+},
+"entity_id": "binary_sensor.door_8",
+"state": "on"
+},
+{
+"attributes": {
+"friendly_name": "Binary Sensor 34",
+"icon": "mdi:cctv"
+},
+"entity_id": "binary_sensor.binary_sensor_34",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "lock",
+"friendly_name": "Lock 2",
+"icon": "mdi:lock-clock"
+},
+"entity_id": "binary_sensor.lock_2",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "door",
+"friendly_name": "Door 9",
+"icon": "mdi:car-back"
+},
+"entity_id": "binary_sensor.door_9",
+"state": "off"
+},
+{
+"attributes": {
+"friendly_name": "Binary Sensor 35",
+"icon": "mdi:power-plug"
+},
+"entity_id": "binary_sensor.binary_sensor_35",
+"state": "on"
+},
+{
+"attributes": {
+"device_class": "window",
+"friendly_name": "Window 8"
+},
+"entity_id": "binary_sensor.window_8",
+"state": "on"
+},
+{
+"attributes": {
+"friendly_name": "Binary Sensor 36",
+"icon": "mdi:cctv"
+},
+"entity_id": "binary_sensor.binary_sensor_36",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "running",
+"friendly_name": "Running 25"
+},
+"entity_id": "binary_sensor.running_25",
+"state": "off"
+},
+{
+"attributes": {
+"friendly_name": "Binary Sensor 37",
+"icon": "mdi:shield-check"
+},
+"entity_id": "binary_sensor.binary_sensor_37",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "connectivity",
+"friendly_name": "Connectivity 10"
+},
+"entity_id": "binary_sensor.connectivity_10",
+"state": "on"
+},
+{
+"attributes": {
+"device_class": "restart",
+"friendly_name": "Restart 1"
+},
+"entity_id": "button.restart_1",
+"state": "unknown"
+},
+{
+"attributes": {
+"friendly_name": "Button 1",
+"icon": "mdi:play-circle-outline"
+},
+"entity_id": "button.button_1",
+"state": "unknown"
+},
+{
+"attributes": {
+"friendly_name": "Button 2",
+"icon": "mdi:play-circle-outline"
+},
+"entity_id": "button.button_2",
+"state": "unknown"
+},
+{
+"attributes": {
+"friendly_name": "Button 3",
+"icon": "mdi:play-circle-outline"
+},
+"entity_id": "button.button_3",
+"state": "unknown"
+},
+{
+"attributes": {
+"friendly_name": "Button 4",
+"icon": "mdi:play-circle-outline"
+},
+"entity_id": "button.button_4",
+"state": "unknown"
+},
+{
+"attributes": {
+"friendly_name": "Button 5",
+"icon": "mdi:play-circle-outline"
+},
+"entity_id": "button.button_5",
+"state": "unknown"
+},
+{
+"attributes": {
+"friendly_name": "Button 6",
+"icon": "mdi:play-circle-outline"
+},
+"entity_id": "button.button_6",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "restart",
+"friendly_name": "Restart 2",
+"icon": "mdi:restart-alert"
+},
+"entity_id": "button.restart_2",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "identify",
+"friendly_name": "Identify 1"
+},
+"entity_id": "button.identify_1",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "identify",
+"friendly_name": "Identify 2"
+},
+"entity_id": "button.identify_2",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "identify",
+"friendly_name": "Identify 3"
+},
+"entity_id": "button.identify_3",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "identify",
+"friendly_name": "Identify 4"
+},
+"entity_id": "button.identify_4",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "identify",
+"friendly_name": "Identify 5"
+},
+"entity_id": "button.identify_5",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "identify",
+"friendly_name": "Identify 6"
+},
+"entity_id": "button.identify_6",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "identify",
+"friendly_name": "Identify 7"
+},
+"entity_id": "button.identify_7",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "identify",
+"friendly_name": "Identify 8"
+},
+"entity_id": "button.identify_8",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "identify",
+"friendly_name": "Identify 9"
+},
+"entity_id": "button.identify_9",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "identify",
+"friendly_name": "Identify 10"
+},
+"entity_id": "button.identify_10",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "identify",
+"friendly_name": "Identify 11"
+},
+"entity_id": "button.identify_11",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "identify",
+"friendly_name": "Identify 12"
+},
+"entity_id": "button.identify_12",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "identify",
+"friendly_name": "Identify 13"
+},
+"entity_id": "button.identify_13",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "identify",
+"friendly_name": "Identify 14"
+},
+"entity_id": "button.identify_14",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "identify",
+"friendly_name": "Identify 15"
+},
+"entity_id": "button.identify_15",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "identify",
+"friendly_name": "Identify 16"
+},
+"entity_id": "button.identify_16",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "update",
+"friendly_name": "Update 1"
+},
+"entity_id": "button.update_1",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "update",
+"friendly_name": "Update 2"
+},
+"entity_id": "button.update_2",
+"state": "unavailable"
+},
+{
+"attributes": {
+"device_class": "identify",
+"friendly_name": "Identify 17"
+},
+"entity_id": "button.identify_17",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "restart",
+"friendly_name": "Restart 3",
+"icon": "mdi:restart-alert"
+},
+"entity_id": "button.restart_3",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "restart",
+"friendly_name": "Restart 4"
+},
+"entity_id": "button.restart_4",
+"state": "unknown"
+},
+{
+"attributes": {
+"friendly_name": "Button 7"
+},
+"entity_id": "button.button_7",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "restart",
+"friendly_name": "Restart 5"
+},
+"entity_id": "button.restart_5",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "restart",
+"friendly_name": "Restart 6"
+},
+"entity_id": "button.restart_6",
+"state": "unavailable"
+},
+{
+"attributes": {
+"device_class": "restart",
+"friendly_name": "Restart 7"
+},
+"entity_id": "button.restart_7",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "restart",
+"friendly_name": "Restart 8"
+},
+"entity_id": "button.restart_8",
+"state": "unavailable"
+},
+{
+"attributes": {
+"device_class": "restart",
+"friendly_name": "Restart 9"
+},
+"entity_id": "button.restart_9",
+"state": "unavailable"
+},
+{
+"attributes": {
+"device_class": "restart",
+"friendly_name": "Restart 10"
+},
+"entity_id": "button.restart_10",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "restart",
+"friendly_name": "Restart 11"
+},
+"entity_id": "button.restart_11",
+"state": "unavailable"
+},
+{
+"attributes": {
+"device_class": "restart",
+"friendly_name": "Restart 12"
+},
+"entity_id": "button.restart_12",
+"state": "unavailable"
+},
+{
+"attributes": {
+"device_class": "restart",
+"friendly_name": "Restart 13"
+},
+"entity_id": "button.restart_13",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "restart",
+"friendly_name": "Restart 14"
+},
+"entity_id": "button.restart_14",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "restart",
+"friendly_name": "Restart 15"
+},
+"entity_id": "button.restart_15",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "restart",
+"friendly_name": "Restart 16"
+},
+"entity_id": "button.restart_16",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "restart",
+"friendly_name": "Restart 17"
+},
+"entity_id": "button.restart_17",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "identify",
+"friendly_name": "Identify 18"
+},
+"entity_id": "button.identify_18",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "identify",
+"friendly_name": "Identify 19"
+},
+"entity_id": "button.identify_19",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "identify",
+"friendly_name": "Identify 20"
+},
+"entity_id": "button.identify_20",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "restart",
+"friendly_name": "Restart 18"
+},
+"entity_id": "button.restart_18",
+"state": "unknown"
+},
+{
+"attributes": {
+"friendly_name": "Button 8",
+"icon": "mdi:refresh"
+},
+"entity_id": "button.button_8",
+"state": "unknown"
+},
+{
+"attributes": {
+"friendly_name": "Button 9",
+"icon": "mdi:cctv"
+},
+"entity_id": "button.button_9",
+"state": "unknown"
+},
+{
+"attributes": {
+"friendly_name": "Button 10",
+"icon": "mdi:power"
+},
+"entity_id": "button.button_10",
+"state": "unknown"
+},
+{
+"attributes": {
+"current_temperature": 22.5,
+"friendly_name": "Climate 1",
+"hvac_modes": [
+"off",
+"heat"
+],
+"supported_features": 385,
+"temperature": 21.0
+},
+"entity_id": "climate.climate_1",
+"state": "off"
+},
+{
+"attributes": {
+"current_temperature": 22.5,
+"friendly_name": "Climate 2",
+"hvac_modes": [
+"off",
+"heat"
+],
+"supported_features": 385,
+"temperature": 21.0
+},
+"entity_id": "climate.climate_2",
+"state": "heat"
+},
+{
+"attributes": {
+"current_temperature": 18.0,
+"friendly_name": "Climate 3",
+"hvac_modes": [
+"off",
+"heat"
+],
+"supported_features": 385,
+"temperature": 18.0
+},
+"entity_id": "climate.climate_3",
+"state": "off"
+},
+{
+"attributes": {
+"current_temperature": 23.0,
+"friendly_name": "Climate 4",
+"hvac_modes": [
+"off",
+"heat"
+],
+"supported_features": 385,
+"temperature": 22.5
+},
+"entity_id": "climate.climate_4",
+"state": "heat"
+},
+{
+"attributes": {
+"current_temperature": 21.5,
+"friendly_name": "Climate 5",
+"hvac_modes": [
+"off",
+"heat"
+],
+"supported_features": 385,
+"temperature": 20.0
+},
+"entity_id": "climate.climate_5",
+"state": "heat"
+},
+{
+"attributes": {
+"current_temperature": 18.5,
+"friendly_name": "Climate 6",
+"hvac_modes": [
+"off",
+"heat"
+],
+"supported_features": 385,
+"temperature": 18.0
+},
+"entity_id": "climate.climate_6",
+"state": "heat"
+},
+{
+"attributes": {
+"current_temperature": 21.5,
+"friendly_name": "Climate 7",
+"hvac_modes": [
+"off",
+"heat"
+],
+"supported_features": 385,
+"temperature": 21.0
+},
+"entity_id": "climate.climate_7",
+"state": "heat"
+},
+{
+"attributes": {
+"friendly_name": "Counter 1",
+"icon": "mdi:washing-machine",
+"step": 1
+},
+"entity_id": "counter.counter_1",
+"state": "29"
+},
+{
+"attributes": {
+"friendly_name": "Counter 2",
+"icon": "mdi:washing-machine",
+"step": 1
+},
+"entity_id": "counter.counter_2",
+"state": "31"
+},
+{
+"attributes": {
+"friendly_name": "Event 1"
+},
+"entity_id": "event.event_1",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "button",
+"friendly_name": "Button 1"
+},
+"entity_id": "event.button_1",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "button",
+"friendly_name": "Button 2"
+},
+"entity_id": "event.button_2",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "button",
+"friendly_name": "Button 3"
+},
+"entity_id": "event.button_3",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "button",
+"friendly_name": "Button 4"
+},
+"entity_id": "event.button_4",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "button",
+"friendly_name": "Button 5"
+},
+"entity_id": "event.button_5",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "button",
+"friendly_name": "Button 6"
+},
+"entity_id": "event.button_6",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "button",
+"friendly_name": "Button 7"
+},
+"entity_id": "event.button_7",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "button",
+"friendly_name": "Button 8"
+},
+"entity_id": "event.button_8",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "button",
+"friendly_name": "Button 9"
+},
+"entity_id": "event.button_9",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "button",
+"friendly_name": "Button 10"
+},
+"entity_id": "event.button_10",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "button",
+"friendly_name": "Button 11"
+},
+"entity_id": "event.button_11",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "button",
+"friendly_name": "Button 12"
+},
+"entity_id": "event.button_12",
+"state": "unknown"
+},
+{
+"attributes": {
+"friendly_name": "Event 2"
+},
+"entity_id": "event.event_2",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "button",
+"friendly_name": "Button 13"
+},
+"entity_id": "event.button_13",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "button",
+"friendly_name": "Button 14"
+},
+"entity_id": "event.button_14",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "button",
+"friendly_name": "Button 15"
+},
+"entity_id": "event.button_15",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "button",
+"friendly_name": "Button 16"
+},
+"entity_id": "event.button_16",
+"state": "unknown"
+},
+{
+"attributes": {
+"friendly_name": "Event 3"
+},
+"entity_id": "event.event_3",
+"state": "unknown"
+},
+{
+"attributes": {
+"friendly_name": "Event 4"
+},
+"entity_id": "event.event_4",
+"state": "unknown"
+},
+{
+"attributes": {
+"friendly_name": "Input Boolean 1",
+"icon": "mdi:hand-back-right"
+},
+"entity_id": "input_boolean.input_boolean_1",
+"state": "off"
+},
+{
+"attributes": {
+"friendly_name": "Input Boolean 2",
+"icon": "mdi:robot"
+},
+"entity_id": "input_boolean.input_boolean_2",
+"state": "off"
+},
+{
+"attributes": {
+"friendly_name": "Input Boolean 3",
+"icon": "mdi:monitor-dashboard"
+},
+"entity_id": "input_boolean.input_boolean_3",
+"state": "on"
+},
+{
+"attributes": {
+"friendly_name": "Input Boolean 4",
+"icon": "mdi:weather-sunset-down"
+},
+"entity_id": "input_boolean.input_boolean_4",
+"state": "on"
+},
+{
+"attributes": {
+"friendly_name": "Input Boolean 5",
+"icon": "mdi:shower"
+},
+"entity_id": "input_boolean.input_boolean_5",
+"state": "off"
+},
+{
+"attributes": {
+"friendly_name": "Input Boolean 6"
+},
+"entity_id": "input_boolean.input_boolean_6",
+"state": "off"
+},
+{
+"attributes": {
+"friendly_name": "Input Boolean 7",
+"icon": "mdi:shield-home"
+},
+"entity_id": "input_boolean.input_boolean_7",
+"state": "on"
+},
+{
+"attributes": {
+"friendly_name": "Input Boolean 8",
+"icon": "mdi:account-tie"
+},
+"entity_id": "input_boolean.input_boolean_8",
+"state": "on"
+},
+{
+"attributes": {
+"friendly_name": "Input Boolean 9",
+"icon": "mdi:palette-outline"
+},
+"entity_id": "input_boolean.input_boolean_9",
+"state": "on"
+},
+{
+"attributes": {
+"friendly_name": "Input Boolean 10",
+"icon": "mdi:weather-sunny"
+},
+"entity_id": "input_boolean.input_boolean_10",
+"state": "off"
+},
+{
+"attributes": {
+"friendly_name": "Input Boolean 11",
+"icon": "mdi:wall"
+},
+"entity_id": "input_boolean.input_boolean_11",
+"state": "on"
+},
+{
+"attributes": {
+"friendly_name": "Input Boolean 12",
+"icon": "mdi:alarm"
+},
+"entity_id": "input_boolean.input_boolean_12",
+"state": "off"
+},
+{
+"attributes": {
+"friendly_name": "Input Boolean 13",
+"icon": "mdi:hand-back-right"
+},
+"entity_id": "input_boolean.input_boolean_13",
+"state": "off"
+},
+{
+"attributes": {
+"friendly_name": "Input Boolean 14",
+"icon": "mdi:hand-back-right"
+},
+"entity_id": "input_boolean.input_boolean_14",
+"state": "off"
+},
+{
+"attributes": {
+"friendly_name": "Input Boolean 15",
+"icon": "mdi:radiator-off"
+},
+"entity_id": "input_boolean.input_boolean_15",
+"state": "off"
+},
+{
+"attributes": {
+"friendly_name": "Input Boolean 16"
+},
+"entity_id": "input_boolean.input_boolean_16",
+"state": "off"
+},
+{
+"attributes": {
+"friendly_name": "Input Boolean 17"
+},
+"entity_id": "input_boolean.input_boolean_17",
+"state": "on"
+},
+{
+"attributes": {
+"friendly_name": "Input Boolean 18",
+"icon": "mdi:hand-back-right"
+},
+"entity_id": "input_boolean.input_boolean_18",
+"state": "off"
+},
+{
+"attributes": {
+"friendly_name": "Input Boolean 19",
+"icon": "mdi:calendar-check"
+},
+"entity_id": "input_boolean.input_boolean_19",
+"state": "on"
+},
+{
+"attributes": {
+"friendly_name": "Input Boolean 20",
+"icon": "mdi:key-chain"
+},
+"entity_id": "input_boolean.input_boolean_20",
+"state": "on"
+},
+{
+"attributes": {
+"friendly_name": "Input Boolean 21",
+"icon": "mdi:hand-back-right"
+},
+"entity_id": "input_boolean.input_boolean_21",
+"state": "off"
+},
+{
+"attributes": {
+"friendly_name": "Input Boolean 22",
+"icon": "mdi:hand-back-right"
+},
+"entity_id": "input_boolean.input_boolean_22",
+"state": "off"
+},
+{
+"attributes": {
+"friendly_name": "Input Boolean 23",
+"icon": "mdi:fan-off"
+},
+"entity_id": "input_boolean.input_boolean_23",
+"state": "off"
+},
+{
+"attributes": {
+"friendly_name": "Input Datetime 1",
+"icon": "mdi:weather-sunset-down"
+},
+"entity_id": "input_datetime.input_datetime_1",
+"state": "unknown"
+},
+{
+"attributes": {
+"friendly_name": "Input Datetime 2",
+"icon": "mdi:airplane-landing"
+},
+"entity_id": "input_datetime.input_datetime_2",
+"state": "unknown"
+},
+{
+"attributes": {
+"friendly_name": "Input Datetime 3",
+"icon": "mdi:airplane-takeoff"
+},
+"entity_id": "input_datetime.input_datetime_3",
+"state": "unknown"
+},
+{
+"attributes": {
+"friendly_name": "Input Datetime 4",
+"icon": "mdi:clock-check-outline"
+},
+"entity_id": "input_datetime.input_datetime_4",
+"state": "unknown"
+},
+{
+"attributes": {
+"friendly_name": "Input Datetime 5",
+"icon": "mdi:calendar"
+},
+"entity_id": "input_datetime.input_datetime_5",
+"state": "unknown"
+},
+{
+"attributes": {
+"friendly_name": "Input Datetime 6",
+"icon": "mdi:calendar"
+},
+"entity_id": "input_datetime.input_datetime_6",
+"state": "unknown"
+},
+{
+"attributes": {
+"friendly_name": "Input Datetime 7",
+"icon": "mdi:calendar"
+},
+"entity_id": "input_datetime.input_datetime_7",
+"state": "unknown"
+},
+{
+"attributes": {
+"friendly_name": "Input Datetime 8",
+"icon": "mdi:clock-check-outline"
+},
+"entity_id": "input_datetime.input_datetime_8",
+"state": "unknown"
+},
+{
+"attributes": {
+"friendly_name": "Input Datetime 9",
+"icon": "mdi:clock-check-outline"
+},
+"entity_id": "input_datetime.input_datetime_9",
+"state": "unknown"
+},
+{
+"attributes": {
+"friendly_name": "Input Datetime 10",
+"icon": "mdi:calendar-clock"
+},
+"entity_id": "input_datetime.input_datetime_10",
+"state": "unknown"
+},
+{
+"attributes": {
+"friendly_name": "Input Datetime 11",
+"icon": "mdi:calendar-clock"
+},
+"entity_id": "input_datetime.input_datetime_11",
+"state": "unknown"
+},
+{
+"attributes": {
+"friendly_name": "Input Datetime 12",
+"icon": "mdi:clock-outline"
+},
+"entity_id": "input_datetime.input_datetime_12",
+"state": "unknown"
+},
+{
+"attributes": {
+"friendly_name": "Input Datetime 13",
+"icon": "mdi:history"
+},
+"entity_id": "input_datetime.input_datetime_13",
+"state": "unknown"
+},
+{
+"attributes": {
+"friendly_name": "Input Datetime 14",
+"icon": "mdi:calendar-clock"
+},
+"entity_id": "input_datetime.input_datetime_14",
+"state": "unknown"
+},
+{
+"attributes": {
+"friendly_name": "Input Number 1",
+"icon": "mdi:brightness-7",
+"max": 100.0,
+"min": 40.0,
+"step": 5.0,
+"unit_of_measurement": "%"
+},
+"entity_id": "input_number.input_number_1",
+"state": "80.0"
+},
+{
+"attributes": {
+"friendly_name": "Input Number 2",
+"icon": "mdi:brightness-4",
+"max": 100.0,
+"min": 5.0,
+"step": 5.0,
+"unit_of_measurement": "%"
+},
+"entity_id": "input_number.input_number_2",
+"state": "80.0"
+},
+{
+"attributes": {
+"friendly_name": "Input Number 3",
+"icon": "mdi:brightness-6",
+"max": 20000.0,
+"min": 200.0,
+"step": 100.0,
+"unit_of_measurement": "lx"
+},
+"entity_id": "input_number.input_number_3",
+"state": "950.0"
+},
+{
+"attributes": {
+"friendly_name": "Input Number 4",
+"icon": "mdi:content-save-cog",
+"max": 100.0,
+"min": 0.0,
+"step": 1.0,
+"unit_of_measurement": "%"
+},
+"entity_id": "input_number.input_number_4",
+"state": "0.0"
+},
+{
+"attributes": {
+"friendly_name": "Input Number 5",
+"icon": "mdi:timer-sand",
+"max": 180.0,
+"min": 0.0,
+"step": 5.0,
+"unit_of_measurement": "min"
+},
+"entity_id": "input_number.input_number_5",
+"state": "45.0"
+},
+{
+"attributes": {
+"friendly_name": "Input Number 6",
+"icon": "mdi:brightness-6",
+"max": 5000.0,
+"min": 100.0,
+"step": 50.0,
+"unit_of_measurement": "lx"
+},
+"entity_id": "input_number.input_number_6",
+"state": "950.0"
+},
+{
+"attributes": {
+"friendly_name": "Input Number 7",
+"icon": "mdi:brightness-7",
+"max": 100.0,
+"min": 40.0,
+"step": 5.0,
+"unit_of_measurement": "%"
+},
+"entity_id": "input_number.input_number_7",
+"state": "80.0"
+},
+{
+"attributes": {
+"friendly_name": "Input Number 8",
+"icon": "mdi:brightness-4",
+"max": 60.0,
+"min": 5.0,
+"step": 5.0,
+"unit_of_measurement": "%"
+},
+"entity_id": "input_number.input_number_8",
+"state": "20.0"
+},
+{
+"attributes": {
+"friendly_name": "Input Number 9",
+"icon": "mdi:weather-sunny",
+"max": 100.0,
+"min": 10.0,
+"step": 5.0,
+"unit_of_measurement": "%"
+},
+"entity_id": "input_number.input_number_9",
+"state": "50.0"
+},
+{
+"attributes": {
+"friendly_name": "Input Number 10",
+"icon": "mdi:weather-cloudy",
+"max": 100.0,
+"min": 20.0,
+"step": 5.0,
+"unit_of_measurement": "%"
+},
+"entity_id": "input_number.input_number_10",
+"state": "100.0"
+},
+{
+"attributes": {
+"friendly_name": "Input Number 11",
+"icon": "mdi:thermometer-plus",
+"max": 3.0,
+"min": -3.0,
+"step": 0.1,
+"unit_of_measurement": "\u00b0C"
+},
+"entity_id": "input_number.input_number_11",
+"state": "1.5"
+},
+{
+"attributes": {
+"friendly_name": "Input Number 12",
+"icon": "mdi:thermometer-plus",
+"max": 3.0,
+"min": -3.0,
+"step": 0.1,
+"unit_of_measurement": "\u00b0C"
+},
+"entity_id": "input_number.input_number_12",
+"state": "1.5"
+},
+{
+"attributes": {
+"friendly_name": "Input Number 13",
+"icon": "mdi:thermometer-plus",
+"max": 3.0,
+"min": -3.0,
+"step": 0.1,
+"unit_of_measurement": "\u00b0C"
+},
+"entity_id": "input_number.input_number_13",
+"state": "1.5"
+},
+{
+"attributes": {
+"friendly_name": "Input Number 14",
+"icon": "mdi:thermometer-plus",
+"max": 3.0,
+"min": -3.0,
+"step": 0.1,
+"unit_of_measurement": "\u00b0C"
+},
+"entity_id": "input_number.input_number_14",
+"state": "1.5"
+},
+{
+"attributes": {
+"friendly_name": "Input Number 15",
+"icon": "mdi:thermometer-plus",
+"max": 3.0,
+"min": -3.0,
+"step": 0.1,
+"unit_of_measurement": "\u00b0C"
+},
+"entity_id": "input_number.input_number_15",
+"state": "1.5"
+},
+{
+"attributes": {
+"friendly_name": "Input Number 16",
+"icon": "mdi:thermometer-plus",
+"max": 3.0,
+"min": -3.0,
+"step": 0.1,
+"unit_of_measurement": "\u00b0C"
+},
+"entity_id": "input_number.input_number_16",
+"state": "1.5"
+},
+{
+"attributes": {
+"friendly_name": "Input Number 17",
+"icon": "mdi:thermometer-plus",
+"max": 5.0,
+"min": -3.0,
+"step": 0.1,
+"unit_of_measurement": "\u00b0C"
+},
+"entity_id": "input_number.input_number_17",
+"state": "1.5"
+},
+{
+"attributes": {
+"friendly_name": "Input Number 18",
+"icon": "mdi:home-thermometer",
+"max": 26.0,
+"min": 14.0,
+"step": 0.5,
+"unit_of_measurement": "\u00b0C"
+},
+"entity_id": "input_number.input_number_18",
+"state": "19.5"
+},
+{
+"attributes": {
+"friendly_name": "Input Number 19",
+"icon": "mdi:home-thermometer",
+"max": 26.0,
+"min": 14.0,
+"step": 0.5,
+"unit_of_measurement": "\u00b0C"
+},
+"entity_id": "input_number.input_number_19",
+"state": "16.5"
+},
+{
+"attributes": {
+"friendly_name": "Input Number 20",
+"icon": "mdi:home-thermometer",
+"max": 26.0,
+"min": 14.0,
+"step": 0.5,
+"unit_of_measurement": "\u00b0C"
+},
+"entity_id": "input_number.input_number_20",
+"state": "19.5"
+},
+{
+"attributes": {
+"friendly_name": "Input Number 21",
+"icon": "mdi:home-thermometer",
+"max": 26.0,
+"min": 14.0,
+"step": 0.5,
+"unit_of_measurement": "\u00b0C"
+},
+"entity_id": "input_number.input_number_21",
+"state": "18.5"
+},
+{
+"attributes": {
+"friendly_name": "Input Number 22",
+"icon": "mdi:home-thermometer",
+"max": 26.0,
+"min": 14.0,
+"step": 0.5,
+"unit_of_measurement": "\u00b0C"
+},
+"entity_id": "input_number.input_number_22",
+"state": "19.5"
+},
+{
+"attributes": {
+"friendly_name": "Input Number 23",
+"icon": "mdi:home-thermometer",
+"max": 26.0,
+"min": 14.0,
+"step": 0.5,
+"unit_of_measurement": "\u00b0C"
+},
+"entity_id": "input_number.input_number_23",
+"state": "16.5"
+},
+{
+"attributes": {
+"friendly_name": "Input Number 24",
+"icon": "mdi:home-thermometer",
+"max": 26.0,
+"min": 14.0,
+"step": 0.5,
+"unit_of_measurement": "\u00b0C"
+},
+"entity_id": "input_number.input_number_24",
+"state": "21.0"
+},
+{
+"attributes": {
+"friendly_name": "Input Number 25",
+"icon": "mdi:home-thermometer",
+"max": 24.0,
+"min": 14.0,
+"step": 0.5,
+"unit_of_measurement": "\u00b0C"
+},
+"entity_id": "input_number.input_number_25",
+"state": "14.0"
+},
+{
+"attributes": {
+"friendly_name": "Input Number 26",
+"icon": "mdi:map-marker-distance",
+"max": 2000.0,
+"min": 50.0,
+"step": 10.0,
+"unit_of_measurement": "km"
+},
+"entity_id": "input_number.input_number_26",
+"state": "300.0"
+},
+{
+"attributes": {
+"friendly_name": "Input Number 27",
+"icon": "mdi:cup-water",
+"max": 100.0,
+"min": 0.0,
+"step": 1.0,
+"unit_of_measurement": "%"
+},
+"entity_id": "input_number.input_number_27",
+"state": "100.0"
+},
+{
+"attributes": {
+"friendly_name": "Input Number 28",
+"icon": "mdi:cup-water",
+"max": 100.0,
+"min": 0.0,
+"step": 1.0,
+"unit_of_measurement": "%"
+},
+"entity_id": "input_number.input_number_28",
+"state": "0.0"
+},
+{
+"attributes": {
+"friendly_name": "Input Number 29",
+"icon": "mdi:cup-water",
+"max": 100.0,
+"min": 0.0,
+"step": 1.0,
+"unit_of_measurement": "%"
+},
+"entity_id": "input_number.input_number_29",
+"state": "100.0"
+},
+{
+"attributes": {
+"friendly_name": "Input Number 30",
+"icon": "mdi:cup-water",
+"max": 100.0,
+"min": 0.0,
+"step": 1.0,
+"unit_of_measurement": "%"
+},
+"entity_id": "input_number.input_number_30",
+"state": "32.0"
+},
+{
+"attributes": {
+"friendly_name": "Input Number 31",
+"icon": "mdi:timer-outline",
+"max": 600.0,
+"min": 0.0,
+"step": 0.5,
+"unit_of_measurement": "s"
+},
+"entity_id": "input_number.input_number_31",
+"state": "9.5"
+},
+{
+"attributes": {
+"friendly_name": "Input Number 32",
+"icon": "mdi:car-battery",
+"max": 30.0,
+"min": 0.0,
+"step": 0.1,
+"unit_of_measurement": "V"
+},
+"entity_id": "input_number.input_number_32",
+"state": "22.4"
+},
+{
+"attributes": {
+"friendly_name": "Input Select 1",
+"icon": "mdi:theme-light-dark"
+},
+"entity_id": "input_select.input_select_1",
+"state": "unknown"
+},
+{
+"attributes": {
+"friendly_name": "Input Select 2",
+"icon": "mdi:pulse"
+},
+"entity_id": "input_select.input_select_2",
+"state": "unknown"
+},
+{
+"attributes": {
+"friendly_name": "Input Select 3",
+"icon": "mdi:radiator"
+},
+"entity_id": "input_select.input_select_3",
+"state": "unknown"
+},
+{
+"attributes": {
+"friendly_name": "Input Select 4",
+"icon": "mdi:calendar-week"
+},
+"entity_id": "input_select.input_select_4",
+"state": "unknown"
+},
+{
+"attributes": {
+"friendly_name": "Input Text 1",
+"icon": "mdi:heart-pulse",
+"max": 255,
+"min": 0
+},
+"entity_id": "input_text.input_text_1",
+"state": "unknown"
+},
+{
+"attributes": {
+"friendly_name": "Input Text 2",
+"max": 60,
+"min": 0
+},
+"entity_id": "input_text.input_text_2",
+"state": "unknown"
+},
+{
+"attributes": {
+"friendly_name": "Input Text 3",
+"icon": "mdi:beach",
+"max": 100,
+"min": 0
+},
+"entity_id": "input_text.input_text_3",
+"state": "unknown"
+},
+{
+"attributes": {
+"friendly_name": "Input Text 4",
+"icon": "mdi:map-marker-question",
+"max": 40,
+"min": 0
+},
+"entity_id": "input_text.input_text_4",
+"state": "unknown"
+},
+{
+"attributes": {
+"friendly_name": "Input Text 5",
+"icon": "mdi:delete",
+"max": 40,
+"min": 0
+},
+"entity_id": "input_text.input_text_5",
+"state": "unknown"
+},
+{
+"attributes": {
+"friendly_name": "Input Text 6",
+"icon": "mdi:delete",
+"max": 40,
+"min": 0
+},
+"entity_id": "input_text.input_text_6",
+"state": "unknown"
+},
+{
+"attributes": {
+"friendly_name": "Input Text 7",
+"icon": "mdi:delete",
+"max": 40,
+"min": 0
+},
+"entity_id": "input_text.input_text_7",
+"state": "unknown"
+},
+{
+"attributes": {
+"brightness": 128,
+"friendly_name": "Light 1",
+"supported_features": 0
+},
+"entity_id": "light.light_1",
+"state": "on"
+},
+{
+"attributes": {
+"friendly_name": "Light 2",
+"supported_features": 0
+},
+"entity_id": "light.light_2",
+"state": "off"
+},
+{
+"attributes": {
+"friendly_name": "Light 3",
+"supported_features": 44
+},
+"entity_id": "light.light_3",
+"state": "off"
+},
+{
+"attributes": {
+"friendly_name": "Light 4",
+"supported_features": 40
+},
+"entity_id": "light.light_4",
+"state": "off"
+},
+{
+"attributes": {
+"friendly_name": "Light 5",
+"supported_features": 0
+},
+"entity_id": "light.light_5",
+"state": "on"
+},
+{
+"attributes": {
+"brightness": 204,
+"friendly_name": "Light 6",
+"supported_features": 40
+},
+"entity_id": "light.light_6",
+"state": "on"
+},
+{
+"attributes": {
+"brightness": 204,
+"friendly_name": "Light 7",
+"supported_features": 40
+},
+"entity_id": "light.light_7",
+"state": "on"
+},
+{
+"attributes": {
+"brightness": 204,
+"friendly_name": "Light 8",
+"supported_features": 40
+},
+"entity_id": "light.light_8",
+"state": "on"
+},
+{
+"attributes": {
+"brightness": 138,
+"friendly_name": "Light 9",
+"supported_features": 40
+},
+"entity_id": "light.light_9",
+"state": "on"
+},
+{
+"attributes": {
+"brightness": 138,
+"friendly_name": "Light 10",
+"supported_features": 44
+},
+"entity_id": "light.light_10",
+"state": "on"
+},
+{
+"attributes": {
+"friendly_name": "Light 11",
+"supported_features": 40
+},
+"entity_id": "light.light_11",
+"state": "off"
+},
+{
+"attributes": {
+"brightness": 128,
+"friendly_name": "Light 12",
+"supported_features": 40
+},
+"entity_id": "light.light_12",
+"state": "on"
+},
+{
+"attributes": {
+"brightness": 128,
+"friendly_name": "Light 13",
+"supported_features": 44
+},
+"entity_id": "light.light_13",
+"state": "on"
+},
+{
+"attributes": {
+"brightness": 128,
+"friendly_name": "Light 14",
+"supported_features": 44
+},
+"entity_id": "light.light_14",
+"state": "on"
+},
+{
+"attributes": {
+"brightness": 128,
+"friendly_name": "Light 15",
+"supported_features": 40
+},
+"entity_id": "light.light_15",
+"state": "on"
+},
+{
+"attributes": {
+"brightness": 128,
+"friendly_name": "Light 16",
+"supported_features": 40
+},
+"entity_id": "light.light_16",
+"state": "on"
+},
+{
+"attributes": {
+"brightness": 204,
+"friendly_name": "Light 17",
+"supported_features": 40
+},
+"entity_id": "light.light_17",
+"state": "on"
+},
+{
+"attributes": {
+"brightness": 204,
+"friendly_name": "Light 18",
+"supported_features": 40
+},
+"entity_id": "light.light_18",
+"state": "on"
+},
+{
+"attributes": {
+"brightness": 176,
+"friendly_name": "Light 19",
+"supported_features": 44
+},
+"entity_id": "light.light_19",
+"state": "on"
+},
+{
+"attributes": {
+"friendly_name": "Light 20",
+"supported_features": 40
+},
+"entity_id": "light.light_20",
+"state": "on"
+},
+{
+"attributes": {
+"friendly_name": "Light 21",
+"supported_features": 0
+},
+"entity_id": "light.light_21",
+"state": "on"
+},
+{
+"attributes": {
+"friendly_name": "Light 22",
+"supported_features": 0
+},
+"entity_id": "light.light_22",
+"state": "on"
+},
+{
+"attributes": {
+"brightness": 176,
+"friendly_name": "Light 23",
+"supported_features": 40
+},
+"entity_id": "light.light_23",
+"state": "on"
+},
+{
+"attributes": {
+"brightness": 13,
+"friendly_name": "Light 24",
+"supported_features": 40
+},
+"entity_id": "light.light_24",
+"state": "on"
+},
+{
+"attributes": {
+"brightness": 13,
+"friendly_name": "Light 25",
+"supported_features": 40
+},
+"entity_id": "light.light_25",
+"state": "on"
+},
+{
+"attributes": {
+"brightness": 13,
+"friendly_name": "Light 26",
+"supported_features": 44
+},
+"entity_id": "light.light_26",
+"state": "on"
+},
+{
+"attributes": {
+"friendly_name": "Light 27",
+"supported_features": 0
+},
+"entity_id": "light.light_27",
+"state": "on"
+},
+{
+"attributes": {
+"friendly_name": "Light 28",
+"supported_features": 0
+},
+"entity_id": "light.light_28",
+"state": "on"
+},
+{
+"attributes": {
+"friendly_name": "Light 29",
+"supported_features": 0
+},
+"entity_id": "light.light_29",
+"state": "on"
+},
+{
+"attributes": {
+"brightness": 204,
+"friendly_name": "Light 30",
+"supported_features": 44
+},
+"entity_id": "light.light_30",
+"state": "on"
+},
+{
+"attributes": {
+"friendly_name": "Light 31",
+"supported_features": 0
+},
+"entity_id": "light.light_31",
+"state": "on"
+},
+{
+"attributes": {
+"brightness": 204,
+"friendly_name": "Light 32",
+"supported_features": 40
+},
+"entity_id": "light.light_32",
+"state": "on"
+},
+{
+"attributes": {
+"friendly_name": "Media Player 1",
+"supported_features": 152461
+},
+"entity_id": "media_player.media_player_1",
+"state": "off"
+},
+{
+"attributes": {
+"friendly_name": "Media Player 2",
+"supported_features": 318399,
+"volume_level": 0.3
+},
+"entity_id": "media_player.media_player_2",
+"state": "idle"
+},
+{
+"attributes": {
+"friendly_name": "Media Player 3",
+"supported_features": 450487
+},
+"entity_id": "media_player.media_player_3",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "speaker",
+"friendly_name": "Speaker 1",
+"supported_features": 152461
+},
+"entity_id": "media_player.speaker_1",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "receiver",
+"friendly_name": "Receiver 1",
+"supported_features": 134016
+},
+"entity_id": "media_player.receiver_1",
+"state": "off"
+},
+{
+"attributes": {
+"friendly_name": "Media Player 4",
+"supported_features": 217663,
+"volume_level": 0.56
+},
+"entity_id": "media_player.media_player_4",
+"state": "unknown"
+},
+{
+"attributes": {
+"friendly_name": "Media Player 5",
+"supported_features": 448439,
+"volume_level": 0.272
+},
+"entity_id": "media_player.media_player_5",
+"state": "idle"
+},
+{
+"attributes": {
+"friendly_name": "Media Player 6",
+"supported_features": 448439,
+"volume_level": 0.153
+},
+"entity_id": "media_player.media_player_6",
+"state": "idle"
+},
+{
+"attributes": {
+"friendly_name": "Media Player 7",
+"supported_features": 318399
+},
+"entity_id": "media_player.media_player_7",
+"state": "idle"
+},
+{
+"attributes": {
+"friendly_name": "Media Player 8",
+"supported_features": 318399
+},
+"entity_id": "media_player.media_player_8",
+"state": "idle"
+},
+{
+"attributes": {
+"friendly_name": "Media Player 9",
+"supported_features": 318399
+},
+"entity_id": "media_player.media_player_9",
+"state": "idle"
+},
+{
+"attributes": {
+"friendly_name": "Media Player 10",
+"supported_features": 131968
+},
+"entity_id": "media_player.media_player_10",
+"state": "unavailable"
+},
+{
+"attributes": {
+"friendly_name": "Media Player 11",
+"supported_features": 318399,
+"volume_level": 0.5
+},
+"entity_id": "media_player.media_player_11",
+"state": "idle"
+},
+{
+"attributes": {
+"friendly_name": "Number 1",
+"max": 15,
+"min": -15,
+"step": 1
+},
+"entity_id": "number.number_1",
+"state": "3"
+},
+{
+"attributes": {
+"device_class": "temperature_delta",
+"friendly_name": "Temperature Delta 1",
+"max": 2.5,
+"min": -2.5,
+"step": 0.1,
+"unit_of_measurement": "\u00b0C"
+},
+"entity_id": "number.temperature_delta_1",
+"state": "0.0"
+},
+{
+"attributes": {
+"device_class": "temperature_delta",
+"friendly_name": "Temperature Delta 2",
+"max": 2.5,
+"min": -2.5,
+"step": 0.1,
+"unit_of_measurement": "\u00b0C"
+},
+"entity_id": "number.temperature_delta_2",
+"state": "0.0"
+},
+{
+"attributes": {
+"device_class": "temperature_delta",
+"friendly_name": "Temperature Delta 3",
+"max": 2.5,
+"min": -2.5,
+"step": 0.1,
+"unit_of_measurement": "\u00b0C"
+},
+"entity_id": "number.temperature_delta_3",
+"state": "0.0"
+},
+{
+"attributes": {
+"device_class": "temperature_delta",
+"friendly_name": "Temperature Delta 4",
+"max": 2.5,
+"min": -2.5,
+"step": 0.1,
+"unit_of_measurement": "\u00b0C"
+},
+"entity_id": "number.temperature_delta_4",
+"state": "0.0"
+},
+{
+"attributes": {
+"device_class": "temperature_delta",
+"friendly_name": "Temperature Delta 5",
+"max": 2.5,
+"min": -2.5,
+"step": 0.1,
+"unit_of_measurement": "\u00b0C"
+},
+"entity_id": "number.temperature_delta_5",
+"state": "0.0"
+},
+{
+"attributes": {
+"device_class": "temperature_delta",
+"friendly_name": "Temperature Delta 6",
+"max": 2.5,
+"min": -2.5,
+"step": 0.1,
+"unit_of_measurement": "\u00b0C"
+},
+"entity_id": "number.temperature_delta_6",
+"state": "0.0"
+},
+{
+"attributes": {
+"device_class": "temperature_delta",
+"friendly_name": "Temperature Delta 7",
+"max": 2.5,
+"min": -2.5,
+"step": 0.1,
+"unit_of_measurement": "\u00b0C"
+},
+"entity_id": "number.temperature_delta_7",
+"state": "0.0"
+},
+{
+"attributes": {
+"friendly_name": "Number 2",
+"max": 9000.0,
+"min": -450.0,
+"step": 1.0
+},
+"entity_id": "number.number_2",
+"state": "0.0"
+},
+{
+"attributes": {
+"friendly_name": "Number 3",
+"icon": "mdi:alarm-bell",
+"max": 100,
+"min": 0,
+"step": 1,
+"unit_of_measurement": "%"
+},
+"entity_id": "number.number_3",
+"state": "0"
+},
+{
+"attributes": {
+"friendly_name": "Number 4",
+"icon": "mdi:alarm-bell",
+"max": 100,
+"min": 0,
+"step": 1,
+"unit_of_measurement": "%"
+},
+"entity_id": "number.number_4",
+"state": "33"
+},
+{
+"attributes": {
+"friendly_name": "Number 5",
+"icon": "mdi:alarm-bell",
+"max": 100,
+"min": 0,
+"step": 1,
+"unit_of_measurement": "%"
+},
+"entity_id": "number.number_5",
+"state": "0"
+},
+{
+"attributes": {
+"friendly_name": "Number 6",
+"max": 100,
+"min": 1,
+"step": 1,
+"unit_of_measurement": "%"
+},
+"entity_id": "number.number_6",
+"state": "unavailable"
+},
+{
+"attributes": {
+"friendly_name": "Number 7",
+"icon": "mdi:alarm-bell",
+"max": 100,
+"min": 0,
+"step": 1,
+"unit_of_measurement": "%"
+},
+"entity_id": "number.number_7",
+"state": "60"
+},
+{
+"attributes": {
+"friendly_name": "Remote 1",
+"supported_features": 0
+},
+"entity_id": "remote.remote_1",
+"state": "on"
+},
+{
+"attributes": {
+"friendly_name": "Remote 2",
+"supported_features": 0
+},
+"entity_id": "remote.remote_2",
+"state": "on"
+},
+{
+"attributes": {
+"friendly_name": "Remote 3",
+"supported_features": 0
+},
+"entity_id": "remote.remote_3",
+"state": "on"
+},
+{
+"attributes": {
+"brightness": 255,
+"friendly_name": "Scene 1"
+},
+"entity_id": "scene.scene_1",
+"state": "unknown"
+},
+{
+"attributes": {
+"brightness": 144,
+"friendly_name": "Scene 2"
+},
+"entity_id": "scene.scene_2",
+"state": "unknown"
+},
+{
+"attributes": {
+"brightness": 207,
+"friendly_name": "Scene 3"
+},
+"entity_id": "scene.scene_3",
+"state": "unknown"
+},
+{
+"attributes": {
+"brightness": 77,
+"friendly_name": "Scene 4"
+},
+"entity_id": "scene.scene_4",
+"state": "unknown"
+},
+{
+"attributes": {
+"brightness": 255,
+"friendly_name": "Scene 5"
+},
+"entity_id": "scene.scene_5",
+"state": "unknown"
+},
+{
+"attributes": {
+"brightness": 255,
+"friendly_name": "Scene 6"
+},
+"entity_id": "scene.scene_6",
+"state": "unknown"
+},
+{
+"attributes": {
+"brightness": 255,
+"friendly_name": "Scene 7"
+},
+"entity_id": "scene.scene_7",
+"state": "unknown"
+},
+{
+"attributes": {
+"brightness": 0,
+"friendly_name": "Scene 8"
+},
+"entity_id": "scene.scene_8",
+"state": "unknown"
+},
+{
+"attributes": {
+"brightness": 78,
+"friendly_name": "Scene 9"
+},
+"entity_id": "scene.scene_9",
+"state": "unknown"
+},
+{
+"attributes": {
+"brightness": 206,
+"friendly_name": "Scene 10"
+},
+"entity_id": "scene.scene_10",
+"state": "unknown"
+},
+{
+"attributes": {
+"brightness": 111,
+"friendly_name": "Scene 11"
+},
+"entity_id": "scene.scene_11",
+"state": "unknown"
+},
+{
+"attributes": {
+"friendly_name": "Scene 12"
+},
+"entity_id": "scene.scene_12",
+"state": "unknown"
+},
+{
+"attributes": {
+"friendly_name": "Scene 13"
+},
+"entity_id": "scene.scene_13",
+"state": "unknown"
+},
+{
+"attributes": {
+"friendly_name": "Scene 14"
+},
+"entity_id": "scene.scene_14",
+"state": "unknown"
+},
+{
+"attributes": {
+"brightness": 255,
+"friendly_name": "Scene 15"
+},
+"entity_id": "scene.scene_15",
+"state": "unknown"
+},
+{
+"attributes": {
+"brightness": 144,
+"friendly_name": "Scene 16"
+},
+"entity_id": "scene.scene_16",
+"state": "unknown"
+},
+{
+"attributes": {
+"brightness": 207,
+"friendly_name": "Scene 17"
+},
+"entity_id": "scene.scene_17",
+"state": "unknown"
+},
+{
+"attributes": {
+"brightness": 77,
+"friendly_name": "Scene 18"
+},
+"entity_id": "scene.scene_18",
+"state": "unknown"
+},
+{
+"attributes": {
+"brightness": 255,
+"friendly_name": "Scene 19"
+},
+"entity_id": "scene.scene_19",
+"state": "unknown"
+},
+{
+"attributes": {
+"brightness": 255,
+"friendly_name": "Scene 20"
+},
+"entity_id": "scene.scene_20",
+"state": "unknown"
+},
+{
+"attributes": {
+"brightness": 127,
+"friendly_name": "Scene 21"
+},
+"entity_id": "scene.scene_21",
+"state": "unknown"
+},
+{
+"attributes": {
+"brightness": 255,
+"friendly_name": "Scene 22"
+},
+"entity_id": "scene.scene_22",
+"state": "unknown"
+},
+{
+"attributes": {
+"brightness": 0,
+"friendly_name": "Scene 23"
+},
+"entity_id": "scene.scene_23",
+"state": "unknown"
+},
+{
+"attributes": {
+"brightness": 78,
+"friendly_name": "Scene 24"
+},
+"entity_id": "scene.scene_24",
+"state": "unknown"
+},
+{
+"attributes": {
+"brightness": 206,
+"friendly_name": "Scene 25"
+},
+"entity_id": "scene.scene_25",
+"state": "unknown"
+},
+{
+"attributes": {
+"brightness": 111,
+"friendly_name": "Scene 26"
+},
+"entity_id": "scene.scene_26",
+"state": "unknown"
+},
+{
+"attributes": {
+"brightness": 77,
+"friendly_name": "Scene 27"
+},
+"entity_id": "scene.scene_27",
+"state": "unknown"
+},
+{
+"attributes": {
+"brightness": 255,
+"friendly_name": "Scene 28"
+},
+"entity_id": "scene.scene_28",
+"state": "unknown"
+},
+{
+"attributes": {
+"brightness": 255,
+"friendly_name": "Scene 29"
+},
+"entity_id": "scene.scene_29",
+"state": "unknown"
+},
+{
+"attributes": {
+"brightness": 0,
+"friendly_name": "Scene 30"
+},
+"entity_id": "scene.scene_30",
+"state": "unknown"
+},
+{
+"attributes": {
+"brightness": 222,
+"friendly_name": "Scene 31"
+},
+"entity_id": "scene.scene_31",
+"state": "unknown"
+},
+{
+"attributes": {
+"brightness": 255,
+"friendly_name": "Scene 32"
+},
+"entity_id": "scene.scene_32",
+"state": "unknown"
+},
+{
+"attributes": {
+"brightness": 255,
+"friendly_name": "Scene 33"
+},
+"entity_id": "scene.scene_33",
+"state": "unknown"
+},
+{
+"attributes": {
+"brightness": 76,
+"friendly_name": "Scene 34"
+},
+"entity_id": "scene.scene_34",
+"state": "unknown"
+},
+{
+"attributes": {
+"brightness": 132,
+"friendly_name": "Scene 35"
+},
+"entity_id": "scene.scene_35",
+"state": "unknown"
+},
+{
+"attributes": {
+"brightness": 255,
+"friendly_name": "Scene 36"
+},
+"entity_id": "scene.scene_36",
+"state": "unknown"
+},
+{
+"attributes": {
+"brightness": 222,
+"friendly_name": "Scene 37"
+},
+"entity_id": "scene.scene_37",
+"state": "unknown"
+},
+{
+"attributes": {
+"brightness": 207,
+"friendly_name": "Scene 38"
+},
+"entity_id": "scene.scene_38",
+"state": "unknown"
+},
+{
+"attributes": {
+"brightness": 64,
+"friendly_name": "Scene 39"
+},
+"entity_id": "scene.scene_39",
+"state": "unknown"
+},
+{
+"attributes": {
+"brightness": 77,
+"friendly_name": "Scene 40"
+},
+"entity_id": "scene.scene_40",
+"state": "unknown"
+},
+{
+"attributes": {
+"friendly_name": "Script 1",
+"icon": "mdi:shower"
+},
+"entity_id": "script.script_1",
+"state": "off"
+},
+{
+"attributes": {
+"friendly_name": "Script 2",
+"icon": "mdi:bluetooth-off"
+},
+"entity_id": "script.script_2",
+"state": "off"
+},
+{
+"attributes": {
+"friendly_name": "Script 3",
+"max": 3
+},
+"entity_id": "script.script_3",
+"state": "off"
+},
+{
+"attributes": {
+"friendly_name": "Script 4"
+},
+"entity_id": "script.script_4",
+"state": "off"
+},
+{
+"attributes": {
+"friendly_name": "Script 5",
+"max": 3
+},
+"entity_id": "script.script_5",
+"state": "off"
+},
+{
+"attributes": {
+"friendly_name": "Script 6",
+"icon": "mdi:microphone-off"
+},
+"entity_id": "script.script_6",
+"state": "off"
+},
+{
+"attributes": {
+"friendly_name": "Script 7",
+"icon": "mdi:microphone-off"
+},
+"entity_id": "script.script_7",
+"state": "off"
+},
+{
+"attributes": {
+"friendly_name": "Script 8",
+"icon": "mdi:microphone-off"
+},
+"entity_id": "script.script_8",
+"state": "off"
+},
+{
+"attributes": {
+"friendly_name": "Script 9",
+"icon": "mdi:microphone-off"
+},
+"entity_id": "script.script_9",
+"state": "off"
+},
+{
+"attributes": {
+"friendly_name": "Script 10",
+"icon": "mdi:microphone"
+},
+"entity_id": "script.script_10",
+"state": "off"
+},
+{
+"attributes": {
+"friendly_name": "Script 11"
+},
+"entity_id": "script.script_11",
+"state": "off"
+},
+{
+"attributes": {
+"friendly_name": "Script 12"
+},
+"entity_id": "script.script_12",
+"state": "off"
+},
+{
+"attributes": {
+"friendly_name": "Script 13"
+},
+"entity_id": "script.script_13",
+"state": "off"
+},
+{
+"attributes": {
+"friendly_name": "Script 14",
+"icon": "mdi:stop-circle-outline"
+},
+"entity_id": "script.script_14",
+"state": "off"
+},
+{
+"attributes": {
+"friendly_name": "Script 15",
+"icon": "mdi:alarm"
+},
+"entity_id": "script.script_15",
+"state": "off"
+},
+{
+"attributes": {
+"friendly_name": "Select 1"
+},
+"entity_id": "select.select_1",
+"state": "unknown"
+},
+{
+"attributes": {
+"friendly_name": "Select 2"
+},
+"entity_id": "select.select_2",
+"state": "unknown"
+},
+{
+"attributes": {
+"friendly_name": "Select 3"
+},
+"entity_id": "select.select_3",
+"state": "unknown"
+},
+{
+"attributes": {
+"friendly_name": "Select 4"
+},
+"entity_id": "select.select_4",
+"state": "unknown"
+},
+{
+"attributes": {
+"friendly_name": "Select 5"
+},
+"entity_id": "select.select_5",
+"state": "off"
+},
+{
+"attributes": {
+"friendly_name": "Select 6"
+},
+"entity_id": "select.select_6",
+"state": "off"
+},
+{
+"attributes": {
+"friendly_name": "Select 7"
+},
+"entity_id": "select.select_7",
+"state": "unknown"
+},
+{
+"attributes": {
+"friendly_name": "Select 8"
+},
+"entity_id": "select.select_8",
+"state": "unknown"
+},
+{
+"attributes": {
+"friendly_name": "Select 9"
+},
+"entity_id": "select.select_9",
+"state": "unknown"
+},
+{
+"attributes": {
+"friendly_name": "Select 10"
+},
+"entity_id": "select.select_10",
+"state": "unknown"
+},
+{
+"attributes": {
+"friendly_name": "Select 11"
+},
+"entity_id": "select.select_11",
+"state": "unknown"
+},
+{
+"attributes": {
+"friendly_name": "Select 12"
+},
+"entity_id": "select.select_12",
+"state": "unknown"
+},
+{
+"attributes": {
+"friendly_name": "Select 13"
+},
+"entity_id": "select.select_13",
+"state": "unknown"
+},
+{
+"attributes": {
+"friendly_name": "Select 14"
+},
+"entity_id": "select.select_14",
+"state": "unknown"
+},
+{
+"attributes": {
+"friendly_name": "Select 15"
+},
+"entity_id": "select.select_15",
+"state": "unknown"
+},
+{
+"attributes": {
+"friendly_name": "Select 16"
+},
+"entity_id": "select.select_16",
+"state": "unknown"
+},
+{
+"attributes": {
+"friendly_name": "Select 17"
+},
+"entity_id": "select.select_17",
+"state": "unknown"
+},
+{
+"attributes": {
+"friendly_name": "Select 18"
+},
+"entity_id": "select.select_18",
+"state": "unknown"
+},
+{
+"attributes": {
+"friendly_name": "Select 19",
+"icon": "mdi:alarm-note"
+},
+"entity_id": "select.select_19",
+"state": "unknown"
+},
+{
+"attributes": {
+"friendly_name": "Select 20"
+},
+"entity_id": "select.select_20",
+"state": "unknown"
+},
+{
+"attributes": {
+"friendly_name": "Select 21",
+"icon": "mdi:fan"
+},
+"entity_id": "select.select_21",
+"state": "unknown"
+},
+{
+"attributes": {
+"friendly_name": "Select 22",
+"icon": "mdi:alarm-note"
+},
+"entity_id": "select.select_22",
+"state": "unknown"
+},
+{
+"attributes": {
+"friendly_name": "Select 23"
+},
+"entity_id": "select.select_23",
+"state": "unknown"
+},
+{
+"attributes": {
+"friendly_name": "Select 24"
+},
+"entity_id": "select.select_24",
+"state": "unknown"
+},
+{
+"attributes": {
+"friendly_name": "Select 25"
+},
+"entity_id": "select.select_25",
+"state": "unknown"
+},
+{
+"attributes": {
+"friendly_name": "Select 26",
+"icon": "mdi:alarm-note"
+},
+"entity_id": "select.select_26",
+"state": "unknown"
+},
+{
+"attributes": {
+"friendly_name": "Select 27",
+"icon": "mdi:alarm-note"
+},
+"entity_id": "select.select_27",
+"state": "unknown"
+},
+{
+"attributes": {
+"friendly_name": "Select 28"
+},
+"entity_id": "select.select_28",
+"state": "unknown"
+},
+{
+"attributes": {
+"friendly_name": "Select 29"
+},
+"entity_id": "select.select_29",
+"state": "unknown"
+},
+{
+"attributes": {
+"friendly_name": "Sensor 1",
+"state_class": "measurement"
+},
+"entity_id": "sensor.sensor_1",
+"state": "3"
+},
+{
+"attributes": {
+"friendly_name": "Sensor 2",
+"state_class": "measurement",
+"unit_of_measurement": "%"
+},
+"entity_id": "sensor.sensor_2",
+"state": "9.1"
+},
+{
+"attributes": {
+"friendly_name": "Sensor 3",
+"state_class": "measurement",
+"unit_of_measurement": "%"
+},
+"entity_id": "sensor.sensor_3",
+"state": "25.6"
+},
+{
+"attributes": {
+"device_class": "enum",
+"friendly_name": "Enum 1"
+},
+"entity_id": "sensor.enum_1",
+"state": "unknown"
+},
+{
+"attributes": {
+"friendly_name": "Sensor 4"
+},
+"entity_id": "sensor.sensor_4",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "uptime",
+"friendly_name": "Uptime 1"
+},
+"entity_id": "sensor.uptime_1",
+"state": "unknown"
+},
+{
+"attributes": {
+"friendly_name": "Sensor 5",
+"icon": "mdi:account-check"
+},
+"entity_id": "sensor.sensor_5",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "timestamp",
+"friendly_name": "Timestamp 1",
+"icon": "mdi:reminder"
+},
+"entity_id": "sensor.timestamp_1",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "timestamp",
+"friendly_name": "Timestamp 2",
+"icon": "mdi:alarm"
+},
+"entity_id": "sensor.timestamp_2",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "timestamp",
+"friendly_name": "Timestamp 3",
+"icon": "mdi:timer-outline"
+},
+"entity_id": "sensor.timestamp_3",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "data_rate",
+"friendly_name": "Data Rate 1",
+"state_class": "measurement",
+"unit_of_measurement": "MB/s"
+},
+"entity_id": "sensor.data_rate_1",
+"state": "0.0"
+},
+{
+"attributes": {
+"device_class": "data_rate",
+"friendly_name": "Data Rate 2",
+"state_class": "measurement",
+"unit_of_measurement": "MB/s"
+},
+"entity_id": "sensor.data_rate_2",
+"state": "0.0"
+},
+{
+"attributes": {
+"device_class": "data_rate",
+"friendly_name": "Data Rate 3",
+"state_class": "measurement",
+"unit_of_measurement": "MB/s"
+},
+"entity_id": "sensor.data_rate_3",
+"state": "7.36245954692557e-05"
+},
+{
+"attributes": {
+"device_class": "data_rate",
+"friendly_name": "Data Rate 4",
+"state_class": "measurement",
+"unit_of_measurement": "MB/s"
+},
+"entity_id": "sensor.data_rate_4",
+"state": "0.000115695792880259"
+},
+{
+"attributes": {
+"friendly_name": "Sensor 6",
+"icon": "mdi:script-text-outline"
+},
+"entity_id": "sensor.sensor_6",
+"state": "60"
+},
+{
+"attributes": {
+"device_class": "data_rate",
+"friendly_name": "Data Rate 5",
+"state_class": "measurement",
+"unit_of_measurement": "MB/s"
+},
+"entity_id": "sensor.data_rate_5",
+"state": "0.0"
+},
+{
+"attributes": {
+"device_class": "data_rate",
+"friendly_name": "Data Rate 6",
+"state_class": "measurement",
+"unit_of_measurement": "MB/s"
+},
+"entity_id": "sensor.data_rate_6",
+"state": "0.0"
+},
+{
+"attributes": {
+"friendly_name": "Sensor 7",
+"icon": "mdi:brightness-percent",
+"state_class": "measurement",
+"unit_of_measurement": "%"
+},
+"entity_id": "sensor.sensor_7",
+"state": "0"
+},
+{
+"attributes": {
+"friendly_name": "Sensor 8",
+"icon": "mdi:desk-lamp",
+"unit_of_measurement": "%"
+},
+"entity_id": "sensor.sensor_8",
+"state": "80"
+},
+{
+"attributes": {
+"device_class": "enum",
+"friendly_name": "Enum 2"
+},
+"entity_id": "sensor.enum_2",
+"state": "unknown"
+},
+{
+"attributes": {
+"friendly_name": "Sensor 9",
+"icon": "mdi:monitor-multiple",
+"state_class": "measurement"
+},
+"entity_id": "sensor.sensor_9",
+"state": "2"
+},
+{
+"attributes": {
+"friendly_name": "Sensor 10",
+"icon": "mdi:timer-sand",
+"state_class": "measurement",
+"unit_of_measurement": "s"
+},
+"entity_id": "sensor.sensor_10",
+"state": "2017"
+},
+{
+"attributes": {
+"device_class": "timestamp",
+"friendly_name": "Timestamp 4",
+"icon": "mdi:heart-pulse"
+},
+"entity_id": "sensor.timestamp_4",
+"state": "unknown"
+},
+{
+"attributes": {
+"friendly_name": "Sensor 11"
+},
+"entity_id": "sensor.sensor_11",
+"state": "1"
+},
+{
+"attributes": {
+"friendly_name": "Sensor 12",
+"icon": "mdi:database-clock",
+"state_class": "measurement",
+"unit_of_measurement": "min"
+},
+"entity_id": "sensor.sensor_12",
+"state": "0.1"
+},
+{
+"attributes": {
+"friendly_name": "Sensor 13",
+"icon": "mdi:shield-sync"
+},
+"entity_id": "sensor.sensor_13",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "illuminance",
+"friendly_name": "Illuminance 1",
+"icon": "mdi:brightness-5",
+"state_class": "measurement",
+"unit_of_measurement": "lx"
+},
+"entity_id": "sensor.illuminance_1",
+"state": "0"
+},
+{
+"attributes": {
+"cloud_coverage": 100.0,
+"device_class": "illuminance",
+"elevation": -27.3,
+"friendly_name": "Illuminance 2",
+"icon": "mdi:brightness-5",
+"state_class": "measurement",
+"unit_of_measurement": "lx"
+},
+"entity_id": "sensor.illuminance_2",
+"state": "0"
+},
+{
+"attributes": {
+"cloud_coverage": 100.0,
+"device_class": "illuminance",
+"elevation": -27.3,
+"friendly_name": "Illuminance 3",
+"icon": "mdi:brightness-5",
+"state_class": "measurement",
+"unit_of_measurement": "lx"
+},
+"entity_id": "sensor.illuminance_3",
+"state": "0"
+},
+{
+"attributes": {
+"device_class": "illuminance",
+"friendly_name": "Illuminance 4",
+"icon": "mdi:weather-sunny",
+"state_class": "measurement",
+"unit_of_measurement": "lx"
+},
+"entity_id": "sensor.illuminance_4",
+"state": "unavailable"
+},
+{
+"attributes": {
+"device_class": "timestamp",
+"friendly_name": "Timestamp 5",
+"icon": "mdi:radio-tower"
+},
+"entity_id": "sensor.timestamp_5",
+"state": "unavailable"
+},
+{
+"attributes": {
+"device_class": "irradiance",
+"friendly_name": "Irradiance 1",
+"icon": "mdi:white-balance-sunny",
+"state_class": "measurement",
+"unit_of_measurement": "W/m\u00b2"
+},
+"entity_id": "sensor.irradiance_1",
+"state": "unavailable"
+},
+{
+"attributes": {
+"device_class": "temperature",
+"friendly_name": "Temperature 1",
+"state_class": "measurement",
+"unit_of_measurement": "\u00b0C"
+},
+"entity_id": "sensor.temperature_1",
+"state": "6.5"
+},
+{
+"attributes": {
+"device_class": "enum",
+"friendly_name": "Enum 3"
+},
+"entity_id": "sensor.enum_3",
+"state": "idle"
+},
+{
+"attributes": {
+"device_class": "data_size",
+"friendly_name": "Data Size 1",
+"state_class": "measurement",
+"unit_of_measurement": "MiB"
+},
+"entity_id": "sensor.data_size_1",
+"state": "1279.150390625"
+},
+{
+"attributes": {
+"device_class": "timestamp",
+"friendly_name": "Timestamp 6"
+},
+"entity_id": "sensor.timestamp_6",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "timestamp",
+"friendly_name": "Timestamp 7"
+},
+"entity_id": "sensor.timestamp_7",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "timestamp",
+"friendly_name": "Timestamp 8"
+},
+"entity_id": "sensor.timestamp_8",
+"state": "unknown"
+},
+{
+"attributes": {
+"friendly_name": "Sensor 14"
+},
+"entity_id": "sensor.sensor_14",
+"state": "1"
+},
+{
+"attributes": {
+"friendly_name": "Sensor 15"
+},
+"entity_id": "sensor.sensor_15",
+"state": "1"
+},
+{
+"attributes": {
+"friendly_name": "Sensor 16",
+"state_class": "measurement"
+},
+"entity_id": "sensor.sensor_16",
+"state": "31"
+},
+{
+"attributes": {
+"device_class": "signal_strength",
+"friendly_name": "Signal Strength 1",
+"state_class": "measurement",
+"unit_of_measurement": "dBm"
+},
+"entity_id": "sensor.signal_strength_1",
+"state": "-92.3"
+},
+{
+"attributes": {
+"friendly_name": "Sensor 17",
+"state_class": "measurement"
+},
+"entity_id": "sensor.sensor_17",
+"state": "31"
+},
+{
+"attributes": {
+"friendly_name": "Sensor 18",
+"state_class": "measurement"
+},
+"entity_id": "sensor.sensor_18",
+"state": "32"
+},
+{
+"attributes": {
+"device_class": "signal_strength",
+"friendly_name": "Signal Strength 2",
+"state_class": "measurement",
+"unit_of_measurement": "dBm"
+},
+"entity_id": "sensor.signal_strength_2",
+"state": "-75.8"
+},
+{
+"attributes": {
+"friendly_name": "Sensor 19",
+"state_class": "measurement"
+},
+"entity_id": "sensor.sensor_19",
+"state": "31"
+},
+{
+"attributes": {
+"friendly_name": "Sensor 20"
+},
+"entity_id": "sensor.sensor_20",
+"state": "2"
+},
+{
+"attributes": {
+"friendly_name": "Sensor 21",
+"icon": "mdi:chart-histogram",
+"state_class": "total",
+"unit_of_measurement": "kg"
+},
+"entity_id": "sensor.sensor_21",
+"state": "682.578"
+},
+{
+"attributes": {
+"friendly_name": "Sensor 22"
+},
+"entity_id": "sensor.sensor_22",
+"state": "0"
+},
+{
+"attributes": {
+"device_class": "data_rate",
+"friendly_name": "Data Rate 7",
+"state_class": "measurement",
+"unit_of_measurement": "MB/s"
+},
+"entity_id": "sensor.data_rate_7",
+"state": "5.14208389715832e-05"
+},
+{
+"attributes": {
+"device_class": "data_rate",
+"friendly_name": "Data Rate 8",
+"state_class": "measurement",
+"unit_of_measurement": "MB/s"
+},
+"entity_id": "sensor.data_rate_8",
+"state": "5.14208389715832e-05"
+},
+{
+"attributes": {
+"friendly_name": "Sensor 23",
+"icon": "mdi:lan-connect",
+"state_class": "measurement",
+"unit_of_measurement": "Verbindungen"
+},
+"entity_id": "sensor.sensor_23",
+"state": "42"
+},
+{
+"attributes": {
+"device_class": "data_rate",
+"friendly_name": "Data Rate 9",
+"state_class": "measurement",
+"unit_of_measurement": "MB/s"
+},
+"entity_id": "sensor.data_rate_9",
+"state": "0.0"
+},
+{
+"attributes": {
+"device_class": "data_rate",
+"friendly_name": "Data Rate 10",
+"state_class": "measurement",
+"unit_of_measurement": "MB/s"
+},
+"entity_id": "sensor.data_rate_10",
+"state": "0.0"
+},
+{
+"attributes": {
+"device_class": "data_rate",
+"friendly_name": "Data Rate 11",
+"state_class": "measurement",
+"unit_of_measurement": "MB/s"
+},
+"entity_id": "sensor.data_rate_11",
+"state": "0.0"
+},
+{
+"attributes": {
+"device_class": "data_rate",
+"friendly_name": "Data Rate 12",
+"state_class": "measurement",
+"unit_of_measurement": "MB/s"
+},
+"entity_id": "sensor.data_rate_12",
+"state": "0.0"
+},
+{
+"attributes": {
+"device_class": "data_rate",
+"friendly_name": "Data Rate 13",
+"state_class": "measurement",
+"unit_of_measurement": "MB/s"
+},
+"entity_id": "sensor.data_rate_13",
+"state": "0.0"
+},
+{
+"attributes": {
+"device_class": "data_size",
+"friendly_name": "Data Size 2",
+"icon": "mdi:swap-vertical",
+"state_class": "total_increasing",
+"unit_of_measurement": "MB"
+},
+"entity_id": "sensor.data_size_2",
+"state": "0.0"
+},
+{
+"attributes": {
+"device_class": "data_size",
+"friendly_name": "Data Size 3",
+"state_class": "total_increasing",
+"unit_of_measurement": "MB"
+},
+"entity_id": "sensor.data_size_3",
+"state": "0.0"
+},
+{
+"attributes": {
+"device_class": "data_size",
+"friendly_name": "Data Size 4",
+"state_class": "total_increasing",
+"unit_of_measurement": "MB"
+},
+"entity_id": "sensor.data_size_4",
+"state": "0.0"
+},
+{
+"attributes": {
+"device_class": "data_size",
+"friendly_name": "Data Size 5",
+"icon": "mdi:swap-vertical",
+"state_class": "total_increasing",
+"unit_of_measurement": "MB"
+},
+"entity_id": "sensor.data_size_5",
+"state": "130.9"
+},
+{
+"attributes": {
+"device_class": "data_size",
+"friendly_name": "Data Size 6",
+"state_class": "total_increasing",
+"unit_of_measurement": "MB"
+},
+"entity_id": "sensor.data_size_6",
+"state": "41.3"
+},
+{
+"attributes": {
+"device_class": "data_size",
+"friendly_name": "Data Size 7",
+"state_class": "total_increasing",
+"unit_of_measurement": "MB"
+},
+"entity_id": "sensor.data_size_7",
+"state": "89.5"
+},
+{
+"attributes": {
+"device_class": "data_size",
+"friendly_name": "Data Size 8",
+"icon": "mdi:swap-vertical",
+"state_class": "total_increasing",
+"unit_of_measurement": "MB"
+},
+"entity_id": "sensor.data_size_8",
+"state": "49.0"
+},
+{
+"attributes": {
+"device_class": "data_size",
+"friendly_name": "Data Size 9",
+"state_class": "total_increasing",
+"unit_of_measurement": "MB"
+},
+"entity_id": "sensor.data_size_9",
+"state": "34.1"
+},
+{
+"attributes": {
+"device_class": "data_size",
+"friendly_name": "Data Size 10",
+"state_class": "total_increasing",
+"unit_of_measurement": "MB"
+},
+"entity_id": "sensor.data_size_10",
+"state": "14.9"
+},
+{
+"attributes": {
+"device_class": "data_size",
+"friendly_name": "Data Size 11",
+"icon": "mdi:swap-vertical",
+"state_class": "total_increasing",
+"unit_of_measurement": "MB"
+},
+"entity_id": "sensor.data_size_11",
+"state": "1034.9"
+},
+{
+"attributes": {
+"device_class": "data_size",
+"friendly_name": "Data Size 12",
+"state_class": "total_increasing",
+"unit_of_measurement": "MB"
+},
+"entity_id": "sensor.data_size_12",
+"state": "1.7"
+},
+{
+"attributes": {
+"device_class": "data_size",
+"friendly_name": "Data Size 13",
+"state_class": "total_increasing",
+"unit_of_measurement": "MB"
+},
+"entity_id": "sensor.data_size_13",
+"state": "1033.2"
+},
+{
+"attributes": {
+"device_class": "data_size",
+"friendly_name": "Data Size 14",
+"icon": "mdi:swap-vertical",
+"state_class": "total_increasing",
+"unit_of_measurement": "MB"
+},
+"entity_id": "sensor.data_size_14",
+"state": "13.0"
+},
+{
+"attributes": {
+"device_class": "data_size",
+"friendly_name": "Data Size 15",
+"state_class": "total_increasing",
+"unit_of_measurement": "MB"
+},
+"entity_id": "sensor.data_size_15",
+"state": "0.5"
+},
+{
+"attributes": {
+"device_class": "data_size",
+"friendly_name": "Data Size 16",
+"state_class": "total_increasing",
+"unit_of_measurement": "MB"
+},
+"entity_id": "sensor.data_size_16",
+"state": "12.4"
+},
+{
+"attributes": {
+"device_class": "data_size",
+"friendly_name": "Data Size 17",
+"icon": "mdi:swap-vertical",
+"state_class": "total_increasing",
+"unit_of_measurement": "MB"
+},
+"entity_id": "sensor.data_size_17",
+"state": "2820.2"
+},
+{
+"attributes": {
+"device_class": "data_size",
+"friendly_name": "Data Size 18",
+"state_class": "total_increasing",
+"unit_of_measurement": "MB"
+},
+"entity_id": "sensor.data_size_18",
+"state": "2820.2"
+},
+{
+"attributes": {
+"device_class": "data_size",
+"friendly_name": "Data Size 19",
+"state_class": "total_increasing",
+"unit_of_measurement": "MB"
+},
+"entity_id": "sensor.data_size_19",
+"state": "0.0"
+},
+{
+"attributes": {
+"device_class": "data_size",
+"friendly_name": "Data Size 20",
+"icon": "mdi:swap-vertical",
+"state_class": "total_increasing",
+"unit_of_measurement": "MB"
+},
+"entity_id": "sensor.data_size_20",
+"state": "0.0"
+},
+{
+"attributes": {
+"device_class": "data_size",
+"friendly_name": "Data Size 21",
+"state_class": "total_increasing",
+"unit_of_measurement": "MB"
+},
+"entity_id": "sensor.data_size_21",
+"state": "0.0"
+},
+{
+"attributes": {
+"device_class": "data_size",
+"friendly_name": "Data Size 22",
+"state_class": "total_increasing",
+"unit_of_measurement": "MB"
+},
+"entity_id": "sensor.data_size_22",
+"state": "0.0"
+},
+{
+"attributes": {
+"device_class": "data_size",
+"friendly_name": "Data Size 23",
+"icon": "mdi:swap-vertical",
+"state_class": "total_increasing",
+"unit_of_measurement": "MB"
+},
+"entity_id": "sensor.data_size_23",
+"state": "20.0"
+},
+{
+"attributes": {
+"device_class": "data_size",
+"friendly_name": "Data Size 24",
+"state_class": "total_increasing",
+"unit_of_measurement": "MB"
+},
+"entity_id": "sensor.data_size_24",
+"state": "1.7"
+},
+{
+"attributes": {
+"device_class": "data_size",
+"friendly_name": "Data Size 25",
+"state_class": "total_increasing",
+"unit_of_measurement": "MB"
+},
+"entity_id": "sensor.data_size_25",
+"state": "18.2"
+},
+{
+"attributes": {
+"device_class": "data_size",
+"friendly_name": "Data Size 26",
+"icon": "mdi:swap-vertical",
+"state_class": "total_increasing",
+"unit_of_measurement": "MB"
+},
+"entity_id": "sensor.data_size_26",
+"state": "11.7"
+},
+{
+"attributes": {
+"device_class": "data_size",
+"friendly_name": "Data Size 27",
+"state_class": "total_increasing",
+"unit_of_measurement": "MB"
+},
+"entity_id": "sensor.data_size_27",
+"state": "2.0"
+},
+{
+"attributes": {
+"device_class": "data_size",
+"friendly_name": "Data Size 28",
+"state_class": "total_increasing",
+"unit_of_measurement": "MB"
+},
+"entity_id": "sensor.data_size_28",
+"state": "9.7"
+},
+{
+"attributes": {
+"device_class": "data_size",
+"friendly_name": "Data Size 29",
+"icon": "mdi:swap-vertical",
+"state_class": "total_increasing",
+"unit_of_measurement": "MB"
+},
+"entity_id": "sensor.data_size_29",
+"state": "8.6"
+},
+{
+"attributes": {
+"device_class": "data_size",
+"friendly_name": "Data Size 30",
+"state_class": "total_increasing",
+"unit_of_measurement": "MB"
+},
+"entity_id": "sensor.data_size_30",
+"state": "8.6"
+},
+{
+"attributes": {
+"device_class": "data_size",
+"friendly_name": "Data Size 31",
+"state_class": "total_increasing",
+"unit_of_measurement": "MB"
+},
+"entity_id": "sensor.data_size_31",
+"state": "0.0"
+},
+{
+"attributes": {
+"device_class": "data_size",
+"friendly_name": "Data Size 32",
+"icon": "mdi:swap-vertical",
+"state_class": "total_increasing",
+"unit_of_measurement": "MB"
+},
+"entity_id": "sensor.data_size_32",
+"state": "1752.5"
+},
+{
+"attributes": {
+"device_class": "data_size",
+"friendly_name": "Data Size 33",
+"state_class": "total_increasing",
+"unit_of_measurement": "MB"
+},
+"entity_id": "sensor.data_size_33",
+"state": "9.9"
+},
+{
+"attributes": {
+"device_class": "data_size",
+"friendly_name": "Data Size 34",
+"state_class": "total_increasing",
+"unit_of_measurement": "MB"
+},
+"entity_id": "sensor.data_size_34",
+"state": "1742.6"
+},
+{
+"attributes": {
+"device_class": "data_size",
+"friendly_name": "Data Size 35",
+"icon": "mdi:swap-vertical",
+"state_class": "total_increasing",
+"unit_of_measurement": "MB"
+},
+"entity_id": "sensor.data_size_35",
+"state": "48.8"
+},
+{
+"attributes": {
+"device_class": "data_size",
+"friendly_name": "Data Size 36",
+"state_class": "total_increasing",
+"unit_of_measurement": "MB"
+},
+"entity_id": "sensor.data_size_36",
+"state": "1.5"
+},
+{
+"attributes": {
+"device_class": "data_size",
+"friendly_name": "Data Size 37",
+"state_class": "total_increasing",
+"unit_of_measurement": "MB"
+},
+"entity_id": "sensor.data_size_37",
+"state": "47.2"
+},
+{
+"attributes": {
+"device_class": "data_size",
+"friendly_name": "Data Size 38",
+"icon": "mdi:swap-vertical",
+"state_class": "total_increasing",
+"unit_of_measurement": "MB"
+},
+"entity_id": "sensor.data_size_38",
+"state": "749.8"
+},
+{
+"attributes": {
+"device_class": "data_size",
+"friendly_name": "Data Size 39",
+"state_class": "total_increasing",
+"unit_of_measurement": "MB"
+},
+"entity_id": "sensor.data_size_39",
+"state": "3.8"
+},
+{
+"attributes": {
+"device_class": "data_size",
+"friendly_name": "Data Size 40",
+"state_class": "total_increasing",
+"unit_of_measurement": "MB"
+},
+"entity_id": "sensor.data_size_40",
+"state": "745.9"
+},
+{
+"attributes": {
+"device_class": "battery",
+"friendly_name": "Battery 1",
+"state_class": "measurement",
+"unit_of_measurement": "%"
+},
+"entity_id": "sensor.battery_1",
+"state": "96"
+},
+{
+"attributes": {
+"device_class": "battery",
+"friendly_name": "Battery 2",
+"state_class": "measurement",
+"unit_of_measurement": "%"
+},
+"entity_id": "sensor.battery_2",
+"state": "100"
+},
+{
+"attributes": {
+"device_class": "battery",
+"friendly_name": "Battery 3",
+"state_class": "measurement",
+"unit_of_measurement": "%"
+},
+"entity_id": "sensor.battery_3",
+"state": "96"
+},
+{
+"attributes": {
+"friendly_name": "Sensor 24",
+"unit_of_measurement": "items"
+},
+"entity_id": "sensor.sensor_24",
+"state": "0"
+},
+{
+"attributes": {
+"friendly_name": "Sensor 25",
+"unit_of_measurement": "items"
+},
+"entity_id": "sensor.sensor_25",
+"state": "0"
+},
+{
+"attributes": {
+"device_class": "enum",
+"friendly_name": "Enum 4"
+},
+"entity_id": "sensor.enum_4",
+"state": "unknown"
+},
+{
+"attributes": {
+"friendly_name": "Sensor 26",
+"unit_of_measurement": "items"
+},
+"entity_id": "sensor.sensor_26",
+"state": "0"
+},
+{
+"attributes": {
+"device_class": "enum",
+"friendly_name": "Enum 5"
+},
+"entity_id": "sensor.enum_5",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "data_rate",
+"friendly_name": "Data Rate 14",
+"state_class": "measurement",
+"unit_of_measurement": "MB/s"
+},
+"entity_id": "sensor.data_rate_14",
+"state": "0.00320064724919094"
+},
+{
+"attributes": {
+"device_class": "data_rate",
+"friendly_name": "Data Rate 15",
+"state_class": "measurement",
+"unit_of_measurement": "MB/s"
+},
+"entity_id": "sensor.data_rate_15",
+"state": "0.00179368932038835"
+},
+{
+"attributes": {
+"device_class": "data_rate",
+"friendly_name": "Data Rate 16",
+"state_class": "measurement",
+"unit_of_measurement": "MB/s"
+},
+"entity_id": "sensor.data_rate_16",
+"state": "0.0"
+},
+{
+"attributes": {
+"device_class": "data_rate",
+"friendly_name": "Data Rate 17",
+"state_class": "measurement",
+"unit_of_measurement": "MB/s"
+},
+"entity_id": "sensor.data_rate_17",
+"state": "0.0"
+},
+{
+"attributes": {
+"friendly_name": "Sensor 27",
+"state_class": "measurement",
+"unit_of_measurement": "%"
+},
+"entity_id": "sensor.sensor_27",
+"state": "40.0"
+},
+{
+"attributes": {
+"friendly_name": "Sensor 28",
+"state_class": "measurement",
+"unit_of_measurement": "gCO2eq/kWh"
+},
+"entity_id": "sensor.sensor_28",
+"state": "366.0"
+},
+{
+"attributes": {
+"device_class": "enum",
+"friendly_name": "Enum 6"
+},
+"entity_id": "sensor.enum_6",
+"state": "idle"
+},
+{
+"attributes": {
+"friendly_name": "Sensor 29",
+"state_class": "measurement",
+"unit_of_measurement": "%"
+},
+"entity_id": "sensor.sensor_29",
+"state": "17"
+},
+{
+"attributes": {
+"friendly_name": "Sensor 30",
+"state_class": "measurement",
+"unit_of_measurement": "%"
+},
+"entity_id": "sensor.sensor_30",
+"state": "70"
+},
+{
+"attributes": {
+"friendly_name": "Sensor 31",
+"state_class": "measurement",
+"unit_of_measurement": "%"
+},
+"entity_id": "sensor.sensor_31",
+"state": "72"
+},
+{
+"attributes": {
+"friendly_name": "Sensor 32",
+"state_class": "measurement",
+"unit_of_measurement": "%"
+},
+"entity_id": "sensor.sensor_32",
+"state": "73"
+},
+{
+"attributes": {
+"device_class": "signal_strength",
+"friendly_name": "Signal Strength 3",
+"unit_of_measurement": "dBm"
+},
+"entity_id": "sensor.signal_strength_3",
+"state": "-81"
+},
+{
+"attributes": {
+"device_class": "battery",
+"friendly_name": "Battery 4",
+"state_class": "measurement",
+"unit_of_measurement": "%"
+},
+"entity_id": "sensor.battery_4",
+"state": "100"
+},
+{
+"attributes": {
+"device_class": "voltage",
+"friendly_name": "Voltage 1",
+"state_class": "measurement",
+"unit_of_measurement": "V"
+},
+"entity_id": "sensor.voltage_1",
+"state": "3.503"
+},
+{
+"attributes": {
+"device_class": "voltage",
+"friendly_name": "Voltage 2",
+"state_class": "measurement",
+"unit_of_measurement": "V"
+},
+"entity_id": "sensor.voltage_2",
+"state": "3.523"
+},
+{
+"attributes": {
+"device_class": "voltage",
+"friendly_name": "Voltage 3",
+"state_class": "measurement",
+"unit_of_measurement": "V"
+},
+"entity_id": "sensor.voltage_3",
+"state": "3.545"
+},
+{
+"attributes": {
+"device_class": "signal_strength",
+"friendly_name": "Signal Strength 4",
+"unit_of_measurement": "dBm"
+},
+"entity_id": "sensor.signal_strength_4",
+"state": "-76"
+},
+{
+"attributes": {
+"device_class": "battery",
+"friendly_name": "Battery 5",
+"icon": "mdi:battery-80",
+"state_class": "measurement",
+"unit_of_measurement": "%"
+},
+"entity_id": "sensor.battery_5",
+"state": "82"
+},
+{
+"attributes": {
+"device_class": "signal_strength",
+"friendly_name": "Signal Strength 5",
+"unit_of_measurement": "dBm"
+},
+"entity_id": "sensor.signal_strength_5",
+"state": "-80"
+},
+{
+"attributes": {
+"device_class": "energy",
+"friendly_name": "Energy 1",
+"state_class": "total_increasing",
+"unit_of_measurement": "kWh"
+},
+"entity_id": "sensor.energy_1",
+"state": "2.26"
+},
+{
+"attributes": {
+"device_class": "power",
+"friendly_name": "Power 1",
+"state_class": "measurement",
+"unit_of_measurement": "W"
+},
+"entity_id": "sensor.power_1",
+"state": "7.099"
+},
+{
+"attributes": {
+"device_class": "voltage",
+"friendly_name": "Voltage 4",
+"state_class": "measurement",
+"unit_of_measurement": "V"
+},
+"entity_id": "sensor.voltage_4",
+"state": "231.8"
+},
+{
+"attributes": {
+"device_class": "current",
+"friendly_name": "Current 1",
+"state_class": "measurement",
+"unit_of_measurement": "A"
+},
+"entity_id": "sensor.current_1",
+"state": "0.05"
+},
+{
+"attributes": {
+"device_class": "current",
+"friendly_name": "Current 2",
+"state_class": "measurement",
+"unit_of_measurement": "A"
+},
+"entity_id": "sensor.current_2",
+"state": "0.0"
+},
+{
+"attributes": {
+"device_class": "energy",
+"friendly_name": "Energy 2",
+"state_class": "total_increasing",
+"unit_of_measurement": "kWh"
+},
+"entity_id": "sensor.energy_2",
+"state": "0.0"
+},
+{
+"attributes": {
+"device_class": "power",
+"friendly_name": "Power 2",
+"state_class": "measurement",
+"unit_of_measurement": "W"
+},
+"entity_id": "sensor.power_2",
+"state": "0.0"
+},
+{
+"attributes": {
+"device_class": "signal_strength",
+"friendly_name": "Signal Strength 6",
+"unit_of_measurement": "dBm"
+},
+"entity_id": "sensor.signal_strength_6",
+"state": "-77"
+},
+{
+"attributes": {
+"device_class": "voltage",
+"friendly_name": "Voltage 5",
+"state_class": "measurement",
+"unit_of_measurement": "V"
+},
+"entity_id": "sensor.voltage_5",
+"state": "229.800003051758"
+},
+{
+"attributes": {
+"device_class": "battery",
+"friendly_name": "Battery 6",
+"state_class": "measurement",
+"unit_of_measurement": "%"
+},
+"entity_id": "sensor.battery_6",
+"state": "25"
+},
+{
+"attributes": {
+"device_class": "battery",
+"friendly_name": "Battery 7",
+"state_class": "measurement",
+"unit_of_measurement": "%"
+},
+"entity_id": "sensor.battery_7",
+"state": "25"
+},
+{
+"attributes": {
+"device_class": "battery",
+"friendly_name": "Battery 8",
+"state_class": "measurement",
+"unit_of_measurement": "%"
+},
+"entity_id": "sensor.battery_8",
+"state": "40"
+},
+{
+"attributes": {
+"device_class": "battery",
+"friendly_name": "Battery 9",
+"state_class": "measurement",
+"unit_of_measurement": "%"
+},
+"entity_id": "sensor.battery_9",
+"state": "75"
+},
+{
+"attributes": {
+"device_class": "battery",
+"friendly_name": "Battery 10",
+"state_class": "measurement",
+"unit_of_measurement": "%"
+},
+"entity_id": "sensor.battery_10",
+"state": "30"
+},
+{
+"attributes": {
+"device_class": "battery",
+"friendly_name": "Battery 11",
+"state_class": "measurement",
+"unit_of_measurement": "%"
+},
+"entity_id": "sensor.battery_11",
+"state": "75"
+},
+{
+"attributes": {
+"device_class": "battery",
+"friendly_name": "Battery 12",
+"state_class": "measurement",
+"unit_of_measurement": "%"
+},
+"entity_id": "sensor.battery_12",
+"state": "70"
+},
+{
+"attributes": {
+"device_class": "voltage",
+"friendly_name": "Voltage 6",
+"state_class": "measurement",
+"unit_of_measurement": "V"
+},
+"entity_id": "sensor.voltage_6",
+"state": "2.55"
+},
+{
+"attributes": {
+"device_class": "voltage",
+"friendly_name": "Voltage 7",
+"state_class": "measurement",
+"unit_of_measurement": "V"
+},
+"entity_id": "sensor.voltage_7",
+"state": "2.55"
+},
+{
+"attributes": {
+"device_class": "voltage",
+"friendly_name": "Voltage 8",
+"state_class": "measurement",
+"unit_of_measurement": "V"
+},
+"entity_id": "sensor.voltage_8",
+"state": "2.625"
+},
+{
+"attributes": {
+"device_class": "voltage",
+"friendly_name": "Voltage 9",
+"state_class": "measurement",
+"unit_of_measurement": "V"
+},
+"entity_id": "sensor.voltage_9",
+"state": "2.85"
+},
+{
+"attributes": {
+"device_class": "voltage",
+"friendly_name": "Voltage 10",
+"state_class": "measurement",
+"unit_of_measurement": "V"
+},
+"entity_id": "sensor.voltage_10",
+"state": "2.575"
+},
+{
+"attributes": {
+"device_class": "voltage",
+"friendly_name": "Voltage 11",
+"state_class": "measurement",
+"unit_of_measurement": "V"
+},
+"entity_id": "sensor.voltage_11",
+"state": "2.85"
+},
+{
+"attributes": {
+"device_class": "voltage",
+"friendly_name": "Voltage 12",
+"state_class": "measurement",
+"unit_of_measurement": "V"
+},
+"entity_id": "sensor.voltage_12",
+"state": "2.8"
+},
+{
+"attributes": {
+"device_class": "temperature",
+"friendly_name": "Temperature 2",
+"state_class": "measurement",
+"unit_of_measurement": "\u00b0C"
+},
+"entity_id": "sensor.temperature_2",
+"state": "22.5"
+},
+{
+"attributes": {
+"device_class": "temperature",
+"friendly_name": "Temperature 3",
+"state_class": "measurement",
+"unit_of_measurement": "\u00b0C"
+},
+"entity_id": "sensor.temperature_3",
+"state": "22.5"
+},
+{
+"attributes": {
+"device_class": "temperature",
+"friendly_name": "Temperature 4",
+"state_class": "measurement",
+"unit_of_measurement": "\u00b0C"
+},
+"entity_id": "sensor.temperature_4",
+"state": "18.0"
+},
+{
+"attributes": {
+"device_class": "temperature",
+"friendly_name": "Temperature 5",
+"state_class": "measurement",
+"unit_of_measurement": "\u00b0C"
+},
+"entity_id": "sensor.temperature_5",
+"state": "23.0"
+},
+{
+"attributes": {
+"device_class": "temperature",
+"friendly_name": "Temperature 6",
+"state_class": "measurement",
+"unit_of_measurement": "\u00b0C"
+},
+"entity_id": "sensor.temperature_6",
+"state": "21.5"
+},
+{
+"attributes": {
+"device_class": "temperature",
+"friendly_name": "Temperature 7",
+"state_class": "measurement",
+"unit_of_measurement": "\u00b0C"
+},
+"entity_id": "sensor.temperature_7",
+"state": "18.5"
+},
+{
+"attributes": {
+"device_class": "temperature",
+"friendly_name": "Temperature 8",
+"state_class": "measurement",
+"unit_of_measurement": "\u00b0C"
+},
+"entity_id": "sensor.temperature_8",
+"state": "21.5"
+},
+{
+"attributes": {
+"friendly_name": "Sensor 33",
+"unit_of_measurement": "%"
+},
+"entity_id": "sensor.sensor_33",
+"state": "0"
+},
+{
+"attributes": {
+"friendly_name": "Sensor 34",
+"unit_of_measurement": "%"
+},
+"entity_id": "sensor.sensor_34",
+"state": "9"
+},
+{
+"attributes": {
+"friendly_name": "Sensor 35",
+"unit_of_measurement": "%"
+},
+"entity_id": "sensor.sensor_35",
+"state": "0"
+},
+{
+"attributes": {
+"friendly_name": "Sensor 36",
+"unit_of_measurement": "%"
+},
+"entity_id": "sensor.sensor_36",
+"state": "27"
+},
+{
+"attributes": {
+"friendly_name": "Sensor 37",
+"unit_of_measurement": "%"
+},
+"entity_id": "sensor.sensor_37",
+"state": "6"
+},
+{
+"attributes": {
+"friendly_name": "Sensor 38",
+"unit_of_measurement": "%"
+},
+"entity_id": "sensor.sensor_38",
+"state": "16"
+},
+{
+"attributes": {
+"friendly_name": "Sensor 39",
+"unit_of_measurement": "%"
+},
+"entity_id": "sensor.sensor_39",
+"state": "38"
+},
+{
+"attributes": {
+"device_class": "battery",
+"friendly_name": "Battery 13",
+"icon": "mdi:battery-80",
+"state_class": "measurement",
+"unit_of_measurement": "%"
+},
+"entity_id": "sensor.battery_13",
+"state": "85"
+},
+{
+"attributes": {
+"device_class": "signal_strength",
+"friendly_name": "Signal Strength 7",
+"unit_of_measurement": "dBm"
+},
+"entity_id": "sensor.signal_strength_7",
+"state": "-77"
+},
+{
+"attributes": {
+"device_class": "battery",
+"friendly_name": "Battery 14",
+"state_class": "measurement",
+"unit_of_measurement": "%"
+},
+"entity_id": "sensor.battery_14",
+"state": "100"
+},
+{
+"attributes": {
+"device_class": "battery",
+"friendly_name": "Battery 15",
+"state_class": "measurement",
+"unit_of_measurement": "%"
+},
+"entity_id": "sensor.battery_15",
+"state": "100"
+},
+{
+"attributes": {
+"device_class": "voltage",
+"friendly_name": "Voltage 13",
+"state_class": "measurement",
+"unit_of_measurement": "V"
+},
+"entity_id": "sensor.voltage_13",
+"state": "3.553"
+},
+{
+"attributes": {
+"device_class": "battery",
+"friendly_name": "Battery 16",
+"state_class": "measurement",
+"unit_of_measurement": "%"
+},
+"entity_id": "sensor.battery_16",
+"state": "100"
+},
+{
+"attributes": {
+"device_class": "battery",
+"friendly_name": "Battery 17",
+"icon": "mdi:battery-alert",
+"state_class": "measurement",
+"unit_of_measurement": "%"
+},
+"entity_id": "sensor.battery_17",
+"state": "74"
+},
+{
+"attributes": {
+"friendly_name": "Sensor 40",
+"icon": "mdi:account-network",
+"state_class": "measurement"
+},
+"entity_id": "sensor.sensor_40",
+"state": "167"
+},
+{
+"attributes": {
+"device_class": "data_rate",
+"friendly_name": "Data Rate 18",
+"icon": "mdi:speedometer",
+"state_class": "measurement",
+"unit_of_measurement": "Mbit/s"
+},
+"entity_id": "sensor.data_rate_18",
+"state": "4.393"
+},
+{
+"attributes": {
+"device_class": "data_rate",
+"friendly_name": "Data Rate 19",
+"state_class": "measurement",
+"unit_of_measurement": "Mbit/s"
+},
+"entity_id": "sensor.data_rate_19",
+"state": "16.267"
+},
+{
+"attributes": {
+"device_class": "energy",
+"friendly_name": "Energy 3",
+"state_class": "total_increasing",
+"unit_of_measurement": "kWh"
+},
+"entity_id": "sensor.energy_3",
+"state": "7.466"
+},
+{
+"attributes": {
+"device_class": "monetary",
+"friendly_name": "Monetary 1",
+"state_class": "total",
+"unit_of_measurement": "EUR"
+},
+"entity_id": "sensor.monetary_1",
+"state": "2.24"
+},
+{
+"attributes": {
+"device_class": "power",
+"friendly_name": "Power 3",
+"state_class": "measurement",
+"unit_of_measurement": "W"
+},
+"entity_id": "sensor.power_3",
+"state": "236.8"
+},
+{
+"attributes": {
+"device_class": "energy",
+"friendly_name": "Energy 4",
+"state_class": "total_increasing",
+"unit_of_measurement": "kWh"
+},
+"entity_id": "sensor.energy_4",
+"state": "5.166"
+},
+{
+"attributes": {
+"device_class": "energy",
+"friendly_name": "Energy 5",
+"state_class": "total_increasing",
+"unit_of_measurement": "kWh"
+},
+"entity_id": "sensor.energy_5",
+"state": "5.254"
+},
+{
+"attributes": {
+"device_class": "energy",
+"friendly_name": "Energy 6",
+"state_class": "total",
+"unit_of_measurement": "kWh"
+},
+"entity_id": "sensor.energy_6",
+"state": "1064.961"
+},
+{
+"attributes": {
+"device_class": "power",
+"friendly_name": "Power 4",
+"state_class": "measurement",
+"unit_of_measurement": "W"
+},
+"entity_id": "sensor.power_4",
+"state": "187.6"
+},
+{
+"attributes": {
+"device_class": "temperature",
+"friendly_name": "Temperature 9",
+"state_class": "measurement",
+"unit_of_measurement": "\u00b0C"
+},
+"entity_id": "sensor.temperature_9",
+"state": "21.0"
+},
+{
+"attributes": {
+"device_class": "temperature",
+"friendly_name": "Temperature 10",
+"state_class": "measurement",
+"unit_of_measurement": "\u00b0C"
+},
+"entity_id": "sensor.temperature_10",
+"state": "16.5"
+},
+{
+"attributes": {
+"device_class": "temperature",
+"friendly_name": "Temperature 11",
+"state_class": "measurement",
+"unit_of_measurement": "\u00b0C"
+},
+"entity_id": "sensor.temperature_11",
+"state": "21.0"
+},
+{
+"attributes": {
+"device_class": "temperature",
+"friendly_name": "Temperature 12",
+"state_class": "measurement",
+"unit_of_measurement": "\u00b0C"
+},
+"entity_id": "sensor.temperature_12",
+"state": "20.0"
+},
+{
+"attributes": {
+"device_class": "temperature",
+"friendly_name": "Temperature 13",
+"state_class": "measurement",
+"unit_of_measurement": "\u00b0C"
+},
+"entity_id": "sensor.temperature_13",
+"state": "20.0"
+},
+{
+"attributes": {
+"device_class": "temperature",
+"friendly_name": "Temperature 14",
+"state_class": "measurement",
+"unit_of_measurement": "\u00b0C"
+},
+"entity_id": "sensor.temperature_14",
+"state": "17.0"
+},
+{
+"attributes": {
+"device_class": "temperature",
+"friendly_name": "Temperature 15",
+"state_class": "measurement",
+"unit_of_measurement": "\u00b0C"
+},
+"entity_id": "sensor.temperature_15",
+"state": "21.0"
+},
+{
+"attributes": {
+"device_class": "data_rate",
+"friendly_name": "Data Rate 20",
+"state_class": "measurement",
+"unit_of_measurement": "MB/s"
+},
+"entity_id": "sensor.data_rate_20",
+"state": "0.0"
+},
+{
+"attributes": {
+"device_class": "data_rate",
+"friendly_name": "Data Rate 21",
+"state_class": "measurement",
+"unit_of_measurement": "MB/s"
+},
+"entity_id": "sensor.data_rate_21",
+"state": "0.0"
+},
+{
+"attributes": {
+"device_class": "data_rate",
+"friendly_name": "Data Rate 22",
+"state_class": "measurement",
+"unit_of_measurement": "MB/s"
+},
+"entity_id": "sensor.data_rate_22",
+"state": "0.0"
+},
+{
+"attributes": {
+"device_class": "data_rate",
+"friendly_name": "Data Rate 23",
+"state_class": "measurement",
+"unit_of_measurement": "MB/s"
+},
+"entity_id": "sensor.data_rate_23",
+"state": "0.0"
+},
+{
+"attributes": {
+"device_class": "data_rate",
+"friendly_name": "Data Rate 24",
+"state_class": "measurement",
+"unit_of_measurement": "MB/s"
+},
+"entity_id": "sensor.data_rate_24",
+"state": "0.0106441767068273"
+},
+{
+"attributes": {
+"device_class": "data_rate",
+"friendly_name": "Data Rate 25",
+"state_class": "measurement",
+"unit_of_measurement": "MB/s"
+},
+"entity_id": "sensor.data_rate_25",
+"state": "0.0028859437751004"
+},
+{
+"attributes": {
+"device_class": "data_rate",
+"friendly_name": "Data Rate 26",
+"state_class": "measurement",
+"unit_of_measurement": "MB/s"
+},
+"entity_id": "sensor.data_rate_26",
+"state": "0.0"
+},
+{
+"attributes": {
+"device_class": "data_rate",
+"friendly_name": "Data Rate 27",
+"state_class": "measurement",
+"unit_of_measurement": "MB/s"
+},
+"entity_id": "sensor.data_rate_27",
+"state": "0.0"
+},
+{
+"attributes": {
+"device_class": "data_rate",
+"friendly_name": "Data Rate 28",
+"state_class": "measurement",
+"unit_of_measurement": "MB/s"
+},
+"entity_id": "sensor.data_rate_28",
+"state": "unavailable"
+},
+{
+"attributes": {
+"device_class": "data_rate",
+"friendly_name": "Data Rate 29",
+"state_class": "measurement",
+"unit_of_measurement": "MB/s"
+},
+"entity_id": "sensor.data_rate_29",
+"state": "unavailable"
+},
+{
+"attributes": {
+"device_class": "data_rate",
+"friendly_name": "Data Rate 30",
+"state_class": "measurement",
+"unit_of_measurement": "MB/s"
+},
+"entity_id": "sensor.data_rate_30",
+"state": "2.32931726907631e-05"
+},
+{
+"attributes": {
+"device_class": "data_rate",
+"friendly_name": "Data Rate 31",
+"state_class": "measurement",
+"unit_of_measurement": "MB/s"
+},
+"entity_id": "sensor.data_rate_31",
+"state": "0.0"
+},
+{
+"attributes": {
+"device_class": "data_rate",
+"friendly_name": "Data Rate 32",
+"state_class": "measurement",
+"unit_of_measurement": "MB/s"
+},
+"entity_id": "sensor.data_rate_32",
+"state": "0.00656472491909385"
+},
+{
+"attributes": {
+"device_class": "data_rate",
+"friendly_name": "Data Rate 33",
+"state_class": "measurement",
+"unit_of_measurement": "MB/s"
+},
+"entity_id": "sensor.data_rate_33",
+"state": "0.00193932038834951"
+},
+{
+"attributes": {
+"device_class": "data_rate",
+"friendly_name": "Data Rate 34",
+"state_class": "measurement",
+"unit_of_measurement": "MB/s"
+},
+"entity_id": "sensor.data_rate_34",
+"state": "2.7063599458728e-05"
+},
+{
+"attributes": {
+"device_class": "data_rate",
+"friendly_name": "Data Rate 35",
+"state_class": "measurement",
+"unit_of_measurement": "MB/s"
+},
+"entity_id": "sensor.data_rate_35",
+"state": "0.000661847389558233"
+},
+{
+"attributes": {
+"device_class": "data_rate",
+"friendly_name": "Data Rate 36",
+"state_class": "measurement",
+"unit_of_measurement": "MB/s"
+},
+"entity_id": "sensor.data_rate_36",
+"state": "2.32931726907631e-05"
+},
+{
+"attributes": {
+"device_class": "data_rate",
+"friendly_name": "Data Rate 37",
+"state_class": "measurement",
+"unit_of_measurement": "MB/s"
+},
+"entity_id": "sensor.data_rate_37",
+"state": "0.0"
+},
+{
+"attributes": {
+"device_class": "data_rate",
+"friendly_name": "Data Rate 38",
+"state_class": "measurement",
+"unit_of_measurement": "MB/s"
+},
+"entity_id": "sensor.data_rate_38",
+"state": "0.0"
+},
+{
+"attributes": {
+"device_class": "data_rate",
+"friendly_name": "Data Rate 39",
+"state_class": "measurement",
+"unit_of_measurement": "MB/s"
+},
+"entity_id": "sensor.data_rate_39",
+"state": "0.0"
+},
+{
+"attributes": {
+"device_class": "data_rate",
+"friendly_name": "Data Rate 40",
+"state_class": "measurement",
+"unit_of_measurement": "MB/s"
+},
+"entity_id": "sensor.data_rate_40",
+"state": "0.0"
+},
+{
+"attributes": {
+"device_class": "battery",
+"friendly_name": "Battery 18",
+"icon": "mdi:battery-60",
+"unit_of_measurement": "%"
+},
+"entity_id": "sensor.battery_18",
+"state": "60"
+},
+{
+"attributes": {
+"device_class": "pressure",
+"friendly_name": "Pressure 1",
+"icon": "mdi:gauge",
+"unit_of_measurement": "hPa"
+},
+"entity_id": "sensor.pressure_1",
+"state": "997.05"
+},
+{
+"attributes": {
+"device_class": "battery",
+"friendly_name": "Battery 19",
+"state_class": "measurement",
+"unit_of_measurement": "%"
+},
+"entity_id": "sensor.battery_19",
+"state": "9"
+},
+{
+"attributes": {
+"device_class": "battery",
+"friendly_name": "Battery 20",
+"icon": "mdi:battery-alert",
+"state_class": "measurement",
+"unit_of_measurement": "%"
+},
+"entity_id": "sensor.battery_20",
+"state": "25"
+},
+{
+"attributes": {
+"device_class": "pressure",
+"friendly_name": "Pressure 2",
+"state_class": "measurement",
+"unit_of_measurement": "hPa"
+},
+"entity_id": "sensor.pressure_2",
+"state": "988.900024414062"
+},
+{
+"attributes": {
+"device_class": "humidity",
+"friendly_name": "Humidity 1",
+"state_class": "measurement",
+"unit_of_measurement": "%"
+},
+"entity_id": "sensor.humidity_1",
+"state": "57.6873779296875"
+},
+{
+"attributes": {
+"device_class": "temperature",
+"friendly_name": "Temperature 16",
+"state_class": "measurement",
+"unit_of_measurement": "\u00b0C"
+},
+"entity_id": "sensor.temperature_16",
+"state": "20.8252716064453"
+},
+{
+"attributes": {
+"device_class": "signal_strength",
+"friendly_name": "Signal Strength 8",
+"state_class": "measurement",
+"unit_of_measurement": "dBm"
+},
+"entity_id": "sensor.signal_strength_8",
+"state": "-76"
+},
+{
+"attributes": {
+"device_class": "signal_strength",
+"friendly_name": "Signal Strength 9",
+"state_class": "measurement",
+"unit_of_measurement": "dBm"
+},
+"entity_id": "sensor.signal_strength_9",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "timestamp",
+"friendly_name": "Timestamp 9",
+"icon": "mdi:clock-check"
+},
+"entity_id": "sensor.timestamp_9",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "signal_strength",
+"friendly_name": "Signal Strength 10",
+"state_class": "measurement",
+"unit_of_measurement": "dBm"
+},
+"entity_id": "sensor.signal_strength_10",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "temperature",
+"friendly_name": "Temperature 17",
+"state_class": "measurement",
+"unit_of_measurement": "\u00b0C"
+},
+"entity_id": "sensor.temperature_17",
+"state": "35"
+},
+{
+"attributes": {
+"device_class": "temperature",
+"friendly_name": "Temperature 18",
+"state_class": "measurement",
+"unit_of_measurement": "\u00b0C"
+},
+"entity_id": "sensor.temperature_18",
+"state": "35"
+},
+{
+"attributes": {
+"device_class": "temperature",
+"friendly_name": "Temperature 19",
+"state_class": "measurement",
+"unit_of_measurement": "\u00b0C"
+},
+"entity_id": "sensor.temperature_19",
+"state": "35"
+},
+{
+"attributes": {
+"device_class": "temperature",
+"friendly_name": "Temperature 20",
+"state_class": "measurement",
+"unit_of_measurement": "\u00b0C"
+},
+"entity_id": "sensor.temperature_20",
+"state": "35"
+},
+{
+"attributes": {
+"device_class": "temperature",
+"friendly_name": "Temperature 21",
+"state_class": "measurement",
+"unit_of_measurement": "\u00b0C"
+},
+"entity_id": "sensor.temperature_21",
+"state": "35"
+},
+{
+"attributes": {
+"device_class": "temperature",
+"friendly_name": "Temperature 22",
+"state_class": "measurement",
+"unit_of_measurement": "\u00b0C"
+},
+"entity_id": "sensor.temperature_22",
+"state": "34"
+},
+{
+"attributes": {
+"device_class": "temperature",
+"friendly_name": "Temperature 23",
+"state_class": "measurement",
+"unit_of_measurement": "\u00b0C"
+},
+"entity_id": "sensor.temperature_23",
+"state": "35"
+},
+{
+"attributes": {
+"device_class": "temperature",
+"friendly_name": "Temperature 24",
+"state_class": "measurement",
+"unit_of_measurement": "\u00b0C"
+},
+"entity_id": "sensor.temperature_24",
+"state": "35"
+},
+{
+"attributes": {
+"device_class": "temperature",
+"friendly_name": "Temperature 25",
+"state_class": "measurement",
+"unit_of_measurement": "\u00b0C"
+},
+"entity_id": "sensor.temperature_25",
+"state": "75"
+},
+{
+"attributes": {
+"device_class": "temperature",
+"friendly_name": "Temperature 26",
+"unit_of_measurement": "\u00b0C"
+},
+"entity_id": "sensor.temperature_26",
+"state": "35.0"
+},
+{
+"attributes": {
+"device_class": "power",
+"friendly_name": "Power 5",
+"state_class": "measurement",
+"unit_of_measurement": "W"
+},
+"entity_id": "sensor.power_5",
+"state": "8.09"
+},
+{
+"attributes": {
+"device_class": "power",
+"friendly_name": "Power 6",
+"state_class": "measurement",
+"unit_of_measurement": "W"
+},
+"entity_id": "sensor.power_6",
+"state": "0.00"
+},
+{
+"attributes": {
+"device_class": "power",
+"friendly_name": "Power 7",
+"state_class": "measurement",
+"unit_of_measurement": "W"
+},
+"entity_id": "sensor.power_7",
+"state": "1.96"
+},
+{
+"attributes": {
+"device_class": "power",
+"friendly_name": "Power 8",
+"state_class": "measurement",
+"unit_of_measurement": "W"
+},
+"entity_id": "sensor.power_8",
+"state": "0.00"
+},
+{
+"attributes": {
+"device_class": "power",
+"friendly_name": "Power 9",
+"state_class": "measurement",
+"unit_of_measurement": "W"
+},
+"entity_id": "sensor.power_9",
+"state": "0.00"
+},
+{
+"attributes": {
+"device_class": "power",
+"friendly_name": "Power 10",
+"state_class": "measurement",
+"unit_of_measurement": "W"
+},
+"entity_id": "sensor.power_10",
+"state": "1.70"
+},
+{
+"attributes": {
+"device_class": "power",
+"friendly_name": "Power 11",
+"state_class": "measurement",
+"unit_of_measurement": "W"
+},
+"entity_id": "sensor.power_11",
+"state": "0.00"
+},
+{
+"attributes": {
+"device_class": "power",
+"friendly_name": "Power 12",
+"state_class": "measurement",
+"unit_of_measurement": "W"
+},
+"entity_id": "sensor.power_12",
+"state": "0.00"
+},
+{
+"attributes": {
+"device_class": "enum",
+"friendly_name": "Enum 7"
+},
+"entity_id": "sensor.enum_7",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "uptime",
+"friendly_name": "Uptime 2"
+},
+"entity_id": "sensor.uptime_2",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "temperature",
+"friendly_name": "Temperature 27",
+"unit_of_measurement": "\u00b0C"
+},
+"entity_id": "sensor.temperature_27",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "voltage",
+"friendly_name": "Voltage 14",
+"icon": "mdi:flash",
+"state_class": "measurement",
+"unit_of_measurement": "V"
+},
+"entity_id": "sensor.voltage_14",
+"state": "0.844"
+},
+{
+"attributes": {
+"device_class": "frequency",
+"friendly_name": "Frequency 1",
+"icon": "mdi:speedometer",
+"state_class": "measurement",
+"unit_of_measurement": "MHz"
+},
+"entity_id": "sensor.frequency_1",
+"state": "2400.0"
+},
+{
+"attributes": {
+"device_class": "temperature",
+"friendly_name": "Temperature 28",
+"icon": "mdi:thermometer",
+"state_class": "measurement",
+"unit_of_measurement": "\u00b0C"
+},
+"entity_id": "sensor.temperature_28",
+"state": "60.6"
+},
+{
+"attributes": {
+"device_class": "temperature",
+"friendly_name": "Temperature 29",
+"icon": "mdi:thermometer",
+"state_class": "measurement",
+"unit_of_measurement": "\u00b0C"
+},
+"entity_id": "sensor.temperature_29",
+"state": "51.9"
+},
+{
+"attributes": {
+"device_class": "timestamp",
+"friendly_name": "Timestamp 10",
+"icon": "mdi:reminder"
+},
+"entity_id": "sensor.timestamp_10",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "timestamp",
+"friendly_name": "Timestamp 11",
+"icon": "mdi:alarm"
+},
+"entity_id": "sensor.timestamp_11",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "timestamp",
+"friendly_name": "Timestamp 12",
+"icon": "mdi:timer-outline"
+},
+"entity_id": "sensor.timestamp_12",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "monetary",
+"friendly_name": "Monetary 2",
+"state_class": "total",
+"unit_of_measurement": "EUR"
+},
+"entity_id": "sensor.monetary_2",
+"state": "2.16"
+},
+{
+"attributes": {
+"device_class": "current",
+"friendly_name": "Current 3",
+"state_class": "measurement",
+"unit_of_measurement": "A"
+},
+"entity_id": "sensor.current_3",
+"state": "0.964"
+},
+{
+"attributes": {
+"device_class": "current",
+"friendly_name": "Current 4",
+"state_class": "measurement",
+"unit_of_measurement": "A"
+},
+"entity_id": "sensor.current_4",
+"state": "0.575"
+},
+{
+"attributes": {
+"device_class": "current",
+"friendly_name": "Current 5",
+"state_class": "measurement",
+"unit_of_measurement": "A"
+},
+"entity_id": "sensor.current_5",
+"state": "0.354"
+},
+{
+"attributes": {
+"device_class": "current",
+"friendly_name": "Current 6",
+"state_class": "measurement",
+"unit_of_measurement": "A"
+},
+"entity_id": "sensor.current_6",
+"state": "0.035"
+},
+{
+"attributes": {
+"device_class": "energy",
+"friendly_name": "Energy 7",
+"state_class": "total_increasing",
+"unit_of_measurement": "kWh"
+},
+"entity_id": "sensor.energy_7",
+"state": "6.557"
+},
+{
+"attributes": {
+"device_class": "monetary",
+"friendly_name": "Monetary 3",
+"state_class": "total",
+"unit_of_measurement": "EUR"
+},
+"entity_id": "sensor.monetary_3",
+"state": "2.00704219999997"
+},
+{
+"attributes": {
+"device_class": "frequency",
+"friendly_name": "Frequency 2",
+"state_class": "measurement",
+"unit_of_measurement": "Hz"
+},
+"entity_id": "sensor.frequency_2",
+"state": "50.0"
+},
+{
+"attributes": {
+"device_class": "power",
+"friendly_name": "Power 13",
+"state_class": "measurement",
+"unit_of_measurement": "W"
+},
+"entity_id": "sensor.power_13",
+"state": "190.048"
+},
+{
+"attributes": {
+"device_class": "power_factor",
+"friendly_name": "Power Factor 1",
+"state_class": "measurement"
+},
+"entity_id": "sensor.power_factor_1",
+"state": "0.84"
+},
+{
+"attributes": {
+"device_class": "power",
+"friendly_name": "Power 14",
+"state_class": "measurement",
+"unit_of_measurement": "W"
+},
+"entity_id": "sensor.power_14",
+"state": "108.657"
+},
+{
+"attributes": {
+"device_class": "power",
+"friendly_name": "Power 15",
+"state_class": "measurement",
+"unit_of_measurement": "W"
+},
+"entity_id": "sensor.power_15",
+"state": "81.391"
+},
+{
+"attributes": {
+"device_class": "power",
+"friendly_name": "Power 16",
+"state_class": "measurement",
+"unit_of_measurement": "W"
+},
+"entity_id": "sensor.power_16",
+"state": "0.0"
+},
+{
+"attributes": {
+"device_class": "voltage",
+"friendly_name": "Voltage 15",
+"state_class": "measurement",
+"unit_of_measurement": "V"
+},
+"entity_id": "sensor.voltage_15",
+"state": "229.3"
+},
+{
+"attributes": {
+"device_class": "voltage",
+"friendly_name": "Voltage 16",
+"state_class": "measurement",
+"unit_of_measurement": "V"
+},
+"entity_id": "sensor.voltage_16",
+"state": "229.3"
+},
+{
+"attributes": {
+"device_class": "voltage",
+"friendly_name": "Voltage 17",
+"state_class": "measurement",
+"unit_of_measurement": "V"
+},
+"entity_id": "sensor.voltage_17",
+"state": "231.2"
+},
+{
+"attributes": {
+"device_class": "voltage",
+"friendly_name": "Voltage 18",
+"state_class": "measurement",
+"unit_of_measurement": "V"
+},
+"entity_id": "sensor.voltage_18",
+"state": "232.5"
+},
+{
+"attributes": {
+"device_class": "monetary",
+"friendly_name": "Monetary 4",
+"state_class": "total",
+"unit_of_measurement": "EUR"
+},
+"entity_id": "sensor.monetary_4",
+"state": "0.3"
+},
+{
+"attributes": {
+"device_class": "current",
+"friendly_name": "Current 7",
+"state_class": "measurement",
+"unit_of_measurement": "A"
+},
+"entity_id": "sensor.current_7",
+"state": "0.427"
+},
+{
+"attributes": {
+"device_class": "current",
+"friendly_name": "Current 8",
+"state_class": "measurement",
+"unit_of_measurement": "A"
+},
+"entity_id": "sensor.current_8",
+"state": "0.392"
+},
+{
+"attributes": {
+"device_class": "current",
+"friendly_name": "Current 9",
+"state_class": "measurement",
+"unit_of_measurement": "A"
+},
+"entity_id": "sensor.current_9",
+"state": "0.018"
+},
+{
+"attributes": {
+"device_class": "current",
+"friendly_name": "Current 10",
+"state_class": "measurement",
+"unit_of_measurement": "A"
+},
+"entity_id": "sensor.current_10",
+"state": "0.017"
+},
+{
+"attributes": {
+"device_class": "energy",
+"friendly_name": "Energy 8",
+"state_class": "total_increasing",
+"unit_of_measurement": "kWh"
+},
+"entity_id": "sensor.energy_8",
+"state": "0.909"
+},
+{
+"attributes": {
+"device_class": "monetary",
+"friendly_name": "Monetary 5",
+"state_class": "total",
+"unit_of_measurement": "EUR"
+},
+"entity_id": "sensor.monetary_5",
+"state": "0.230089999999996"
+},
+{
+"attributes": {
+"device_class": "frequency",
+"friendly_name": "Frequency 3",
+"state_class": "measurement",
+"unit_of_measurement": "Hz"
+},
+"entity_id": "sensor.frequency_3",
+"state": "50.0"
+},
+{
+"attributes": {
+"device_class": "power",
+"friendly_name": "Power 17",
+"state_class": "measurement",
+"unit_of_measurement": "W"
+},
+"entity_id": "sensor.power_17",
+"state": "46.772"
+},
+{
+"attributes": {
+"device_class": "power_factor",
+"friendly_name": "Power Factor 2",
+"state_class": "measurement"
+},
+"entity_id": "sensor.power_factor_2",
+"state": "0.468"
+},
+{
+"attributes": {
+"device_class": "power",
+"friendly_name": "Power 18",
+"state_class": "measurement",
+"unit_of_measurement": "W"
+},
+"entity_id": "sensor.power_18",
+"state": "47.895"
+},
+{
+"attributes": {
+"device_class": "power",
+"friendly_name": "Power 19",
+"state_class": "measurement",
+"unit_of_measurement": "W"
+},
+"entity_id": "sensor.power_19",
+"state": "-1.123"
+},
+{
+"attributes": {
+"device_class": "power",
+"friendly_name": "Power 20",
+"state_class": "measurement",
+"unit_of_measurement": "W"
+},
+"entity_id": "sensor.power_20",
+"state": "0.0"
+},
+{
+"attributes": {
+"device_class": "voltage",
+"friendly_name": "Voltage 19",
+"state_class": "measurement",
+"unit_of_measurement": "V"
+},
+"entity_id": "sensor.voltage_19",
+"state": "228.9"
+},
+{
+"attributes": {
+"device_class": "voltage",
+"friendly_name": "Voltage 20",
+"state_class": "measurement",
+"unit_of_measurement": "V"
+},
+"entity_id": "sensor.voltage_20",
+"state": "228.9"
+},
+{
+"attributes": {
+"device_class": "voltage",
+"friendly_name": "Voltage 21",
+"state_class": "measurement",
+"unit_of_measurement": "V"
+},
+"entity_id": "sensor.voltage_21",
+"state": "230.2"
+},
+{
+"attributes": {
+"device_class": "voltage",
+"friendly_name": "Voltage 22",
+"state_class": "measurement",
+"unit_of_measurement": "V"
+},
+"entity_id": "sensor.voltage_22",
+"state": "232.7"
+},
+{
+"attributes": {
+"device_class": "energy",
+"friendly_name": "Energy 9",
+"state_class": "total_increasing",
+"unit_of_measurement": "kWh"
+},
+"entity_id": "sensor.energy_9",
+"state": "1.380"
+},
+{
+"attributes": {
+"device_class": "energy",
+"friendly_name": "Energy 10",
+"state_class": "total",
+"unit_of_measurement": "kWh"
+},
+"entity_id": "sensor.energy_10",
+"state": "440.219"
+},
+{
+"attributes": {
+"device_class": "monetary",
+"friendly_name": "Monetary 6",
+"state_class": "total",
+"unit_of_measurement": "EUR"
+},
+"entity_id": "sensor.monetary_6",
+"state": "0.45"
+},
+{
+"attributes": {
+"device_class": "current",
+"friendly_name": "Current 11",
+"state_class": "measurement",
+"unit_of_measurement": "A"
+},
+"entity_id": "sensor.current_11",
+"state": "0.0"
+},
+{
+"attributes": {
+"device_class": "current",
+"friendly_name": "Current 12",
+"state_class": "measurement",
+"unit_of_measurement": "A"
+},
+"entity_id": "sensor.current_12",
+"state": "0.0"
+},
+{
+"attributes": {
+"device_class": "current",
+"friendly_name": "Current 13",
+"state_class": "measurement",
+"unit_of_measurement": "A"
+},
+"entity_id": "sensor.current_13",
+"state": "0.0"
+},
+{
+"attributes": {
+"device_class": "current",
+"friendly_name": "Current 14",
+"state_class": "measurement",
+"unit_of_measurement": "A"
+},
+"entity_id": "sensor.current_14",
+"state": "0.0"
+},
+{
+"attributes": {
+"device_class": "energy",
+"friendly_name": "Energy 11",
+"state_class": "total_increasing",
+"unit_of_measurement": "kWh"
+},
+"entity_id": "sensor.energy_11",
+"state": "1.379"
+},
+{
+"attributes": {
+"device_class": "frequency",
+"friendly_name": "Frequency 4",
+"state_class": "measurement",
+"unit_of_measurement": "Hz"
+},
+"entity_id": "sensor.frequency_4",
+"state": "50.0"
+},
+{
+"attributes": {
+"device_class": "power",
+"friendly_name": "Power 21",
+"state_class": "measurement",
+"unit_of_measurement": "W"
+},
+"entity_id": "sensor.power_21",
+"state": "0.0"
+},
+{
+"attributes": {
+"device_class": "power_factor",
+"friendly_name": "Power Factor 3",
+"state_class": "measurement"
+},
+"entity_id": "sensor.power_factor_3",
+"state": "0.0"
+},
+{
+"attributes": {
+"device_class": "power",
+"friendly_name": "Power 22",
+"state_class": "measurement",
+"unit_of_measurement": "W"
+},
+"entity_id": "sensor.power_22",
+"state": "0.0"
+},
+{
+"attributes": {
+"device_class": "power",
+"friendly_name": "Power 23",
+"state_class": "measurement",
+"unit_of_measurement": "W"
+},
+"entity_id": "sensor.power_23",
+"state": "0.0"
+},
+{
+"attributes": {
+"device_class": "power",
+"friendly_name": "Power 24",
+"state_class": "measurement",
+"unit_of_measurement": "W"
+},
+"entity_id": "sensor.power_24",
+"state": "0.0"
+},
+{
+"attributes": {
+"device_class": "voltage",
+"friendly_name": "Voltage 23",
+"state_class": "measurement",
+"unit_of_measurement": "V"
+},
+"entity_id": "sensor.voltage_23",
+"state": "231.8"
+},
+{
+"attributes": {
+"device_class": "voltage",
+"friendly_name": "Voltage 24",
+"state_class": "measurement",
+"unit_of_measurement": "V"
+},
+"entity_id": "sensor.voltage_24",
+"state": "231.8"
+},
+{
+"attributes": {
+"device_class": "voltage",
+"friendly_name": "Voltage 25",
+"state_class": "measurement",
+"unit_of_measurement": "V"
+},
+"entity_id": "sensor.voltage_25",
+"state": "0.0"
+},
+{
+"attributes": {
+"device_class": "voltage",
+"friendly_name": "Voltage 26",
+"state_class": "measurement",
+"unit_of_measurement": "V"
+},
+"entity_id": "sensor.voltage_26",
+"state": "0.0"
+},
+{
+"attributes": {
+"device_class": "monetary",
+"friendly_name": "Monetary 7",
+"state_class": "total",
+"unit_of_measurement": "EUR"
+},
+"entity_id": "sensor.monetary_7",
+"state": "0.0"
+},
+{
+"attributes": {
+"device_class": "current",
+"friendly_name": "Current 15",
+"state_class": "measurement",
+"unit_of_measurement": "A"
+},
+"entity_id": "sensor.current_15",
+"state": "0.021"
+},
+{
+"attributes": {
+"device_class": "current",
+"friendly_name": "Current 16",
+"state_class": "measurement",
+"unit_of_measurement": "A"
+},
+"entity_id": "sensor.current_16",
+"state": "0.021"
+},
+{
+"attributes": {
+"device_class": "current",
+"friendly_name": "Current 17",
+"state_class": "measurement",
+"unit_of_measurement": "A"
+},
+"entity_id": "sensor.current_17",
+"state": "0.0"
+},
+{
+"attributes": {
+"device_class": "current",
+"friendly_name": "Current 18",
+"state_class": "measurement",
+"unit_of_measurement": "A"
+},
+"entity_id": "sensor.current_18",
+"state": "0.0"
+},
+{
+"attributes": {
+"device_class": "energy",
+"friendly_name": "Energy 12",
+"state_class": "total_increasing",
+"unit_of_measurement": "kWh"
+},
+"entity_id": "sensor.energy_12",
+"state": "0.012"
+},
+{
+"attributes": {
+"device_class": "frequency",
+"friendly_name": "Frequency 5",
+"state_class": "measurement",
+"unit_of_measurement": "Hz"
+},
+"entity_id": "sensor.frequency_5",
+"state": "50.0"
+},
+{
+"attributes": {
+"device_class": "power",
+"friendly_name": "Power 25",
+"state_class": "measurement",
+"unit_of_measurement": "W"
+},
+"entity_id": "sensor.power_25",
+"state": "2.4"
+},
+{
+"attributes": {
+"device_class": "power_factor",
+"friendly_name": "Power Factor 4",
+"state_class": "measurement"
+},
+"entity_id": "sensor.power_factor_4",
+"state": "0.0"
+},
+{
+"attributes": {
+"device_class": "power",
+"friendly_name": "Power 26",
+"state_class": "measurement",
+"unit_of_measurement": "W"
+},
+"entity_id": "sensor.power_26",
+"state": "2.4"
+},
+{
+"attributes": {
+"device_class": "power",
+"friendly_name": "Power 27",
+"state_class": "measurement",
+"unit_of_measurement": "W"
+},
+"entity_id": "sensor.power_27",
+"state": "0.0"
+},
+{
+"attributes": {
+"device_class": "power",
+"friendly_name": "Power 28",
+"state_class": "measurement",
+"unit_of_measurement": "W"
+},
+"entity_id": "sensor.power_28",
+"state": "0.0"
+},
+{
+"attributes": {
+"device_class": "voltage",
+"friendly_name": "Voltage 27",
+"state_class": "measurement",
+"unit_of_measurement": "V"
+},
+"entity_id": "sensor.voltage_27",
+"state": "230.0"
+},
+{
+"attributes": {
+"device_class": "voltage",
+"friendly_name": "Voltage 28",
+"state_class": "measurement",
+"unit_of_measurement": "V"
+},
+"entity_id": "sensor.voltage_28",
+"state": "230.0"
+},
+{
+"attributes": {
+"device_class": "voltage",
+"friendly_name": "Voltage 29",
+"state_class": "measurement",
+"unit_of_measurement": "V"
+},
+"entity_id": "sensor.voltage_29",
+"state": "0.0"
+},
+{
+"attributes": {
+"device_class": "voltage",
+"friendly_name": "Voltage 30",
+"state_class": "measurement",
+"unit_of_measurement": "V"
+},
+"entity_id": "sensor.voltage_30",
+"state": "0.0"
+},
+{
+"attributes": {
+"device_class": "timestamp",
+"friendly_name": "Timestamp 13"
+},
+"entity_id": "sensor.timestamp_13",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "timestamp",
+"friendly_name": "Timestamp 14"
+},
+"entity_id": "sensor.timestamp_14",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "timestamp",
+"friendly_name": "Timestamp 15"
+},
+"entity_id": "sensor.timestamp_15",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "timestamp",
+"friendly_name": "Timestamp 16"
+},
+"entity_id": "sensor.timestamp_16",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "timestamp",
+"friendly_name": "Timestamp 17"
+},
+"entity_id": "sensor.timestamp_17",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "timestamp",
+"friendly_name": "Timestamp 18"
+},
+"entity_id": "sensor.timestamp_18",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "enum",
+"friendly_name": "Enum 8"
+},
+"entity_id": "sensor.enum_8",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "uptime",
+"friendly_name": "Uptime 3"
+},
+"entity_id": "sensor.uptime_3",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "enum",
+"friendly_name": "Enum 9"
+},
+"entity_id": "sensor.enum_9",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "uptime",
+"friendly_name": "Uptime 4"
+},
+"entity_id": "sensor.uptime_4",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "temperature",
+"friendly_name": "Temperature 30",
+"state_class": "measurement"
+},
+"entity_id": "sensor.temperature_30",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "temperature",
+"friendly_name": "Temperature 31",
+"state_class": "measurement"
+},
+"entity_id": "sensor.temperature_31",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "temperature",
+"friendly_name": "Temperature 32",
+"state_class": "measurement"
+},
+"entity_id": "sensor.temperature_32",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "temperature",
+"friendly_name": "Temperature 33",
+"state_class": "measurement"
+},
+"entity_id": "sensor.temperature_33",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "temperature",
+"friendly_name": "Temperature 34",
+"state_class": "measurement",
+"unit_of_measurement": "\u00b0C"
+},
+"entity_id": "sensor.temperature_34",
+"state": "30.0"
+},
+{
+"attributes": {
+"device_class": "temperature",
+"friendly_name": "Temperature 35",
+"state_class": "measurement"
+},
+"entity_id": "sensor.temperature_35",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "temperature",
+"friendly_name": "Temperature 36",
+"state_class": "measurement"
+},
+"entity_id": "sensor.temperature_36",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "temperature",
+"friendly_name": "Temperature 37",
+"state_class": "measurement"
+},
+"entity_id": "sensor.temperature_37",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "timestamp",
+"friendly_name": "Timestamp 19",
+"icon": "mdi:reminder"
+},
+"entity_id": "sensor.timestamp_19",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "timestamp",
+"friendly_name": "Timestamp 20",
+"icon": "mdi:alarm"
+},
+"entity_id": "sensor.timestamp_20",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "timestamp",
+"friendly_name": "Timestamp 21",
+"icon": "mdi:timer-outline"
+},
+"entity_id": "sensor.timestamp_21",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "signal_strength",
+"friendly_name": "Signal Strength 11",
+"state_class": "measurement",
+"unit_of_measurement": "dBm"
+},
+"entity_id": "sensor.signal_strength_11",
+"state": "-67.4"
+},
+{
+"attributes": {
+"device_class": "signal_strength",
+"friendly_name": "Signal Strength 12",
+"state_class": "measurement",
+"unit_of_measurement": "dBm"
+},
+"entity_id": "sensor.signal_strength_12",
+"state": "-53"
+},
+{
+"attributes": {
+"device_class": "signal_strength",
+"friendly_name": "Signal Strength 13",
+"state_class": "measurement",
+"unit_of_measurement": "dBm"
+},
+"entity_id": "sensor.signal_strength_13",
+"state": "-72"
+},
+{
+"attributes": {
+"device_class": "signal_strength",
+"friendly_name": "Signal Strength 14",
+"state_class": "measurement",
+"unit_of_measurement": "dBm"
+},
+"entity_id": "sensor.signal_strength_14",
+"state": "-68"
+},
+{
+"attributes": {
+"device_class": "signal_strength",
+"friendly_name": "Signal Strength 15",
+"state_class": "measurement",
+"unit_of_measurement": "dBm"
+},
+"entity_id": "sensor.signal_strength_15",
+"state": "-64"
+},
+{
+"attributes": {
+"device_class": "signal_strength",
+"friendly_name": "Signal Strength 16",
+"state_class": "measurement",
+"unit_of_measurement": "dBm"
+},
+"entity_id": "sensor.signal_strength_16",
+"state": "unavailable"
+},
+{
+"attributes": {
+"device_class": "signal_strength",
+"friendly_name": "Signal Strength 17",
+"state_class": "measurement",
+"unit_of_measurement": "dBm"
+},
+"entity_id": "sensor.signal_strength_17",
+"state": "-70"
+},
+{
+"attributes": {
+"device_class": "signal_strength",
+"friendly_name": "Signal Strength 18",
+"state_class": "measurement",
+"unit_of_measurement": "dBm"
+},
+"entity_id": "sensor.signal_strength_18",
+"state": "-55"
+},
+{
+"attributes": {
+"device_class": "signal_strength",
+"friendly_name": "Signal Strength 19",
+"state_class": "measurement",
+"unit_of_measurement": "dBm"
+},
+"entity_id": "sensor.signal_strength_19",
+"state": "-71"
+},
+{
+"attributes": {
+"device_class": "signal_strength",
+"friendly_name": "Signal Strength 20",
+"state_class": "measurement",
+"unit_of_measurement": "dBm"
+},
+"entity_id": "sensor.signal_strength_20",
+"state": "-54"
+},
+{
+"attributes": {
+"device_class": "signal_strength",
+"friendly_name": "Signal Strength 21",
+"state_class": "measurement",
+"unit_of_measurement": "dBm"
+},
+"entity_id": "sensor.signal_strength_21",
+"state": "-64"
+},
+{
+"attributes": {
+"device_class": "signal_strength",
+"friendly_name": "Signal Strength 22",
+"state_class": "measurement",
+"unit_of_measurement": "dBm"
+},
+"entity_id": "sensor.signal_strength_22",
+"state": "unavailable"
+},
+{
+"attributes": {
+"device_class": "signal_strength",
+"friendly_name": "Signal Strength 23",
+"state_class": "measurement",
+"unit_of_measurement": "dBm"
+},
+"entity_id": "sensor.signal_strength_23",
+"state": "-69"
+},
+{
+"attributes": {
+"device_class": "signal_strength",
+"friendly_name": "Signal Strength 24",
+"state_class": "measurement",
+"unit_of_measurement": "dBm"
+},
+"entity_id": "sensor.signal_strength_24",
+"state": "-72"
+},
+{
+"attributes": {
+"device_class": "signal_strength",
+"friendly_name": "Signal Strength 25",
+"state_class": "measurement",
+"unit_of_measurement": "dBm"
+},
+"entity_id": "sensor.signal_strength_25",
+"state": "unavailable"
+},
+{
+"attributes": {
+"device_class": "signal_strength",
+"friendly_name": "Signal Strength 26",
+"state_class": "measurement",
+"unit_of_measurement": "dBm"
+},
+"entity_id": "sensor.signal_strength_26",
+"state": "unavailable"
+},
+{
+"attributes": {
+"device_class": "signal_strength",
+"friendly_name": "Signal Strength 27",
+"state_class": "measurement",
+"unit_of_measurement": "dBm"
+},
+"entity_id": "sensor.signal_strength_27",
+"state": "-72"
+},
+{
+"attributes": {
+"device_class": "signal_strength",
+"friendly_name": "Signal Strength 28",
+"state_class": "measurement",
+"unit_of_measurement": "dBm"
+},
+"entity_id": "sensor.signal_strength_28",
+"state": "unavailable"
+},
+{
+"attributes": {
+"device_class": "signal_strength",
+"friendly_name": "Signal Strength 29",
+"state_class": "measurement",
+"unit_of_measurement": "dBm"
+},
+"entity_id": "sensor.signal_strength_29",
+"state": "-61"
+},
+{
+"attributes": {
+"device_class": "signal_strength",
+"friendly_name": "Signal Strength 30",
+"state_class": "measurement",
+"unit_of_measurement": "dBm"
+},
+"entity_id": "sensor.signal_strength_30",
+"state": "-87"
+},
+{
+"attributes": {
+"device_class": "signal_strength",
+"friendly_name": "Signal Strength 31",
+"state_class": "measurement",
+"unit_of_measurement": "dBm"
+},
+"entity_id": "sensor.signal_strength_31",
+"state": "-64.8"
+},
+{
+"attributes": {
+"device_class": "signal_strength",
+"friendly_name": "Signal Strength 32",
+"state_class": "measurement",
+"unit_of_measurement": "dBm"
+},
+"entity_id": "sensor.signal_strength_32",
+"state": "-54"
+},
+{
+"attributes": {
+"device_class": "signal_strength",
+"friendly_name": "Signal Strength 33",
+"state_class": "measurement",
+"unit_of_measurement": "dBm"
+},
+"entity_id": "sensor.signal_strength_33",
+"state": "-72"
+},
+{
+"attributes": {
+"device_class": "voltage",
+"friendly_name": "Voltage 31",
+"state_class": "measurement",
+"unit_of_measurement": "V"
+},
+"entity_id": "sensor.voltage_31",
+"state": "228.9"
+},
+{
+"attributes": {
+"device_class": "battery",
+"friendly_name": "Battery 21",
+"state_class": "measurement",
+"unit_of_measurement": "%"
+},
+"entity_id": "sensor.battery_21",
+"state": "100"
+},
+{
+"attributes": {
+"device_class": "voltage",
+"friendly_name": "Voltage 32",
+"state_class": "measurement",
+"unit_of_measurement": "V"
+},
+"entity_id": "sensor.voltage_32",
+"state": "26.80"
+},
+{
+"attributes": {
+"device_class": "frequency",
+"friendly_name": "Frequency 6",
+"state_class": "measurement",
+"unit_of_measurement": "Hz"
+},
+"entity_id": "sensor.frequency_6",
+"state": "50.1"
+},
+{
+"attributes": {
+"device_class": "voltage",
+"friendly_name": "Voltage 33",
+"state_class": "measurement",
+"unit_of_measurement": "V"
+},
+"entity_id": "sensor.voltage_33",
+"state": "230.1"
+},
+{
+"attributes": {
+"device_class": "enum",
+"friendly_name": "Enum 10"
+},
+"entity_id": "sensor.enum_10",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "temperature",
+"friendly_name": "Temperature 38",
+"state_class": "measurement",
+"unit_of_measurement": "\u00b0C"
+},
+"entity_id": "sensor.temperature_38",
+"state": "25.0"
+},
+{
+"attributes": {
+"device_class": "timestamp",
+"friendly_name": "Timestamp 22",
+"icon": "mdi:calendar-alert"
+},
+"entity_id": "sensor.timestamp_22",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "timestamp",
+"friendly_name": "Timestamp 23",
+"icon": "mdi:calendar-alert"
+},
+"entity_id": "sensor.timestamp_23",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "enum",
+"friendly_name": "Enum 11"
+},
+"entity_id": "sensor.enum_11",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "uptime",
+"friendly_name": "Uptime 5"
+},
+"entity_id": "sensor.uptime_5",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "temperature",
+"friendly_name": "Temperature 39",
+"icon": "mdi:thermometer",
+"state_class": "measurement",
+"unit_of_measurement": "\u00b0C"
+},
+"entity_id": "sensor.temperature_39",
+"state": "57.25"
+},
+{
+"attributes": {
+"device_class": "temperature",
+"friendly_name": "Temperature 40",
+"icon": "mdi:thermometer",
+"state_class": "measurement",
+"unit_of_measurement": "\u00b0C"
+},
+"entity_id": "sensor.temperature_40",
+"state": "60.25"
+},
+{
+"attributes": {
+"device_class": "power",
+"friendly_name": "Power 29",
+"icon": "mdi:flash",
+"state_class": "measurement",
+"unit_of_measurement": "W"
+},
+"entity_id": "sensor.power_29",
+"state": "10.95"
+},
+{
+"attributes": {
+"device_class": "timestamp",
+"friendly_name": "Timestamp 24",
+"icon": "mdi:clock-outline"
+},
+"entity_id": "sensor.timestamp_24",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "enum",
+"friendly_name": "Enum 12"
+},
+"entity_id": "sensor.enum_12",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "enum",
+"friendly_name": "Enum 13"
+},
+"entity_id": "sensor.enum_13",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "enum",
+"friendly_name": "Enum 14",
+"icon": "mdi:tumble-dryer"
+},
+"entity_id": "sensor.enum_14",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "timestamp",
+"friendly_name": "Timestamp 25"
+},
+"entity_id": "sensor.timestamp_25",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "energy",
+"friendly_name": "Energy 13",
+"state_class": "total_increasing",
+"unit_of_measurement": "kWh"
+},
+"entity_id": "sensor.energy_13",
+"state": "0.1"
+},
+{
+"attributes": {
+"device_class": "enum",
+"friendly_name": "Enum 15"
+},
+"entity_id": "sensor.enum_15",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "enum",
+"friendly_name": "Enum 16"
+},
+"entity_id": "sensor.enum_16",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "enum",
+"friendly_name": "Enum 17"
+},
+"entity_id": "sensor.enum_17",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "timestamp",
+"friendly_name": "Timestamp 26"
+},
+"entity_id": "sensor.timestamp_26",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "duration",
+"friendly_name": "Duration 1",
+"unit_of_measurement": "h"
+},
+"entity_id": "sensor.duration_1",
+"state": "0.0"
+},
+{
+"attributes": {
+"device_class": "enum",
+"friendly_name": "Enum 18"
+},
+"entity_id": "sensor.enum_18",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "duration",
+"friendly_name": "Duration 2",
+"unit_of_measurement": "min"
+},
+"entity_id": "sensor.duration_2",
+"state": "24"
+},
+{
+"attributes": {
+"device_class": "duration",
+"friendly_name": "Duration 3",
+"unit_of_measurement": "min"
+},
+"entity_id": "sensor.duration_3",
+"state": "16"
+},
+{
+"attributes": {
+"device_class": "enum",
+"friendly_name": "Enum 19",
+"icon": "mdi:washing-machine"
+},
+"entity_id": "sensor.enum_19",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "timestamp",
+"friendly_name": "Timestamp 27"
+},
+"entity_id": "sensor.timestamp_27",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "energy",
+"friendly_name": "Energy 14",
+"state_class": "total_increasing",
+"unit_of_measurement": "kWh"
+},
+"entity_id": "sensor.energy_14",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "enum",
+"friendly_name": "Enum 20"
+},
+"entity_id": "sensor.enum_20",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "enum",
+"friendly_name": "Enum 21"
+},
+"entity_id": "sensor.enum_21",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "enum",
+"friendly_name": "Enum 22"
+},
+"entity_id": "sensor.enum_22",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "timestamp",
+"friendly_name": "Timestamp 28"
+},
+"entity_id": "sensor.timestamp_28",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "duration",
+"friendly_name": "Duration 4",
+"unit_of_measurement": "h"
+},
+"entity_id": "sensor.duration_4",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "duration",
+"friendly_name": "Duration 5",
+"unit_of_measurement": "min"
+},
+"entity_id": "sensor.duration_5",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "duration",
+"friendly_name": "Duration 6",
+"unit_of_measurement": "min"
+},
+"entity_id": "sensor.duration_6",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "water",
+"friendly_name": "Water 1",
+"state_class": "total_increasing",
+"unit_of_measurement": "L"
+},
+"entity_id": "sensor.water_1",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "energy",
+"friendly_name": "Energy 15",
+"state_class": "total_increasing",
+"unit_of_measurement": "kWh"
+},
+"entity_id": "sensor.energy_15",
+"state": "14.0999994277954"
+},
+{
+"attributes": {
+"device_class": "power",
+"friendly_name": "Power 30",
+"state_class": "measurement",
+"unit_of_measurement": "W"
+},
+"entity_id": "sensor.power_30",
+"state": "28.7999992370605"
+},
+{
+"attributes": {
+"device_class": "signal_strength",
+"friendly_name": "Signal Strength 34",
+"unit_of_measurement": "dBm"
+},
+"entity_id": "sensor.signal_strength_34",
+"state": "-58"
+},
+{
+"attributes": {
+"device_class": "voltage",
+"friendly_name": "Voltage 34",
+"state_class": "measurement",
+"unit_of_measurement": "V"
+},
+"entity_id": "sensor.voltage_34",
+"state": "233.100006103516"
+},
+{
+"attributes": {
+"device_class": "current",
+"friendly_name": "Current 19",
+"state_class": "measurement",
+"unit_of_measurement": "A"
+},
+"entity_id": "sensor.current_19",
+"state": "0.140000000596046"
+},
+{
+"attributes": {
+"device_class": "timestamp",
+"friendly_name": "Timestamp 29",
+"icon": "mdi:reminder"
+},
+"entity_id": "sensor.timestamp_29",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "timestamp",
+"friendly_name": "Timestamp 30",
+"icon": "mdi:alarm"
+},
+"entity_id": "sensor.timestamp_30",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "timestamp",
+"friendly_name": "Timestamp 31",
+"icon": "mdi:timer-outline"
+},
+"entity_id": "sensor.timestamp_31",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "battery",
+"friendly_name": "Battery 22",
+"state_class": "measurement",
+"unit_of_measurement": "%"
+},
+"entity_id": "sensor.battery_22",
+"state": "45"
+},
+{
+"attributes": {
+"device_class": "voltage",
+"friendly_name": "Voltage 35",
+"state_class": "measurement",
+"unit_of_measurement": "V"
+},
+"entity_id": "sensor.voltage_35",
+"state": "3.806"
+},
+{
+"attributes": {
+"device_class": "enum",
+"friendly_name": "Enum 23"
+},
+"entity_id": "sensor.enum_23",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "humidity",
+"friendly_name": "Humidity 2",
+"state_class": "measurement",
+"unit_of_measurement": "%"
+},
+"entity_id": "sensor.humidity_2",
+"state": "54.0"
+},
+{
+"attributes": {
+"device_class": "battery",
+"friendly_name": "Battery 23",
+"state_class": "measurement",
+"unit_of_measurement": "%"
+},
+"entity_id": "sensor.battery_23",
+"state": "78"
+},
+{
+"attributes": {
+"device_class": "current",
+"friendly_name": "Current 20",
+"state_class": "measurement",
+"unit_of_measurement": "A"
+},
+"entity_id": "sensor.current_20",
+"state": "0"
+},
+{
+"attributes": {
+"device_class": "enum",
+"friendly_name": "Enum 24",
+"icon": "mdi:ev-plug-type2"
+},
+"entity_id": "sensor.enum_24",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "power",
+"friendly_name": "Power 31",
+"state_class": "measurement",
+"unit_of_measurement": "kW"
+},
+"entity_id": "sensor.power_31",
+"state": "0"
+},
+{
+"attributes": {
+"device_class": "voltage",
+"friendly_name": "Voltage 36",
+"state_class": "measurement",
+"unit_of_measurement": "V"
+},
+"entity_id": "sensor.voltage_36",
+"state": "0"
+},
+{
+"attributes": {
+"device_class": "enum",
+"friendly_name": "Enum 25",
+"icon": "mdi:ev-station"
+},
+"entity_id": "sensor.enum_25",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "energy",
+"friendly_name": "Energy 16",
+"icon": "mdi:lightning-bolt",
+"unit_of_measurement": "kWh"
+},
+"entity_id": "sensor.energy_16",
+"state": "41.7"
+},
+{
+"attributes": {
+"device_class": "timestamp",
+"friendly_name": "Timestamp 32",
+"icon": "mdi:clock-digital"
+},
+"entity_id": "sensor.timestamp_32",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "timestamp",
+"friendly_name": "Timestamp 33",
+"icon": "mdi:clock-check-outline"
+},
+"entity_id": "sensor.timestamp_33",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "timestamp",
+"friendly_name": "Timestamp 34",
+"icon": "mdi:key-refresh"
+},
+"entity_id": "sensor.timestamp_34",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "duration",
+"friendly_name": "Duration 7",
+"icon": "mdi:fan-clock",
+"unit_of_measurement": "s"
+},
+"entity_id": "sensor.duration_7",
+"state": "0"
+},
+{
+"attributes": {
+"device_class": "timestamp",
+"friendly_name": "Timestamp 35",
+"icon": "mdi:timer-sand"
+},
+"entity_id": "sensor.timestamp_35",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "distance",
+"friendly_name": "Distance 1",
+"icon": "mdi:counter",
+"state_class": "total_increasing",
+"unit_of_measurement": "km"
+},
+"entity_id": "sensor.distance_1",
+"state": "1440"
+},
+{
+"attributes": {
+"device_class": "timestamp",
+"friendly_name": "Timestamp 36",
+"icon": "mdi:clock-check-outline"
+},
+"entity_id": "sensor.timestamp_36",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "energy",
+"friendly_name": "Energy 17",
+"icon": "mdi:battery-clock",
+"state_class": "total",
+"unit_of_measurement": "kWh"
+},
+"entity_id": "sensor.energy_17",
+"state": "3.2"
+},
+{
+"attributes": {
+"device_class": "distance",
+"friendly_name": "Distance 2",
+"icon": "mdi:map-marker-distance",
+"state_class": "measurement",
+"unit_of_measurement": "km"
+},
+"entity_id": "sensor.distance_2",
+"state": "299"
+},
+{
+"attributes": {
+"device_class": "enum",
+"friendly_name": "Enum 26",
+"icon": "mdi:map-marker-distance"
+},
+"entity_id": "sensor.enum_26",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "enum",
+"friendly_name": "Enum 27",
+"icon": "mdi:car-shift-pattern"
+},
+"entity_id": "sensor.enum_27",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "speed",
+"friendly_name": "Speed 1",
+"state_class": "measurement",
+"unit_of_measurement": "km/h"
+},
+"entity_id": "sensor.speed_1",
+"state": "0.0"
+},
+{
+"attributes": {
+"device_class": "pressure",
+"friendly_name": "Pressure 3",
+"icon": "mdi:car-tire-alert",
+"state_class": "measurement",
+"unit_of_measurement": "kPa"
+},
+"entity_id": "sensor.pressure_3",
+"state": "278"
+},
+{
+"attributes": {
+"device_class": "pressure",
+"friendly_name": "Pressure 4",
+"icon": "mdi:car-tire-alert",
+"state_class": "measurement",
+"unit_of_measurement": "kPa"
+},
+"entity_id": "sensor.pressure_4",
+"state": "278"
+},
+{
+"attributes": {
+"device_class": "pressure",
+"friendly_name": "Pressure 5",
+"icon": "mdi:car-tire-alert",
+"state_class": "measurement",
+"unit_of_measurement": "kPa"
+},
+"entity_id": "sensor.pressure_5",
+"state": "281"
+},
+{
+"attributes": {
+"device_class": "pressure",
+"friendly_name": "Pressure 6",
+"icon": "mdi:car-tire-alert",
+"state_class": "measurement",
+"unit_of_measurement": "kPa"
+},
+"entity_id": "sensor.pressure_6",
+"state": "281"
+},
+{
+"attributes": {
+"device_class": "enum",
+"friendly_name": "Enum 28",
+"icon": "mdi:car"
+},
+"entity_id": "sensor.enum_28",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "enum",
+"friendly_name": "Enum 29"
+},
+"entity_id": "sensor.enum_29",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "enum",
+"friendly_name": "Enum 30"
+},
+"entity_id": "sensor.enum_30",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "frequency",
+"friendly_name": "Frequency 7",
+"state_class": "measurement",
+"unit_of_measurement": "MHz"
+},
+"entity_id": "sensor.frequency_7",
+"state": "100"
+},
+{
+"attributes": {
+"device_class": "timestamp",
+"friendly_name": "Timestamp 37"
+},
+"entity_id": "sensor.timestamp_37",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "signal_strength",
+"friendly_name": "Signal Strength 35",
+"state_class": "measurement",
+"unit_of_measurement": "dBm"
+},
+"entity_id": "sensor.signal_strength_35",
+"state": "-91"
+},
+{
+"attributes": {
+"device_class": "signal_strength",
+"friendly_name": "Signal Strength 36",
+"state_class": "measurement",
+"unit_of_measurement": "dBm"
+},
+"entity_id": "sensor.signal_strength_36",
+"state": "-77"
+},
+{
+"attributes": {
+"device_class": "signal_strength",
+"friendly_name": "Signal Strength 37",
+"state_class": "measurement",
+"unit_of_measurement": "dBm"
+},
+"entity_id": "sensor.signal_strength_37",
+"state": "-93"
+},
+{
+"attributes": {
+"device_class": "duration",
+"friendly_name": "Duration 8",
+"icon": "mdi:timer-outline",
+"state_class": "measurement",
+"unit_of_measurement": "ms"
+},
+"entity_id": "sensor.duration_8",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "duration",
+"friendly_name": "Duration 9",
+"icon": "mdi:timer-sand",
+"state_class": "measurement",
+"unit_of_measurement": "ms"
+},
+"entity_id": "sensor.duration_9",
+"state": "unknown"
+},
+{
+"attributes": {
+"device_class": "duration",
+"friendly_name": "Duration 10",
+"icon": "mdi:clock-alert-outline",
+"state_class": "measurement",
+"unit_of_measurement": "s"
+},
+"entity_id": "sensor.duration_10",
+"state": "4"
+},
+{
+"attributes": {
+"device_class": "timestamp",
+"friendly_name": "Timestamp 38"
+},
+"entity_id": "sensor.timestamp_38",
+"state": "unknown"
+},
+{
+"attributes": {
+"azimuth": 265.89,
+"elevation": -27.27,
+"friendly_name": "Sun 1"
+},
+"entity_id": "sun.sun_1",
+"state": "below_horizon"
+},
+{
+"attributes": {
+"friendly_name": "Switch 1",
+"icon": "mdi:theme-light-dark"
+},
+"entity_id": "switch.switch_1",
+"state": "on"
+},
+{
+"attributes": {
+"friendly_name": "Switch 2",
+"icon": "mdi:theme-light-dark"
+},
+"entity_id": "switch.switch_2",
+"state": "on"
+},
+{
+"attributes": {
+"friendly_name": "Switch 3",
+"icon": "mdi:hand-back-right"
+},
+"entity_id": "switch.switch_3",
+"state": "off"
+},
+{
+"attributes": {
+"friendly_name": "Switch 4",
+"icon": "mdi:theme-light-dark"
+},
+"entity_id": "switch.switch_4",
+"state": "on"
+},
+{
+"attributes": {
+"friendly_name": "Switch 5",
+"icon": "mdi:theme-light-dark"
+},
+"entity_id": "switch.switch_5",
+"state": "on"
+},
+{
+"attributes": {
+"friendly_name": "Switch 6",
+"icon": "mdi:brightness-4"
+},
+"entity_id": "switch.switch_6",
+"state": "off"
+},
+{
+"attributes": {
+"friendly_name": "Switch 7",
+"icon": "mdi:brightness-4"
+},
+"entity_id": "switch.switch_7",
+"state": "off"
+},
+{
+"attributes": {
+"friendly_name": "Switch 8",
+"icon": "mdi:brightness-4"
+},
+"entity_id": "switch.switch_8",
+"state": "off"
+},
+{
+"attributes": {
+"friendly_name": "Switch 9",
+"icon": "mdi:brightness-4"
+},
+"entity_id": "switch.switch_9",
+"state": "off"
+},
+{
+"attributes": {
+"friendly_name": "Switch 10",
+"icon": "mdi:brightness-4"
+},
+"entity_id": "switch.switch_10",
+"state": "off"
+},
+{
+"attributes": {
+"friendly_name": "Switch 11",
+"icon": "mdi:sun-thermometer"
+},
+"entity_id": "switch.switch_11",
+"state": "on"
+},
+{
+"attributes": {
+"friendly_name": "Switch 12",
+"icon": "mdi:sun-thermometer"
+},
+"entity_id": "switch.switch_12",
+"state": "on"
+},
+{
+"attributes": {
+"friendly_name": "Switch 13",
+"icon": "mdi:sun-thermometer"
+},
+"entity_id": "switch.switch_13",
+"state": "on"
+},
+{
+"attributes": {
+"friendly_name": "Switch 14",
+"icon": "mdi:sun-thermometer"
+},
+"entity_id": "switch.switch_14",
+"state": "on"
+},
+{
+"attributes": {
+"friendly_name": "Switch 15",
+"icon": "mdi:sun-thermometer"
+},
+"entity_id": "switch.switch_15",
+"state": "on"
+},
+{
+"attributes": {
+"friendly_name": "Switch 16",
+"icon": "mdi:theme-light-dark"
+},
+"entity_id": "switch.switch_16",
+"state": "on"
+},
+{
+"attributes": {
+"friendly_name": "Switch 17",
+"icon": "mdi:theme-light-dark"
+},
+"entity_id": "switch.switch_17",
+"state": "on"
+},
+{
+"attributes": {
+"friendly_name": "Switch 18",
+"icon": "mdi:theme-light-dark"
+},
+"entity_id": "switch.switch_18",
+"state": "on"
+},
+{
+"attributes": {
+"friendly_name": "Switch 19",
+"icon": "mdi:theme-light-dark"
+},
+"entity_id": "switch.switch_19",
+"state": "on"
+},
+{
+"attributes": {
+"friendly_name": "Switch 20",
+"icon": "mdi:sleep"
+},
+"entity_id": "switch.switch_20",
+"state": "off"
+},
+{
+"attributes": {
+"friendly_name": "Switch 21",
+"icon": "mdi:sleep"
+},
+"entity_id": "switch.switch_21",
+"state": "off"
+},
+{
+"attributes": {
+"friendly_name": "Switch 22",
+"icon": "mdi:sleep"
+},
+"entity_id": "switch.switch_22",
+"state": "off"
+},
+{
+"attributes": {
+"friendly_name": "Switch 23",
+"icon": "mdi:sleep"
+},
+"entity_id": "switch.switch_23",
+"state": "off"
+},
+{
+"attributes": {
+"friendly_name": "Switch 24",
+"icon": "mdi:sleep"
+},
+"entity_id": "switch.switch_24",
+"state": "off"
+},
+{
+"attributes": {
+"friendly_name": "Switch 25",
+"icon": "mdi:theme-light-dark"
+},
+"entity_id": "switch.switch_25",
+"state": "on"
+},
+{
+"attributes": {
+"device_class": "switch",
+"friendly_name": "Switch 26",
+"icon": "mdi:minus-circle-off"
+},
+"entity_id": "switch.switch_26",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "switch",
+"friendly_name": "Switch 27",
+"icon": "mdi:shuffle-disabled"
+},
+"entity_id": "switch.switch_27",
+"state": "unavailable"
+},
+{
+"attributes": {
+"device_class": "switch",
+"friendly_name": "Switch 28",
+"icon": "mdi:repeat-off"
+},
+"entity_id": "switch.switch_28",
+"state": "unavailable"
+},
+{
+"attributes": {
+"device_class": "switch",
+"friendly_name": "Switch 29"
+},
+"entity_id": "switch.switch_29",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "switch",
+"friendly_name": "Switch 30"
+},
+"entity_id": "switch.switch_30",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "switch",
+"friendly_name": "Switch 31"
+},
+"entity_id": "switch.switch_31",
+"state": "off"
+},
+{
+"attributes": {
+"friendly_name": "Switch 32"
+},
+"entity_id": "switch.switch_32",
+"state": "off"
+},
+{
+"attributes": {
+"friendly_name": "Switch 33"
+},
+"entity_id": "switch.switch_33",
+"state": "off"
+},
+{
+"attributes": {
+"friendly_name": "Switch 34"
+},
+"entity_id": "switch.switch_34",
+"state": "off"
+},
+{
+"attributes": {
+"friendly_name": "Switch 35"
+},
+"entity_id": "switch.switch_35",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "outlet",
+"friendly_name": "Outlet 1"
+},
+"entity_id": "switch.outlet_1",
+"state": "on"
+},
+{
+"attributes": {
+"friendly_name": "Switch 36"
+},
+"entity_id": "switch.switch_36",
+"state": "off"
+},
+{
+"attributes": {
+"friendly_name": "Switch 37"
+},
+"entity_id": "switch.switch_37",
+"state": "on"
+},
+{
+"attributes": {
+"friendly_name": "Switch 38"
+},
+"entity_id": "switch.switch_38",
+"state": "off"
+},
+{
+"attributes": {
+"friendly_name": "Switch 39"
+},
+"entity_id": "switch.switch_39",
+"state": "off"
+},
+{
+"attributes": {
+"friendly_name": "Switch 40"
+},
+"entity_id": "switch.switch_40",
+"state": "off"
+},
+{
+"attributes": {
+"device_class": "outlet",
+"friendly_name": "Outlet 2"
+},
+"entity_id": "switch.outlet_2",
+"state": "on"
+},
+{
+"attributes": {
+"device_class": "outlet",
+"friendly_name": "Outlet 3"
+},
+"entity_id": "switch.outlet_3",
+"state": "on"
+},
+{
+"attributes": {
+"device_class": "outlet",
+"friendly_name": "Outlet 4"
+},
+"entity_id": "switch.outlet_4",
+"state": "on"
+},
+{
+"attributes": {
+"device_class": "outlet",
+"friendly_name": "Outlet 5"
+},
+"entity_id": "switch.outlet_5",
+"state": "on"
+},
+{
+"attributes": {
+"device_class": "outlet",
+"friendly_name": "Outlet 6"
+},
+"entity_id": "switch.outlet_6",
+"state": "on"
+},
+{
+"attributes": {
+"device_class": "outlet",
+"friendly_name": "Outlet 7"
+},
+"entity_id": "switch.outlet_7",
+"state": "on"
+},
+{
+"attributes": {
+"device_class": "outlet",
+"friendly_name": "Outlet 8"
+},
+"entity_id": "switch.outlet_8",
+"state": "on"
+},
+{
+"attributes": {
+"device_class": "outlet",
+"friendly_name": "Outlet 9"
+},
+"entity_id": "switch.outlet_9",
+"state": "on"
+},
+{
+"attributes": {
+"friendly_name": "Timer 1",
+"icon": "mdi:timer-lock-outline"
+},
+"entity_id": "timer.timer_1",
+"state": "idle"
+},
+{
+"attributes": {
+"friendly_name": "Timer 2",
+"icon": "mdi:shower"
+},
+"entity_id": "timer.timer_2",
+"state": "idle"
+},
+{
+"attributes": {
+"friendly_name": "Timer 3",
+"icon": "mdi:thermometer-alert"
+},
+"entity_id": "timer.timer_3",
+"state": "idle"
+},
+{
+"attributes": {
+"cloud_coverage": 100.0,
+"friendly_name": "Weather 1",
+"humidity": 95,
+"pressure": 1027.7,
+"supported_features": 3,
+"temperature": 6.5,
+"wind_speed": 5.0
+},
+"entity_id": "weather.weather_1",
+"state": "cloudy"
+},
+{
+"attributes": {
+"friendly_name": "Zone 1",
+"icon": "mdi:home"
+},
+"entity_id": "zone.zone_1",
+"state": "3"
+}
+]
+}

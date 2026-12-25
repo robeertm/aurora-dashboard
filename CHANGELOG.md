@@ -7,6 +7,9 @@
 
 ## Unreleased
 
+### Added
+- Test stage (`tools/pruefbuehne/`): every view of the public dashboard on one static page that needs neither Home Assistant nor a network. A stand-in `hass` is built from an anonymised snapshot of the states (entity ids, names and free text replaced; only numbers and short state words kept), `callService` is a stub that only counts and never leaves the page, and the real `dist/aurora-effects.js` is loaded as it is. `rundgang.py` tours all views in WebKit at 390 and 1440 px. First test file of the repo for it: `tests/test_pruefbuehne.py`.
+
 ## 2.46.0
 
 ### Added

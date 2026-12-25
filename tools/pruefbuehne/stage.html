@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aurora test stage</title>
+<style>
+  :root { --aurora-fx: 1; color-scheme: dark; }
+  body { margin: 0; background: #11111b; color: #cdd6f4; font: 14px system-ui, sans-serif; }
+  nav { display: flex; gap: 6px; flex-wrap: wrap; padding: 8px; position: sticky; top: 0; background: #181825; z-index: 5; }
+  nav button { min-height: 44px; padding: 0 14px; border: 0; border-radius: 10px; background: #313244; color: inherit; font: inherit; }
+  nav button.on { background: #89b4fa; color: #11111b; }
+  main { padding: 8px; }
+  .sec { display: grid; gap: 8px; margin-bottom: 12px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  .grp { grid-column: 1 / -1; display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  ha-card { display: block; box-sizing: border-box; min-height: 64px; padding: 10px; border-radius: 12px; background: #1e1e2e; overflow-wrap: anywhere; }
+  ha-card b { display: block; } ha-card small { color: #a6adc8; } ha-card .v { color: #a6e3a1; }
+  #calls { position: fixed; right: 6px; bottom: 6px; font-size: 11px; color: #a6adc8; }
+</style></head>
+<body>
+<nav id="nav"></nav><main id="main"></main><div id="calls">calls: <span id="n">0</span></div>
+<script src="data.js"></script>
+<script src="stage.js"></script>
+<script src="aurora-effects.js"></script>
+</body></html>

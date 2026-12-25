@@ -672,6 +672,20 @@ of idle time on a real installation (1450 entities), not guessed.
   `device_entities`, `states.x` scans) into a *template sensor* with a time
   trigger, never onto a card. Cards re-render on every state change.
 
+## Development: the test stage
+
+`tools/pruefbuehne/` lets you check layout and the helper without a Home
+Assistant and without a network:
+
+    python3 tools/pruefbuehne/stage.py out      # builds out/index.html (open it from a file or any static server)
+    python3 tools/pruefbuehne/snapshot.py       # refresh snapshot.json from a running instance (read-only GET /api/states)
+    python3 tools/pruefbuehne/stage.py --views  # refresh views.json after the public dashboard changed
+
+The snapshot is anonymised before it is written (ids, names and free text are
+replaced). The stage draws every card as a plain tile, not with the third-party
+card code; `callService` only counts calls. `rundgang.py` photographs all views
+in WebKit at 390 and 1440 px.
+
 ## Privacy and network connections
 
 Aurora is a theme, a dashboard definition and one JavaScript helper that run inside your own Home Assistant. It sends nothing to the developer, has no telemetry or analytics, and loads no script, font or image from a third-party host. The helper's other requests (`fetch`) go only to your own Home Assistant.
