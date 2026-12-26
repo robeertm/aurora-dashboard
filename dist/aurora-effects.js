@@ -1,5 +1,6 @@
 /*
  * Aurora Effects — tiny, dependency-free style helper for the Aurora dashboard.
+ * v2.47.0 — Test stage (tools/pruefbuehne/)
  * v2.46.0 — No more jumping while a view builds
  * v2.45.3 — The generated car view follows the interface language's number format like every other car…
  * v2.45.2 — Phones and tablets
@@ -195,7 +196,7 @@
 (() => {
   // Eine Stelle fuer die Versionsnummer. Vorher stand sie im Kopf UND in der
   // Konsolenzeile, und die beiden waren um fuenf Fassungen auseinander.
-  const AE_VERSION = "2.46.0";
+  const AE_VERSION = "2.47.0";
 
   // Phones get the same look minus the two things a mobile GPU cannot afford:
   // a backdrop blur per card (each one is its own compositing layer plus a
