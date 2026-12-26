@@ -212,6 +212,21 @@
   // Wert darueber wird oben abgeschnitten. Mit 176 px werden es zwei Kacheln,
   // und der Name steht vollstaendig da. Der Bildschirm scrollt ohnehin.
   const KACHEL_MIN_HANDY = 176;
+  const BREIT_AB = 1700;
+
+  // Home Assistant begrenzt die Ansicht (Abschnitte) auf Spaltenzahl x 500 px
+  // und zentriert sie: bei 2000/2560 px blieben links und rechts leere Raender.
+  // Die Obergrenze je Spalte ist eine oeffentliche Variable der Ansicht; hoch
+  // gesetzt fuellen die Abschnitte (alle ueber die volle Spaltenzahl) die ganze
+  // Fensterbreite. Auf dem Handy aendert sich nichts (eine Spalte, Fensterbreite).
+  try {
+    const st = document.createElement("style");
+    st.id = "aurora-volle-breite";
+    st.textContent = ":root { --ha-view-sections-column-max-width: 1400px; }";
+    (document.head || document.documentElement).appendChild(st);
+  } catch (e) {
+    /* never break the frontend over eye candy */
+  }
   const istHandy = () => {
     try {
       return window.matchMedia(MOBILE).matches;
@@ -858,7 +873,12 @@
     // Raster, in dem HA jede Breite selbst vergibt: Spaltenzahl unveraendert.
     const n = frei.length || info.cols;
     const min = istHandy() ? Math.max(info.min, KACHEL_MIN_HANDY) : info.min;
-    let cols = Math.max(1, Math.min(info.cols, n, Math.floor(info.w / min)));
+    // Sehr breite Raster (Ganzseite ab etwa 2000 px): bis zur doppelten
+    // Spaltenzahl, solange jede Karte mindestens ihre Mindestbreite behaelt.
+    // Darunter bleibt die konfigurierte Spaltenzahl, der Schreibtisch aendert
+    // sich nicht.
+    const grenze = (!istHandy() && info.w >= BREIT_AB) ? info.cols * 2 : info.cols;
+    let cols = Math.max(1, Math.min(grenze, n, Math.floor(info.w / min)));
     cols = gleichmaessig(cols, n);
     if (root.dataset.auroraCols !== String(cols)) {
       root.dataset.auroraCols = String(cols);
