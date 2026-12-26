@@ -140,6 +140,17 @@ class GridColumnsIndependentOfTiming(unittest.TestCase):
                     got = self.layout(engine, 1440, delay, src)
                     self.assertEqual(got, {"outer": 2, "inner": [3, 3, 3, 3], "groups": 4})
 
+    def test_very_wide_screen_uses_more_columns_and_lifts_the_view_cap(self):
+        src = read(HELPER)
+        for engine in engines():
+            with self.subTest(engine=engine):
+                got = self.layout(engine, 2000, 0, src)
+                self.assertEqual(got, {"outer": 4, "inner": [3, 3, 3, 3], "groups": 4})
+
+    def test_view_width_cap_is_lifted_in_the_document(self):
+        src = read(HELPER)
+        self.assertIn("--ha-view-sections-column-max-width", src)
+
 
 if __name__ == "__main__":
     unittest.main()

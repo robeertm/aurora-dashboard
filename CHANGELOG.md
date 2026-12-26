@@ -10,6 +10,7 @@
 ## 2.47.1
 
 ### Fixed
+- Full width on large screens: Home Assistant caps a sections view at columns × 500 px and centres it, which left empty margins at 2000 and 2560 px. The helper now lifts that cap (the public view variable), and grids of the overview that are 1700 px or wider may use up to twice their configured columns (never narrower than the card minimum), so rows stay filled without a hole. Phones and desktops up to about 1440 px are unchanged. Test: `tests/test_grid_columns_browser.py`.
 - Calm first visit: a browser that has never opened the dashboard has no remembered card heights, so the cards below each drawing card were pushed down in waves (layout shift 0.166, one card jumping 230 px). Cards without a remembered height are now held back (`visibility: hidden`, they keep their place) until every one of them has drawn and been quiet, then shown together with a short fade (at most 3 s, never for a view that has already opened, no fade with reduced motion). Hidden elements are not counted as shifts and nothing is seen moving. Returning visitors are unchanged (heights reserved up front). Test: `tests/test_card_heights_browser.py` checks the hold-back and the real Chromium layout-shift score of a cold load.
 
 ## 2.47.0
