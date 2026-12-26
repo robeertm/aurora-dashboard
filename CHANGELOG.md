@@ -7,9 +7,10 @@
 
 ## Unreleased
 
+## 2.47.2
+
 ### Fixed
 - Full width on large screens: Home Assistant caps a sections view at columns × 500 px and centres it, which left empty margins at 2000 and 2560 px. The helper now lifts that cap (the public view variable), and grids of the overview that are 1700 px or wider may use up to twice their configured columns (never narrower than the card minimum), so rows stay filled without a hole. Phones and desktops up to about 1440 px are unchanged. Test: `tests/test_grid_columns_browser.py`.
-
 
 ## 2.47.1
 
