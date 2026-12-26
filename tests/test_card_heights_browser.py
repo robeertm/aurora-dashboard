@@ -56,8 +56,15 @@ PAGE = """<!doctype html>
     return c;
   });
   window.__tops = [];
+  window.__vis = [];
+  window.__cls = 0;
+  try {
+    new PerformanceObserver((l) => { for (const e of l.getEntries()) if (!e.hadRecentInput) window.__cls += e.value; })
+      .observe({ type: "layout-shift", buffered: true });
+  } catch (e) { window.__cls = -1; }
   const t0 = performance.now();
   const tick = () => {
+    window.__vis.push(cards.map((c) => getComputedStyle(c).visibility));
     window.__tops.push(cards[2].getBoundingClientRect().top);
     if (performance.now() - t0 < 3200) requestAnimationFrame(tick);
   };
@@ -93,7 +100,7 @@ class CardHeightsAreReserved(unittest.TestCase):
                     final = page.evaluate(
                         "[...document.querySelectorAll('hui-card')].map(c => ["
                         "Math.round(c.getBoundingClientRect().height), c.style.minHeight])")
-                    out.append((tops, final))
+                    out.append((tops, final, page.evaluate("window.__vis"), page.evaluate("window.__cls")))
                     page.close()
                 return out
             finally:
@@ -111,6 +118,24 @@ class CardHeightsAreReserved(unittest.TestCase):
                     self.assertLessEqual(max(tops2) - min(tops2), 1)
                     # the reservation is gone again and the real heights stand
                     self.assertEqual(second[1], [[90, ""], [140, ""], [60, ""]])
+
+    def test_cold_first_visit_shows_all_cards_at_once_without_shift(self):
+        for engine in engines():
+            for width in (390, 1440):
+                with self.subTest(engine=engine, width=width):
+                    first, second = self.load_twice(engine, width)
+                    vis = first[2]
+                    # held back while the cards above are still drawing ...
+                    self.assertEqual(vis[0], ["hidden"] * 3)
+                    # ... then every card is shown, together
+                    self.assertEqual(vis[-1], ["visible"] * 3)
+                    for row in vis:
+                        self.assertIn(len(set(row)), (1,), row)
+                    # no hidden card is ever seen moving (Chromium measures it for real)
+                    if engine == "chromium":
+                        self.assertLessEqual(first[3], 0.1)
+                    # a returning visitor needs no hold-back
+                    self.assertEqual(second[2][0], ["visible"] * 3)
 
 
 if __name__ == "__main__":
