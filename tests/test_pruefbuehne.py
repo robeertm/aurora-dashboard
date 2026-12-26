@@ -86,6 +86,9 @@ class Browser(unittest.TestCase):
                 page.click('nav button[data-view="%s"]' % p)
                 self.assertGreater(page.evaluate("document.querySelectorAll('ha-card').length"), 0, p)
                 self.assertFalse(page.evaluate("document.documentElement.scrollWidth > innerWidth + 1"), p)
+            # views without an entity tile exist (explorer, lights ...): go to the overview first
+            page.click('nav button[data-view="%s"]' % paths[0])
+            self.assertGreater(page.evaluate("document.querySelectorAll('ha-card .v').length"), 0)
             page.click("ha-card:has(.v)")
             self.assertEqual(page.evaluate("window.__calls.length"), 1)
             b.close()
