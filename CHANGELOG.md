@@ -7,6 +7,9 @@
 
 ## Unreleased
 
+### Fixed
+- Calm first visit: a browser that has never opened the dashboard has no remembered card heights, so the cards below each drawing card were pushed down in waves (layout shift 0.166, one card jumping 230 px). Cards without a remembered height are now held back (`visibility: hidden`, they keep their place) until every one of them has drawn and been quiet, then shown together with a short fade (at most 3 s, never for a view that has already opened, no fade with reduced motion). Hidden elements are not counted as shifts and nothing is seen moving. Returning visitors are unchanged (heights reserved up front). Test: `tests/test_card_heights_browser.py` checks the hold-back and the real Chromium layout-shift score of a cold load.
+
 ### Added
 - Test stage (`tools/pruefbuehne/`): every view of the public dashboard on one static page that needs neither Home Assistant nor a network. A stand-in `hass` is built from an anonymised snapshot of the states (entity ids, names and free text replaced; only numbers and short state words kept), `callService` is a stub that only counts and never leaves the page, and the real `dist/aurora-effects.js` is loaded as it is. `rundgang.py` tours all views in WebKit at 390 and 1440 px. First test file of the repo for it: `tests/test_pruefbuehne.py`.
 

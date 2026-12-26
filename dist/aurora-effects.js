@@ -1390,6 +1390,45 @@
     hoehenWarteschlange.add(karte);
     if (!hoehenFrame) hoehenFrame = requestAnimationFrame(hoehenAbschliessen);
   };
+  // ── Cold first visit: nothing is remembered, so nothing can be reserved ──
+  // Cards without a remembered height are held back (visibility: hidden, they
+  // still take their place and size) until every one of them has drawn and been
+  // quiet, then shown all at once. Layout shifts of hidden elements do not count
+  // and the eye sees one calm appearance instead of the cards below being pushed
+  // down in waves. At most TOR_MAX ms; once a view has opened its gate, later
+  // cards of that view (a conditional card turning up) are never held back.
+  const TOR_MAX = 3000;
+  const tor = { offen: new Set(), karten: new Set(), timer: 0, ansicht: "" };
+  const torAnsicht = () => (location.pathname.split("/")[2] || "") || "-";
+  const torOeffnen = () => {
+    clearTimeout(tor.timer);
+    tor.timer = 0;
+    const karten = [...tor.karten];
+    tor.karten.clear();
+    tor.offen.add(tor.ansicht);
+    for (const k of karten) {
+      k.style.visibility = "";
+      k.auroraTor = false;
+    }
+    try {
+      const ruhig = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!ruhig) for (const k of karten) if (k.isConnected && k.animate) k.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: "ease-out" });
+    } catch (e) { /* no animation, the cards are simply there */ }
+  };
+  const torPruefen = () => {
+    if (!tor.karten.size) return;
+    for (const k of tor.karten) if (k.isConnected && k.auroraHoehe && !k.auroraHoehe.aus && !k.hidden) return;
+    torOeffnen();
+  };
+  const torAnmelden = (karte) => {
+    const ansicht = torAnsicht();
+    if (tor.offen.has(ansicht) || karte.hidden) return;
+    if (!tor.karten.size) { tor.ansicht = ansicht; tor.timer = setTimeout(torOeffnen, TOR_MAX); }
+    else if (tor.ansicht !== ansicht) return;
+    karte.auroraTor = true;
+    karte.style.visibility = "hidden";
+    tor.karten.add(karte);
+  };
   const hoehenAnmelden = (karte) => {
     let z = karte.auroraHoehe;
     if (!z) {
@@ -1399,6 +1438,7 @@
       karte.dataset.auroraHoehe = key;
       const gemerkt = hoehenLaden()[key];
       if (gemerkt > 0 && !karte.hidden) karte.style.minHeight = gemerkt + "px";
+      else torAnmelden(karte);
       z.fertig = () => {
         if (z.aus) return;
         z.aus = true;
@@ -1407,6 +1447,7 @@
         clearInterval(z.poll);
         if (z.ro) z.ro.disconnect();
         hoehenFertig(karte);
+        if (karte.auroraTor) torPruefen();
       };
       z.spaet = setTimeout(z.fertig, HOEHEN_SPAETESTENS);
     }
