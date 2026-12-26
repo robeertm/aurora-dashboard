@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """WebKit tour of the test stage: every view at 390 and 1440 px (light), photos, call counter.
 
-    python3 /srv/wk/bin/webkit_messen.py skript <repo> tools/pruefbuehne/rundgang.py --out <dir>
+    python3 tools/pruefbuehne/rundgang.py
 
 Needs no network and no Home Assistant. Fails if a stand-in service call went
 anywhere but the recording stub, or if a view is empty or overflows sideways.
